@@ -52,6 +52,8 @@ SISTERS = [
     ("ScholarPath", "S", "#008000", "https://web.scholarpath.workers.dev", "Scholarships for Pakistani students, checked by a person, with deadlines and eligibility"),
     ("Descent Atlas", "D", "#008080", "https://citizenship-atlas.pages.dev", "Citizenship by descent: check if you qualify through a parent or grandparent"),
     ("Work-Abroad Finder", "W", "#283593", "https://work-abroad-finder.pages.dev", "Official work-abroad schemes matched to your passport and age"),
+    ("PaperChain", "P", "#0D47A1", "https://paperchain.pages.dev", "Apostille and attestation chain builder: the exact ordered steps for your document and your two countries"),
+    ("FundsProof", "F", "#F57F17", "https://fundsproof.pages.dev", "Proof-of-funds calculator: how much bank balance your visa needs, and for how long it must sit there"),
 ]
 
 
@@ -71,7 +73,7 @@ def sisters():
 
 # ------------------------------------------------------------ fleet directory
 # "All our websites" — the complete live fleet (FLEET_DIRECTORY_SPEC, 5 Dec 2026).
-# This site is not yet live, so it is not an entry in its own directory: all 35.
+# Live since 5 Dec 2026: excluded from its own directory; all other 45 fleet sites listed.
 DIRECTORY = [('Study & Scholarships',
   [('ScholarPath', 'https://web.scholarpath.workers.dev', 'Scholarships for Pakistani students'),
    ('Scholarship Deadline Wire',
@@ -79,7 +81,8 @@ DIRECTORY = [('Study & Scholarships',
     'Verified scholarship deadlines, dated'),
    ('Meritwala', 'https://meritwala.pages.dev', 'MDCAT merit calculator'),
    ('GradeHisab', 'https://gradehisab.pages.dev', 'GPA & CGPA calculator'),
-   ('Typing Test Hub', 'https://typingtesthub.pages.dev', 'Typing speed test & courses')]),
+   ('Typing Test Hub', 'https://typingtesthub.pages.dev', 'Typing speed test & courses'),
+   ('FundsProof', 'https://fundsproof.pages.dev', 'Proof-of-funds calculator for visas')]),
  ('Travel & Visas',
   [('ETA Atlas', 'https://eta-atlas.pages.dev', 'ETA, ESTA & ETIAS checker'),
    ('Arrival Atlas', 'https://arrival-atlas.pages.dev', 'Digital arrival forms guide'),
@@ -87,13 +90,23 @@ DIRECTORY = [('Study & Scholarships',
    ('Descent Atlas', 'https://citizenship-atlas.pages.dev', 'Citizenship by descent checker'),
    ('Work-Abroad Finder', 'https://work-abroad-finder.pages.dev', 'Work abroad by passport & age'),
    ('UAE Fines Hub', 'https://uae-fines-hub.pages.dev', 'UAE fines & overstay costs'),
-   ('Gulf Settlement Wire', 'https://gulf-settlement-wire.pages.dev', 'Gulf gratuity & settlement rights')]),
+   ('Gulf Settlement Wire',
+    'https://gulf-settlement-wire.pages.dev',
+    'Gulf gratuity & settlement rights'),
+   ('PaperChain', 'https://paperchain.pages.dev', 'Apostille & attestation chain builder'),
+   ('CanIPackIt', 'https://canipackit.pages.dev', 'Food & customs packing checker'),
+   ('CertRoute', 'https://certroute.pages.dev', 'Vaccine certificate checker')]),
  ('Creator Tools',
   [('CreatorFlow', 'https://creatorsflow-ai.pages.dev', 'Free tools for YouTubers'),
    ('SubtitleFlow', 'https://subtitleflow-ai.pages.dev', 'Subtitle tools & converters'),
    ('Creator Money Wire', 'https://creator-money-wire.pages.dev', 'YouTube pay & policy news'),
    ('YT Earnings', 'https://yt-earnings.pages.dev', 'YouTube money calculator'),
-   ('PriceMyDeal', 'https://pricemydeal.pages.dev', 'Brand-deal price calculator')]),
+   ('PriceMyDeal', 'https://pricemydeal.pages.dev', 'Brand-deal price calculator'),
+   ('CutMint', 'https://cutmint.pages.dev', 'Auto video editor in your browser'),
+   ('SoundMint', 'https://soundmint-b7t.pages.dev', 'Beat maker & voice studio'),
+   ('ToonMint', 'https://toonmint.pages.dev', 'Cartoon & animation maker'),
+   ('PhotoMint', 'https://photomint.pages.dev', 'Photo editor & ID photos'),
+   ('GuestMint', 'https://guestmint.pages.dev', 'Record podcast guests remotely')]),
  ('Money & Pakistan Tools',
   [('PakCalc', 'https://pakcalc.pages.dev', 'Pakistan income tax calculator'),
    ('BijliHisab', 'https://bijlihisab.pages.dev', 'Electricity bill calculator'),
@@ -115,7 +128,8 @@ DIRECTORY = [('Study & Scholarships',
    ('Anime Watch-Order Wire',
     'https://anime-watch-order-wire.pages.dev',
     'Anime watch orders & filler skips'),
-   ('Whirlpop', 'https://whirlpop.pages.dev', 'Spin wheel & name picker')]),
+   ('Whirlpop', 'https://whirlpop.pages.dev', 'Spin wheel & name picker'),
+   ('PartyMint', 'https://partymint.pages.dev', 'Multiplayer party games on phones')]),
  ('Hub', [('WebMint', 'https://webmintpk.pages.dev', 'All our sites in one hub')])]
 
 
