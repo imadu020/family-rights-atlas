@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""Family Rights Atlas — can your family come on your student visa?
+Static build, fleet pattern. Colour #37474F. Checked 5 December 2026.
+Facts from official immigration sources (GOV.UK, IRCC, Home Affairs,
+German missions, US State Dept, ISD Ireland, IND, INZ, ISA, Migrationsverket)."""
+import os
+
+BASE = "https://family-rights-atlas.pages.dev"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CHECKED = "5 December 2026"
+DISCLAIMER = ("Family Rights Atlas gives general information from official immigration sources, "
+              "checked on the date shown. It is not legal advice. Family cases turn on individual "
+              "facts — confirm with the immigration authority or a licensed adviser before you apply.")
+
+NAV = [("Checker", "/"), ("UK 2024", "/uk-dependants-2024/"), ("Canada 2025", "/canada-sowp-2025/"),
+       ("Australia 2026", "/australia-october-2026/"), ("Funds table", "/extra-funds-table/"), ("About", "/about/")]
+
+
+def head(title, desc, path, ld_extra=""):
+    url = BASE + path
+    ld = ('{"@context":"https://schema.org","@type":"WebSite","name":"Family Rights Atlas","url":"' + BASE + '/"}')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Family Rights Atlas">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{ld}</script>
+{ld_extra}
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="/">Family Rights <span>Atlas</span></a>
+  <nav>{''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)}</nav>
+</header>
+<main>
+"""
+
+
+def foot():
+    return f"""</main>
+<footer class="site-foot">
+  <p><strong>Family Rights Atlas</strong> — study abroad, with your family in the picture. Rules checked {CHECKED}.</p>
+  <p class="small">{DISCLAIMER}</p>
+  <p class="small">Money and routes: <a href="https://web.scholarpath.workers.dev">ScholarPath</a> (scholarships & study planning) · <a href="https://work-abroad-finder.pages.dev">Work-Abroad Finder</a> (official work schemes) · <a href="https://webmintpk.pages.dev">WebMint</a> (all our tools)</p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
+</footer>
+</body>
+</html>
+"""
+
+
+def page(title, desc, path, body, ld_extra=""):
+    return head(title, desc, path, ld_extra) + body + foot()
+
+
+TOOL_LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication",'
+           '"name":"Family Rights Atlas checker","applicationCategory":"TravelApplication","operatingSystem":"Any",'
+           '"offers":{"@type":"Offer","price":"0"},"url":"' + BASE + '/"}</script>')
+
+TOOL_HTML = """<section class="tool" id="checker">
+  <h2>The family checker</h2>
+  <p>Pick the destination and what you will study. You get the three answers families actually ask for: can they come, can your spouse work, and what extra money must you show.</p>
+  <div class="tool-grid">
+    <label>Destination
+      <select id="fr-dest"></select>
+    </label>
+    <label>Your course
+      <select id="fr-level"></select>
+    </label>
+  </div>
+  <div id="fr-result" aria-live="polite"></div>
+</section>
+<script src="/assets/js/tool.js"></script>"""
+
+PAGES = {}
+
+PAGES["index.html"] = page(
+    "Family Rights Atlas — Can Your Family Come on Your Student Visa?",
+    "The 2024–2026 dependant crackdowns, checked country by country: who can bring a spouse and children, whether your spouse can work, and the extra funds each country demands.",
+    "/", f"""
+<section class="hero">
+  <h1>Study abroad — <span>can your family come with you?</span></h1>
+  <p class="lede">Between 2024 and 2026, the UK, Canada and Australia each rewrote who may bring a family on a student visa — and thousands of students learned the new rules after they had already chosen a course. Check before you apply: 12 destinations, every study level.</p>
+</section>
+{TOOL_HTML}
+<section>
+  <h2>The three doors that closed</h2>
+  <div class="cards">
+    <div class="card"><h3>United Kingdom — Jan 2024</h3><p>Dependants now only for research-based postgraduates and government-sponsored students. The taught master’s door closed. <a href="/uk-dependants-2024/">UK rules →</a></p></div>
+    <div class="card"><h3>Canada — Jan 2025</h3><p>Spousal open work permits narrowed to master’s of 16+ months, doctorates and listed professional degrees. <a href="/canada-sowp-2025/">Canada rules →</a></p></div>
+    <div class="card"><h3>Australia — Oct 2026</h3><p>Family inclusion restricted to exemptions; adding family later as subsequent entrants is closed. <a href="/australia-october-2026/">Australia rules →</a></p></div>
+    <div class="card"><h3>Germany — the open door</h3><p>Spouses can join students at every level, and the family permit allows unrestricted work. <a href="/germany-family-reunification/">Germany →</a></p></div>
+    <div class="card"><h3>USA — come, but no work</h3><p>F-2 family can accompany any student — and an F-2 spouse can never work. Plan for one income. <a href="/usa-f2-rules/">USA F-2 →</a></p></div>
+    <div class="card"><h3>Taught master’s rescue plan</h3><p>Already holding a taught-master’s offer? The honest routes that still keep a family together. <a href="/taught-masters-with-family/">The guide →</a></p></div>
+  </div>
+  <h2>Before you choose a country</h2>
+  <p>Three questions decide a family’s life abroad: <strong>can they come, can your spouse work, and what extra funds must you prove?</strong> The <a href="/extra-funds-table/">extra-funds table</a> puts the money side by side, <a href="/children-and-schooling/">children and schooling</a> covers the school question, and the <a href="/change-log-2024-2026/">2024–2026 change log</a> shows how fast these rules are moving — which is why every page here carries its check date.</p>
+</section>""", TOOL_LD)
+
+PAGES["uk-dependants-2024/index.html"] = page(
+    "UK Student Dependants After January 2024 — Who Can Still Bring Family",
+    "Since 1 January 2024 only research-based postgraduate students (RQF 7+, 9+ months) and government-sponsored students can bring dependants to the UK. Dependant funds £845/£680 a month, and dependant work rights.",
+    "/uk-dependants-2024/", """
+<section class="hero"><h1>The UK after January 2024: <span>research degrees only</span></h1>
+<p class="lede">For courses starting on or after 1 January 2024, the UK limited student dependants to two groups: students on research-based higher degrees, and government-sponsored students. Everyone else studies alone.</p></section>
+<section>
+<h2>Who can bring a partner or children</h2>
+<ul>
+<li><strong>PhD and doctorate students</strong> — yes.</li>
+<li><strong>Research-based higher degrees</strong> — a master’s by research or similar at RQF level 7 or above, lasting at least 9 months — yes.</li>
+<li><strong>Government-sponsored students</strong> on courses of 6 months or more — yes.</li>
+<li><strong>Taught master’s, bachelor’s, diplomas</strong> — no, whatever the university’s ranking.</li>
+</ul>
+<h2>The money</h2>
+<p>Each dependant needs <strong>£845 a month in London</strong> or <strong>£680 a month outside London</strong>, for up to 9 months, held for 28 days like your own maintenance. A partner and child in London therefore add up to £13,725 of evidence. The calculator at <a href="https://fundsproof.pages.dev">FundsProof</a> adds dependants to your UK total.</p>
+<h2>The work</h2>
+<p>A dependant partner can usually work full-time, including self-employment — with narrow exclusions such as professional sportsperson roles. That second income is exactly why the route mattered, and why its closure changed so many families’ plans.</p>
+<p><a href="/">Check another destination →</a></p>
+</section>""")
+
+PAGES["canada-sowp-2025/index.html"] = page(
+    "Canada SOWP After 21 January 2025 — Which Students’ Spouses Still Qualify",
+    "From 21 January 2025, spousal open work permits require a master's of 16+ months, a doctorate, or a listed professional degree. Dependent children are no longer in the family measure.",
+    "/canada-sowp-2025/", """
+<section class="hero"><h1>Canada after 21 January 2025: <span>the 16-month line</span></h1>
+<p class="lede">Canada did not close the family door — it measured it. A spouse’s open work permit now turns on what you study and, for master’s students, exactly how long the programme runs.</p></section>
+<section>
+<h2>Spouses who still qualify for an open work permit</h2>
+<ul>
+<li><strong>Master’s programmes of 16 months or longer</strong> — yes.</li>
+<li><strong>Doctoral programmes</strong> — yes.</li>
+<li><strong>Listed professional degrees</strong> (such as medicine, law, pharmacy, engineering and others on IRCC’s list) — yes.</li>
+<li>Bachelor’s programmes, short master’s, diplomas and certificates — no.</li>
+</ul>
+<h2>The children change</h2>
+<p>Dependent children are no longer eligible under the family work-permit measure. A child who wants to study applies for their own study permit; a younger child applies as a visitor or student in their own right. Families who planned around “everyone on one application” must now run parallel applications.</p>
+<h2>The money</h2>
+<p>Your proof of funds scales with the whole family — from CAD 23,448 for you alone to CAD 62,054 for a family of seven, on the table in force since 1 September 2026. Run your family size through the <a href="https://fundsproof.pages.dev/canada-proof-of-funds/">Canada funds calculator</a>.</p>
+<p><a href="/">Check another destination →</a></p>
+</section>""")
+
+PAGES["australia-october-2026/index.html"] = page(
+    "Australia’s October 2026 Family Change — Exemptions Only, No Subsequent Entrants",
+    "From 2 October 2026, including family on an Australian student visa is restricted to exemptions such as PhD and certain sponsored students — and adding family later is closed.",
+    "/australia-october-2026/", """
+<section class="hero"><h1>Australia, 2 October 2026: <span>family by exemption only</span></h1>
+<p class="lede">Australia’s change is the sharpest of the three: from 2 October 2026, family members can be included on a student visa only where an exemption applies — and the old fallback, adding family later as subsequent entrants, is closed.</p></section>
+<section>
+<h2>Who is inside the exemptions</h2>
+<ul>
+<li><strong>PhD students</strong> — family inclusion remains available.</li>
+<li><strong>Certain sponsored and scholarship students</strong> named in the exemption list.</li>
+<li>Everyone else — bachelor’s, taught master’s, vocational — is generally outside, whatever the course length.</li>
+</ul>
+<h2>What “no subsequent entrants” means</h2>
+<p>Before, a student could arrive alone and apply to bring family later. That sequencing is gone: if your family is not includable at the start under an exemption, there is no later door. Families must decide before the first application, not after the first semester.</p>
+<h2>Work rights where family is included</h2>
+<p>The partner of a student studying a <strong>master’s by research or a PhD</strong> has unlimited work rights. Partners of other students who hold family status are capped at <strong>48 hours per fortnight</strong> — the same cap as the student.</p>
+<h2>The money</h2>
+<p>Where family is included: your A$29,710 base, plus <strong>A$10,394</strong> for a partner, <strong>A$4,449</strong> per child and <strong>A$13,502</strong> per school-age child, plus course fees and travel. <a href="https://fundsproof.pages.dev/australia-funds/">The Australia funds stack →</a></p>
+<p><a href="/">Check another destination →</a></p>
+</section>""")
+
+PAGES["germany-family-reunification/index.html"] = page(
+    "Germany Family Reunification for Students — The Open Door",
+    "Germany lets students at every level bring a spouse, and the family-reunification permit allows the spouse to work without restriction. The real tests: livelihood and housing.",
+    "/germany-family-reunification/", """
+<section class="hero"><h1>Germany: <span>the door that stayed open</span></h1>
+<p class="lede">While the UK, Canada and Australia narrowed their family routes, Germany kept the classic model: a student’s spouse applies for family reunification — and the permit that arrives allows unrestricted work.</p></section>
+<section>
+<h2>How it works</h2>
+<ul>
+<li>Your spouse (and minor children) apply for a <strong>family-reunification residence permit</strong> at the German mission or, after arrival where allowed, the Ausländerbehörde.</li>
+<li>The spouse’s permit carries <strong>unrestricted permission to work</strong> — employment or self-employment.</li>
+<li>Basic German (A1) is normally expected of a joining spouse, with exemptions in defined cases — check the current list before assuming you are exempt.</li>
+</ul>
+<h2>The real tests</h2>
+<ul>
+<li><strong>Livelihood:</strong> the household must be able to live without state support. Your blocked account (€11,904 for 2026) covers you; your family’s living costs must be covered on top — a spouse’s job offer or your own income helps.</li>
+<li><strong>Housing:</strong> adequate living space for the whole family, evidenced by a lease.</li>
+<li><strong>Health insurance</strong> for every family member.</li>
+</ul>
+<h2>Why families choose it</h2>
+<p>No tuition at most public universities, a working spouse from arrival, and an 18-month post-study job-seeker permit afterwards. The trade-off is paperwork and the German language — not a closed door. <a href="https://fundsproof.pages.dev/germany-blocked-account/">The blocked-account guide →</a></p>
+<p><a href="/">Check another destination →</a></p>
+</section>""")
+
+PAGES["usa-f2-rules/index.html"] = page(
+    "USA F-2 Rules — Your Family Can Come; Your Spouse Can Never Work",
+    "F-2 dependants can accompany any F-1 student at any level. The price is absolute: an F-2 spouse may not work in the United States, in any job, ever, on that status.",
+    "/usa-f2-rules/", """
+<section class="hero"><h1>The F-2 bargain: <span>together, on one income</span></h1>
+<p class="lede">The United States is the mirror image of the new UK rules: any F-1 student — bachelor’s, master’s, PhD — may bring a spouse and unmarried children under 21. But the F-2 spouse’s work ban is total.</p></section>
+<section>
+<h2>The rules</h2>
+<ul>
+<li><strong>Who:</strong> spouse and unmarried children under 21, each with their own F-2 I-20 from your school.</li>
+<li><strong>Work:</strong> an F-2 spouse may <strong>never</strong> be employed in the US — no part-time work, no remote work for a US employer, no exceptions on F-2 status.</li>
+<li><strong>Study:</strong> an F-2 spouse may study part-time or recreationally; full-time study needs their own F-1.</li>
+<li><strong>Children:</strong> F-2 children may attend elementary and secondary school full-time.</li>
+<li><strong>Money:</strong> your school adds a stated amount per dependant to your I-20 funding evidence — amounts are set school by school, not nationally.</li>
+</ul>
+<h2>Planning around the ban</h2>
+<p>Families who thrive on F-2 plan the whole degree on one income plus savings: assistantships (which only the F-1 can hold), lower-cost cities, and a spouse using the years for part-time study toward their own status later. What does not work is assuming the ban will bend — it is the oldest, hardest line in US student immigration.</p>
+<p><a href="/">Check another destination →</a></p>
+</section>""")
+
+PAGES["extra-funds-table/index.html"] = page(
+    "Extra Funds for Dependants — The Table, Country by Country",
+    "How much extra proof of funds a spouse and children add in the UK, Canada, Australia, Germany, the USA and beyond — verified figures with their check date.",
+    "/extra-funds-table/", """
+<section class="hero"><h1>The extra-funds table: <span>what a family adds to the bill</span></h1>
+<p class="lede">Every country that lets family come charges for it in evidence. These are the verified dependant amounts, checked 5 December 2026 — full calculators live at <a href="https://fundsproof.pages.dev">FundsProof</a>.</p></section>
+<section>
+<table>
+<tr><th>Destination</th><th>Partner adds</th><th>Each child adds</th></tr>
+<tr><td>United Kingdom</td><td>£845/month (London) or £680/month, up to 9 months</td><td>Same rate per child</td></tr>
+<tr><td>Canada</td><td colspan="2">Family table: CAD 23,448 (1 person) → 29,192 (2) → 35,888 (3) → 43,572 (4) → 49,419 (5) → 55,736 (6) → 62,054 (7)</td></tr>
+<tr><td>Australia</td><td>A$10,394 per year</td><td>A$4,449 per year, plus A$13,502 if school-age</td></tr>
+<tr><td>Germany</td><td colspan="2">No fixed table — household livelihood and housing must be evidenced</td></tr>
+<tr><td>United States</td><td colspan="2">Set by your school on the I-20 — varies by institution</td></tr>
+<tr><td>Ireland</td><td colspan="2">Household evidence on top of €12,000/year — only where dependants are permitted (mainly PhD)</td></tr>
+<tr><td>France</td><td colspan="2">No student-dependant route; a visitor spouse shows their own resources</td></tr>
+<tr><td>Netherlands</td><td colspan="2">IND norm amounts for student + family, shown month by month</td></tr>
+<tr><td>New Zealand</td><td colspan="2">Support funds for the family’s first year at INZ-published rates</td></tr>
+<tr><td>Japan</td><td colspan="2">Stable household support evidenced over several months; university guidance applies</td></tr>
+<tr><td>Sweden</td><td colspan="2">Migration Agency maintenance requirement for the whole family, published yearly</td></tr>
+<tr><td>Spain</td><td colspan="2">IPREM-based amounts published by the Spanish authorities</td></tr>
+</table>
+<p class="small">Where a country publishes norms through its own calculator or yearly notice rather than a fixed table, we say so instead of inventing a number. Course fees, insurance and travel sit on top of every figure here.</p>
+<p><a href="/">Back to the checker →</a></p>
+</section>""")
+
+PAGES["change-log-2024-2026/index.html"] = page(
+    "Student Dependant Rules — The 2024–2026 Change Log",
+    "Three years that redrew the family map: UK January 2024, Canada January 2025, Australia October 2026 — dated, sourced, and kept current.",
+    "/change-log-2024-2026/", """
+<section class="hero"><h1>2024–2026: <span>three years that redrew the map</span></h1>
+<p class="lede">Student-family rules used to change slowly. Then three of the biggest destinations rewrote them in three consecutive years. This log keeps the dates straight — because which rule applies to you depends on when your course starts.</p></section>
+<section>
+<table>
+<tr><th>Date</th><th>Change</th></tr>
+<tr><td>1 Jan 2024</td><td><strong>UK:</strong> dependants limited to research-based postgraduate and government-sponsored students, for courses starting on or after this date.</td></tr>
+<tr><td>21 Jan 2025</td><td><strong>Canada:</strong> spousal open work permits limited to master’s (16+ months), doctoral and listed professional programmes; dependent children leave the family measure.</td></tr>
+<tr><td>20 May 2025</td><td><strong>Spain:</strong> new immigration regulation takes effect, including family accompaniment and work authorisation for higher-education students’ families (implementation still bedding in — check current text).</td></tr>
+<tr><td>2 Oct 2026</td><td><strong>Australia:</strong> family inclusion restricted to exemptions; subsequent-entrant family applications closed.</td></tr>
+</table>
+<h2>How to use a change log</h2>
+<p>Find your course start date, then read the rule that was in force for that start — transitional protection often covers students already enrolled. And assume the log will grow: family rules are now an active policy lever in every major destination. We re-check this atlas on a rolling basis and date every page.</p>
+<p><a href="/">Check your destination →</a></p>
+</section>""")
+
+PAGES["taught-masters-with-family/index.html"] = page(
+    "Taught Master’s With a Family — The Honest Routes That Still Work",
+    "A taught master's offer plus a family is the combination the 2024–2026 rules hit hardest. The real options: 16-month Canadian programmes, research conversion, Germany, NZ level 9, and sequencing.",
+    "/taught-masters-with-family/", """
+<section class="hero"><h1>Taught master’s, with a family: <span>what still works</span></h1>
+<p class="lede">This is the exact profile the new rules were written about: a one-year taught master’s, a spouse, maybe a child. The UK door is shut and Australia’s nearly is — but the map is bigger than two countries.</p></section>
+<section>
+<h2>The routes, honestly assessed</h2>
+<ol>
+<li><strong>Canada, 16+ month master’s.</strong> The cleanest taught-master’s family route left among the big four: spouse gets an open work permit. Choose the programme by its registered length, not its marketing.</li>
+<li><strong>New Zealand, level 9 master’s.</strong> Your partner gets an open work visa; fees and post-study rights are family-friendly. Smaller country, smaller job market — weigh both.</li>
+<li><strong>Germany, any master’s.</strong> Spouse joins and works without restriction; public universities charge no tuition. The cost is German paperwork and, for many jobs, German language.</li>
+<li><strong>Convert to research.</strong> An MRes or research-track master’s reopens the UK — if a research degree genuinely fits your goals. Do not buy a research label for a course that is taught in substance; universities and UKVI classify by the course, not the brochure.</li>
+<li><strong>Sequence the family.</strong> Study first, family after graduation on a work route — the Graduate and post-study visas change the dependant picture in several countries. It is a real plan, but price the separation honestly: a year apart is a cost no calculator shows.</li>
+<li><strong>The PhD decision.</strong> If a doctorate was ever a genuine ambition, this is the moment it also becomes the family-friendly route in the UK, Canada and Australia alike.</li>
+</ol>
+<h2>What not to do</h2>
+<p>Do not enrol a spouse as a “visitor” expecting them to live with you long-term — visitor status is for visits, and refusals follow families for years. Do not trust any agent who promises the old rules still apply. Check the checker, then check the official source it points to.</p>
+<p><a href="/">Run your combination through the checker →</a></p>
+</section>""")
+
+PAGES["children-and-schooling/index.html"] = page(
+    "Children & Schooling on a Student Visa — What Parents Must Know",
+    "Can your children attend school, is it free, and what changed for children in Canada's 2025 rules and Australia's 2026 rules — the parent's page.",
+    "/children-and-schooling/", """
+<section class="hero"><h1>Children and schooling: <span>the parent’s page</span></h1>
+<p class="lede">Work rights get the headlines, but for parents the first question is simpler: can my child go to school — and what will it cost?</p></section>
+<section>
+<h2>Country by country</h2>
+<ul>
+<li><strong>United States (F-2):</strong> children may attend public elementary and secondary school full-time — the clearest schooling right in this guide.</li>
+<li><strong>United Kingdom:</strong> dependant children (research-route families) can attend state schools.</li>
+<li><strong>Canada:</strong> children of students generally study on their own study permit or status; since January 2025 they are outside the family work-permit measure, so applications run in parallel.</li>
+<li><strong>Australia:</strong> school-age children add A$13,502 a year to your funds evidence — the system prices schooling into the visa itself; state-school contribution fees vary by state.</li>
+<li><strong>Germany:</strong> children attend local schools; schooling is free, and the Kita/school system is built for resident families.</li>
+<li><strong>New Zealand:</strong> dependant children of work-visa-holding partners can be treated as domestic students in many cases — check your exact visa combination with INZ.</li>
+<li><strong>Japan:</strong> dependant children can attend local schools; many families weigh international-school fees into the decision.</li>
+</ul>
+<h2>The budget line parents miss</h2>
+<p>Even where school is “free”, the funds evidence is not: Australia prices a school-age child at A$13,502 a year before fees, and Canada’s family table rises by roughly CAD 6,300–7,700 per person. Run the whole household through <a href="https://fundsproof.pages.dev">FundsProof</a> before the school conversation, not after.</p>
+<p><a href="/">Back to the checker →</a></p>
+</section>""")
+
+PAGES["about/index.html"] = page(
+    "About Family Rights Atlas — Sources and Method",
+    "Family Rights Atlas tracks one question across 12 destinations: what happens to your family when you study abroad? Built from official immigration sources, dated on every page.",
+    "/about/", f"""
+<section class="hero"><h1>About the <span>Atlas</span></h1></section>
+<section>
+<p>Family Rights Atlas exists because the most consequential line in a student-visa application is the one most guides skip: the dependants box. Between 2024 and 2026 the UK, Canada and Australia each rewrote their family rules, and the old advice — “of course your spouse can come and work” — quietly became wrong.</p>
+<h2>Sources</h2>
+<p>Every verdict comes from the destination’s official immigration authority: GOV.UK and the UK Immigration Rules, IRCC, the Australian Department of Home Affairs, the German Federal Foreign Office and BAMF, the US Department of State, Ireland’s Immigration Service Delivery, the Dutch IND, Immigration New Zealand, Japan’s Immigration Services Agency, the Swedish Migration Agency and Spain’s official state bulletin. Rules checked {CHECKED} and re-checked on a rolling basis; the change log records every major shift we verify.</p>
+<h2>Honest limits</h2>
+<p>The checker answers the general rule for a course type. Sponsorships, scholarships, exchange agreements and individual circumstances create exceptions in both directions. Where a rule is genuinely unsettled — Spain’s 2025 reform is the current example — the page says so and tells you to check the current official text.</p>
+<p>{DISCLAIMER}</p>
+</section>""")
+
+PAGES["privacy/index.html"] = page(
+    "Privacy — Family Rights Atlas",
+    "The checker runs in your browser. No account, no family details uploaded — we neither need nor want them.",
+    "/privacy/", """
+<section class="hero"><h1>Privacy</h1></section>
+<section>
+<p>The checker runs entirely in your browser: the destination and course you pick never leave your device. We do not ask for names, passport details or family information, and there is no account to create. We do not collect, sell or share personal information. If advertising is added later, this page will be updated first with what it does and how to opt out.</p>
+</section>""")
+
+PAGES["404.html"] = head("Page not found — Family Rights Atlas", "That page is not here.", "/404.html") + """
+<section class="hero"><h1>404 — <span>wrong route</span></h1>
+<p class="lede">That page does not exist. The checker does:</p>
+<p><a class="btn" href="/">Open the family checker</a></p></section>""" + foot()
+
+
+def build():
+    for rel, html in PAGES.items():
+        path = os.path.join(ROOT, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html)
+    urls = [BASE + ("/" if rel == "index.html" else "/" + rel.replace("index.html", "")) for rel in PAGES if rel != "404.html"]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"<url><loc>{u}</loc></url>" for u in sorted(urls)]
+    sm.append("</urlset>")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(sm) + "\n")
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    print(f"Family Rights Atlas built: {len(PAGES)} pages (incl. 404)")
+
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,145 @@
+/* Family Rights Atlas — can your family come on a student visa?
+   Pure logic exported for headless tests; DOM wiring in the browser only.
+   Rules from official immigration sources (GOV.UK, IRCC, Home Affairs,
+   BAMF/auswaertiges-amt, US State Dept, Irish ISD, IND, INZ, ISA Japan,
+   Migrationsverket, Spanish BOE), checked 5 Dec 2026.
+   come: yes | limited | no.  work: yes | limited | no | na. */
+(function () {
+  "use strict";
+
+  var LEVELS = [
+    ["bachelor", "Bachelor’s degree"],
+    ["taught-short", "Taught master’s (under 16 months)"],
+    ["taught-long", "Taught master’s (16 months or more)"],
+    ["phd", "Research master’s / PhD"]
+  ];
+
+  function R(come, work, note) { return { come: come, work: work, note: note }; }
+
+  var DESTS = {
+    "united-kingdom": { name: "United Kingdom",
+      funds: "Per dependant: £845 per month (London) or £680 per month (outside London), for up to 9 months — held 28 days like your own funds.",
+      by: {
+        bachelor: R("no", "na", "Since 1 January 2024, only research-based postgraduate students and government-sponsored students can bring dependants. A bachelor’s student cannot."),
+        "taught-short": R("no", "na", "A taught master’s no longer qualifies, however strong the university. Only research-based higher degrees (RQF level 7+, at least 9 months) and government-sponsored courses of 6+ months qualify."),
+        "taught-long": R("no", "na", "Length does not rescue a taught course: the UK test is research-based, not duration. Only research degrees and government sponsorship qualify."),
+        phd: R("yes", "yes", "PhD and other research-based higher-degree students (RQF 7+, 9+ months) can bring a partner and children. A dependant partner can usually work full-time (some jobs, like professional sportsperson, are excluded).") } },
+    canada: { name: "Canada",
+      funds: "Your proof of funds rises with family size — the federal table runs from CAD 23,448 (you alone) to CAD 62,054 (family of 7), from 1 September 2026.",
+      by: {
+        bachelor: R("no", "na", "Since 21 January 2025, open work permits for spouses are limited to master’s (16+ months), doctoral and listed professional programmes. A bachelor’s student’s spouse is outside the measure."),
+        "taught-short": R("no", "na", "A master’s under 16 months no longer qualifies your spouse for an open work permit since 21 January 2025."),
+        "taught-long": R("yes", "yes", "A master’s programme of 16 months or longer qualifies: your spouse can apply for an open work permit (SOWP). Note: dependent children are no longer eligible under the family work-permit measure — children apply on their own status."),
+        phd: R("yes", "yes", "Doctoral students qualify for spousal open work permits. Dependent children are no longer covered by the family measure and apply separately.") } },
+    australia: { name: "Australia",
+      funds: "Where family can be included: partner adds A$10,394 a year, each child A$4,449, plus A$13,502 a year for a school-age child, to the A$29,710 base.",
+      by: {
+        bachelor: R("no", "na", "From 2 October 2026, including family on a student visa is restricted to listed exemptions (such as PhD and certain sponsored or scholarship students). A bachelor’s student is generally outside them, and adding family later as subsequent entrants is closed."),
+        "taught-short": R("no", "na", "From 2 October 2026, family inclusion is limited to exemptions. A taught master’s is generally not one of them — check the exemption list for sponsored and scholarship cases."),
+        "taught-long": R("no", "na", "Duration does not change the October 2026 position: outside the exemptions, family cannot be added, and subsequent-entrant applications are closed."),
+        phd: R("yes", "yes", "PhD students sit inside the exemptions and can include family. A student’s partner has unlimited work rights where the student studies a master’s by research or PhD; other student partners are capped at 48 hours a fortnight.") } },
+    germany: { name: "Germany",
+      funds: "No fixed family figure: you must show the household’s livelihood is secured and housing is adequate — your blocked account covers you; your family’s costs must be covered on top.",
+      by: {
+        bachelor: R("yes", "yes", "Family reunification is open to students at every level: your spouse applies for a family-reunification residence permit, and that permit allows unrestricted work in Germany."),
+        "taught-short": R("yes", "yes", "Your spouse can join you and may work without restriction on the family permit. You must show secured livelihood and adequate housing for the household."),
+        "taught-long": R("yes", "yes", "Your spouse can join you and may work without restriction on the family permit. You must show secured livelihood and adequate housing for the household."),
+        phd: R("yes", "yes", "Your spouse can join you and may work without restriction. Doctoral candidates on researcher or employment routes have even smoother family rights.") } },
+    "united-states": { name: "United States (F-2)",
+      funds: "No national figure: your school sets the dependant amounts on your I-20 — a spouse and each child add a stated sum to your funding evidence.",
+      by: {
+        bachelor: R("yes", "no", "Your spouse and unmarried children under 21 can join you on F-2 at any study level. The hard line: an F-2 spouse may never work in the US — no exceptions, no part-time route."),
+        "taught-short": R("yes", "no", "F-2 dependants can accompany you. Your spouse cannot work at all on F-2; children may attend school full-time."),
+        "taught-long": R("yes", "no", "F-2 dependants can accompany you. Your spouse cannot work at all on F-2; children may attend school full-time."),
+        phd: R("yes", "no", "F-2 dependants can accompany you for the whole doctorate. Your spouse still cannot work on F-2 — families plan around this from day one.") } },
+    ireland: { name: "Ireland",
+      funds: "Where dependants are permitted at all, you must show funds for the whole household on top of the €12,000-a-year student living figure.",
+      by: {
+        bachelor: R("no", "na", "Ireland generally does not permit dependants of students, outside limited cases such as PhD study and some government-sponsored programmes."),
+        "taught-short": R("no", "na", "Student dependants are generally not permitted in Ireland; a taught master’s is not one of the limited exceptions."),
+        "taught-long": R("no", "na", "Length does not change it: outside PhD and certain sponsored cases, student dependants are not permitted."),
+        phd: R("yes", "limited", "PhD students fall inside Ireland’s limited exceptions and can apply to bring family. A partner’s permission to work depends on the stamp granted — check the current ISD guidance before relying on it.") } },
+    france: { name: "France",
+      funds: "No dependant amount exists on the student route — a spouse on a visitor visa must show their own resources.",
+      by: {
+        bachelor: R("limited", "no", "France has no dependant visa attached to a student visa. A spouse usually applies for a long-stay visitor visa in their own right — which carries no right to work."),
+        "taught-short": R("limited", "no", "No automatic family route exists for students. Your spouse’s realistic options are a visitor long-stay visa (no work) or a status of their own."),
+        "taught-long": R("limited", "no", "No automatic family route exists for students, whatever the course length. A spouse usually comes as a visitor, without work rights."),
+        phd: R("limited", "no", "Doctoral candidates hosted under a research agreement can fall under the Talent Passport family route instead — worth checking, as it does carry family and work rights. On the plain student visa, a spouse is a visitor without work rights.") } },
+    netherlands: { name: "Netherlands",
+      funds: "The IND publishes norm amounts: you must show the student norm plus the family norm, month by month, for the permit’s duration.",
+      by: {
+        bachelor: R("limited", "limited", "Family reunification is possible for students who meet the IND income requirement — you must prove sufficient, sustainable means for the household, which is the real barrier on a student budget. A partner’s right to work follows the endorsement on their permit; check it with the IND."),
+        "taught-short": R("limited", "limited", "Possible if you meet the IND income norm for the household. A partner’s work rights follow the permit endorsement — verify with the IND before planning around a second income."),
+        "taught-long": R("limited", "limited", "Possible if you meet the IND income norm for the household. A partner’s work rights follow the permit endorsement — verify with the IND."),
+        phd: R("limited", "limited", "Possible if the household meets the IND income norm; employed PhD candidates usually clear it through salary. A partner’s work rights follow the permit endorsement.") } },
+    "new-zealand": { name: "New Zealand",
+      funds: "You must show funds for yourself plus support for your family for the first year, at the rates Immigration New Zealand publishes.",
+      by: {
+        bachelor: R("limited", "no", "A partner can usually only come on a visitor visa at bachelor’s level — the Partner of a Student Work Visa is reserved for higher and Green List qualifications. A visitor cannot work."),
+        "taught-short": R("yes", "yes", "A master’s is level 9: your partner can apply for a Partner of a Student Work Visa and work in any job. Children can apply as dependants."),
+        "taught-long": R("yes", "yes", "Your partner can apply for a Partner of a Student Work Visa with open work rights. Children can apply as dependants."),
+        phd: R("yes", "yes", "Your partner can apply for a Partner of a Student Work Visa with open work rights, and PhD students pay domestic-level fees — the strongest family package in this guide.") } },
+    japan: { name: "Japan",
+      funds: "No single national figure: your university and immigration look for stable support for the household, evidenced over several months.",
+      by: {
+        bachelor: R("yes", "limited", "Your spouse and children can hold Dependant status. A dependant spouse may work up to 28 hours a week after receiving permission to engage in other activities."),
+        "taught-short": R("yes", "limited", "Dependant status is available; your spouse may work up to 28 hours a week with the activity permission."),
+        "taught-long": R("yes", "limited", "Dependant status is available; your spouse may work up to 28 hours a week with the activity permission."),
+        phd: R("yes", "limited", "Dependant status is available; your spouse may work up to 28 hours a week with the activity permission.") } },
+    sweden: { name: "Sweden",
+      funds: "The Migration Agency sets a maintenance requirement for the whole family, on top of your own study maintenance — the amount is published yearly.",
+      by: {
+        bachelor: R("yes", "yes", "Family members can get residence permits alongside a student permit, and accompanying family members are generally allowed to work in Sweden."),
+        "taught-short": R("yes", "yes", "Your family can apply with you; family members are generally allowed to work. The household maintenance requirement is the test to pass."),
+        "taught-long": R("yes", "yes", "Your family can apply with you; family members are generally allowed to work. The household maintenance requirement is the test to pass."),
+        phd: R("yes", "yes", "Doctoral students’ families can accompany them, and family members are generally allowed to work.") } },
+    spain: { name: "Spain",
+      funds: "Family support is assessed against IPREM-based amounts published by the Spanish authorities; check the current year’s figures.",
+      by: {
+        bachelor: R("yes", "yes", "Under Spain’s 2025 immigration rules, family members of higher-education students can accompany them, and the rules opened work authorisation for those family members — verify the current text before relying on it, as the 2025 reform is still bedding in."),
+        "taught-short": R("yes", "yes", "Higher-education students’ families can accompany them under the 2025 rules, with work authorisation opened for family members — check the current official text."),
+        "taught-long": R("yes", "yes", "Higher-education students’ families can accompany them under the 2025 rules, with work authorisation opened for family members — check the current official text."),
+        phd: R("yes", "yes", "Families of doctoral students can accompany them under the 2025 rules, with work authorisation for family members — check the current official text.") } }
+  };
+
+  function check(destId, levelId) {
+    var d = DESTS[destId];
+    if (!d || !d.by[levelId]) return null;
+    var r = d.by[levelId];
+    return { dest: d.name, come: r.come, work: r.work, note: r.note, funds: d.funds };
+  }
+
+  var api = { LEVELS: LEVELS, DESTS: DESTS, check: check };
+  if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+  var COME = { yes: ["Your family can come", "v-allowed"], limited: ["Possible — with conditions", "v-declare"], no: ["Your family cannot come on this route", "v-banned"] };
+  var WORK = { yes: "Your spouse can work.", limited: "Your spouse’s work rights are limited — read the note.", no: "Your spouse cannot work on this route.", na: "" };
+
+  function render() {
+    var dest = document.getElementById("fr-dest").value;
+    var level = document.getElementById("fr-level").value;
+    var out = document.getElementById("fr-result");
+    var r = check(dest, level);
+    if (!r) { out.innerHTML = ""; return; }
+    var C = COME[r.come];
+    out.innerHTML = '<div class="verdict ' + C[1] + '"><span class="v-tag">' + C[0] + '</span>' +
+      "<h3>" + r.dest + "</h3><p>" + r.note + "</p>" +
+      (WORK[r.work] ? "<p><strong>Work:</strong> " + WORK[r.work] + "</p>" : "") +
+      "<p><strong>Extra funds:</strong> " + r.funds + "</p>" +
+      '<p class="small">Checked 5 December 2026 against official immigration sources. Information, not legal advice — family cases turn on individual facts, and immigration offices decide.</p></div>';
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var sd = document.getElementById("fr-dest"), sl = document.getElementById("fr-level");
+    if (!sd) return;
+    Object.keys(DESTS).forEach(function (k) {
+      var o = document.createElement("option"); o.value = k; o.textContent = DESTS[k].name; sd.appendChild(o);
+    });
+    LEVELS.forEach(function (l) {
+      var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1]; sl.appendChild(o);
+    });
+    sd.addEventListener("change", render); sl.addEventListener("change", render);
+    render();
+  });
+})();
