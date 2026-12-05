@@ -67,12 +67,12 @@
         "taught-long": R("limited", "no", "No automatic family route exists for students, whatever the course length. A spouse usually comes as a visitor, without work rights."),
         phd: R("limited", "no", "Doctoral candidates hosted under a research agreement can fall under the Talent Passport family route instead — worth checking, as it does carry family and work rights. On the plain student visa, a spouse is a visitor without work rights.") } },
     netherlands: { name: "Netherlands",
-      funds: "The IND publishes norm amounts: you must show the student norm plus the family norm, month by month, for the permit’s duration.",
+      funds: "The IND’s 2026 study norm for higher education is €1,130.77 a month for the student. A partner application carries its own IND income requirement, published half-yearly in the IND required-amounts table — check the current figure before you apply.",
       by: {
-        bachelor: R("limited", "limited", "Family reunification is possible for students who meet the IND income requirement — you must prove sufficient, sustainable means for the household, which is the real barrier on a student budget. A partner’s right to work follows the endorsement on their permit; check it with the IND."),
-        "taught-short": R("limited", "limited", "Possible if you meet the IND income norm for the household. A partner’s work rights follow the permit endorsement — verify with the IND before planning around a second income."),
-        "taught-long": R("limited", "limited", "Possible if you meet the IND income norm for the household. A partner’s work rights follow the permit endorsement — verify with the IND."),
-        phd: R("limited", "limited", "Possible if the household meets the IND income norm; employed PhD candidates usually clear it through salary. A partner’s work rights follow the permit endorsement.") } },
+        bachelor: R("limited", "no", "Family reunification is possible for students who meet the IND income requirement — you must prove sufficient, sustainable means for the household, which is the real barrier on a student budget. The hard line, per the IND: a partner of a student is not allowed to work in the Netherlands."),
+        "taught-short": R("limited", "no", "Possible if you meet the IND income norm for the household. But plan on one income: the IND states a student’s partner is not allowed to work."),
+        "taught-long": R("limited", "no", "Possible if you meet the IND income norm for the household. A partner’s permit does not allow work while you hold a study permit."),
+        phd: R("limited", "no", "Possible if the household meets the IND income norm; employed PhD candidates usually clear it through salary. Note the IND rule: the partner of a study-permit holder is not allowed to work — a researcher-permit route is different, so check which permit you actually hold.") } },
     "new-zealand": { name: "New Zealand",
       funds: "You must show funds for yourself plus support for your family for the first year, at the rates Immigration New Zealand publishes.",
       by: {
@@ -88,19 +88,40 @@
         "taught-long": R("yes", "limited", "Dependant status is available; your spouse may work up to 28 hours a week with the activity permission."),
         phd: R("yes", "limited", "Dependant status is available; your spouse may work up to 28 hours a week with the activity permission.") } },
     sweden: { name: "Sweden",
-      funds: "The Migration Agency sets a maintenance requirement for the whole family, on top of your own study maintenance — the amount is published yearly.",
+      funds: "For 2026 applications the Migration Agency maintenance requirement is SEK 10,656 a month for you, plus SEK 4,440 a month for a spouse or cohabiting partner and SEK 2,664 a month for each child.",
       by: {
         bachelor: R("yes", "yes", "Family members can get residence permits alongside a student permit, and accompanying family members are generally allowed to work in Sweden."),
         "taught-short": R("yes", "yes", "Your family can apply with you; family members are generally allowed to work. The household maintenance requirement is the test to pass."),
         "taught-long": R("yes", "yes", "Your family can apply with you; family members are generally allowed to work. The household maintenance requirement is the test to pass."),
         phd: R("yes", "yes", "Doctoral students’ families can accompany them, and family members are generally allowed to work.") } },
     spain: { name: "Spain",
-      funds: "Family support is assessed against IPREM-based amounts published by the Spanish authorities; check the current year’s figures.",
+      funds: "IPREM-based, per the Spanish Ministry of Inclusion: you show 100% of IPREM (€600 a month), plus 75% of IPREM (€450 a month) for the first family member and 50% (€300 a month) for each additional family member.",
       by: {
-        bachelor: R("yes", "yes", "Under Spain’s 2025 immigration rules, family members of higher-education students can accompany them, and the rules opened work authorisation for those family members — verify the current text before relying on it, as the 2025 reform is still bedding in."),
-        "taught-short": R("yes", "yes", "Higher-education students’ families can accompany them under the 2025 rules, with work authorisation opened for family members — check the current official text."),
-        "taught-long": R("yes", "yes", "Higher-education students’ families can accompany them under the 2025 rules, with work authorisation opened for family members — check the current official text."),
-        phd: R("yes", "yes", "Families of doctoral students can accompany them under the 2025 rules, with work authorisation for family members — check the current official text.") } }
+        bachelor: R("yes", "no", "Under Spain’s immigration regulation in force since 20 May 2025 (Royal Decree 1155/2024), family members of higher-education students can be granted a stay to accompany them — but that family stay does not authorise them to work. Earlier versions of this page said the opposite; the current official text does not give family members work rights."),
+        "taught-short": R("yes", "no", "Higher-education students’ families can accompany them under the 2025 regulation — and the family stay carries no right to work. A spouse who wants to work needs a route of their own."),
+        "taught-long": R("yes", "no", "Higher-education students’ families can accompany them under the 2025 regulation — and the family stay carries no right to work."),
+        phd: R("yes", "no", "Families of doctoral students can accompany them under the 2025 regulation — and the family stay carries no right to work.") } },
+    finland: { name: "Finland",
+      funds: "Migri’s income requirement: €800 a month for you as the student, plus — in the Helsinki metropolitan area — €610 a month for a spouse, €610 for the first child and €480 for the second child. The spouse and child amounts are lower in Migri’s other municipality groups (€550/€520 for a spouse).",
+      by: {
+        bachelor: R("yes", "yes", "Your spouse, registered or cohabiting partner and children under 18 can apply for a residence permit on the basis of family ties. A family-ties permit gives an unrestricted right to work in Finland. The household must meet Migri’s income requirement, and your family’s application is decided after yours."),
+        "taught-short": R("yes", "yes", "Your family can apply on the basis of family ties, and a family member’s permit carries an unrestricted right to work. Family members of higher-education degree students can be granted a continuous A permit."),
+        "taught-long": R("yes", "yes", "Your family can apply on the basis of family ties, and a family member’s permit carries an unrestricted right to work. The test is the household income requirement."),
+        phd: R("yes", "yes", "Your family can apply on the basis of family ties, and a family member’s permit carries an unrestricted right to work.") } },
+    norway: { name: "Norway",
+      funds: "UDI’s checklist for family immigration with a student sets the sponsor’s income at at least NOK 368,683 a year before tax, documented for example by a loan/grant statement or a bank statement from a Norwegian account.",
+      by: {
+        bachelor: R("yes", "yes", "If you hold a study permit for a university or university college, your spouse or cohabitant and children can apply for a family immigration permit — other study-permit types, such as folk high school, do not qualify. UDI states that a person granted a residence permit to live with a spouse in Norway can work in Norway."),
+        "taught-short": R("yes", "yes", "University and university-college students can be joined by a spouse or cohabitant and children through family immigration, if the income requirement is met. A spouse on a family immigration permit can work in Norway."),
+        "taught-long": R("yes", "yes", "University and university-college students can be joined by family through family immigration, if the income requirement is met. A spouse on a family immigration permit can work in Norway."),
+        phd: R("yes", "yes", "University and university-college students — doctoral candidates included — can be joined by family through family immigration, if the income requirement is met. A spouse on a family immigration permit can work in Norway.") } },
+    denmark: { name: "Denmark",
+      funds: "Where family can still come (PhD families): SIRI requires the sponsor to show DKK 7,426 a month (2026 level) per accompanying family member, for up to 12 months. If the PhD student is employed and paid by a university or company, SIRI does not require this funds documentation.",
+      by: {
+        bachelor: R("no", "na", "From 1 October 2026, accompanying family members can no longer be granted a residence permit for students in state-approved bachelor’s programmes who apply on or after that date (SIRI). Transitional cases: if you applied before 1 October 2026, a spouse also had to apply before that date; a child under 18 can still apply afterwards."),
+        "taught-short": R("no", "na", "From 1 October 2026, accompanying family members can no longer be granted a residence permit for students in state-approved master’s programmes who apply on or after that date (SIRI). If you applied before 1 October 2026, your spouse also had to apply before that date; a child under 18 can still apply afterwards."),
+        "taught-long": R("no", "na", "From 1 October 2026, accompanying family members can no longer be granted a residence permit for students in state-approved master’s programmes who apply on or after that date (SIRI), whatever the programme’s length."),
+        phd: R("yes", "yes", "PhD students are not affected by the 1 October 2026 changes: your spouse, cohabiting or registered partner and children under 18 can still be granted a residence permit as accompanying family members, and SIRI states that permit gives the family member the right to work in Denmark, with no separate work permit needed.") } }
   };
 
   function check(destId, levelId) {
