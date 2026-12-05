@@ -48,12 +48,32 @@ def head(title, desc, path, ld_extra=""):
 """
 
 
+SISTERS = [
+    ("ScholarPath", "S", "#008000", "https://web.scholarpath.workers.dev", "Scholarships for Pakistani students, checked by a person, with deadlines and eligibility"),
+    ("Descent Atlas", "D", "#008080", "https://citizenship-atlas.pages.dev", "Citizenship by descent: check if you qualify through a parent or grandparent"),
+    ("Work-Abroad Finder", "W", "#283593", "https://work-abroad-finder.pages.dev", "Official work-abroad schemes matched to your passport and age"),
+]
+
+
+def sisters():
+    cards = "".join(
+        f'<a class="sister-card" style="--sc:{c}" href="{u}">'
+        f'<span class="sister-mark">{m}</span><span class="sister-body"><strong>{n}</strong>'
+        f'<span>{d}</span></span><span class="sister-go">Open →</span></a>'
+        for n, m, c, u, d in SISTERS)
+    return f"""<section class="sisters wrap">
+  <h2>Related sites</h2>
+  <div class="sister-grid">{cards}</div>
+</section>
+"""
+
+
 def foot():
     return f"""</main>
+{sisters()}
 <footer class="site-foot">
   <p><strong>Family Rights Atlas</strong> — study abroad, with your family in the picture. Rules checked {CHECKED}.</p>
   <p class="small">{DISCLAIMER}</p>
-  <p class="small">Money and routes: <a href="https://web.scholarpath.workers.dev">ScholarPath</a> (scholarships & study planning) · <a href="https://work-abroad-finder.pages.dev">Work-Abroad Finder</a> (official work schemes) · <a href="https://webmintpk.pages.dev">WebMint</a> (all our tools)</p>
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
 </footer>
 </body>
