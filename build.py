@@ -47,6 +47,9 @@ gtag('config', 'G-CMVW0M0G58');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
@@ -77,6 +80,7 @@ def sisters():
         f'<span>{d}</span></span><span class="sister-go">Open →</span></a>'
         for n, m, c, u, d in SISTERS)
     return f"""<section class="sisters wrap">
+  <p class="eyebrow">Keep exploring</p>
   <h2>Related sites</h2>
   <div class="sister-grid">{cards}</div>
 </section>
@@ -157,6 +161,7 @@ def directory():
             for n, u, l in entries)
         groups += f'<div class="fleet-group"><h3>{esc(gname)}</h3><ul>{links}</ul></div>'
     return ('<section class="fleet-dir" id="all-our-websites">\n'
+            '  <p class="eyebrow">The fleet</p>\n'
             '  <h2>All our websites</h2>\n'
             '  <p class="small">Every free tool and guide in the WebMint fleet — one family, no sign-ups.</p>\n'
             f'  <div class="fleet-grid">{groups}</div>\n'
@@ -196,6 +201,7 @@ TOOL_LD = ('<script type="application/ld+json">{"@context":"https://schema.org",
            '"offers":{"@type":"Offer","price":"0"},"url":"' + BASE + '/"}</script>')
 
 TOOL_HTML = """<section class="tool" id="checker">
+  <p class="eyebrow">01 · Checker</p>
   <h2>The family checker</h2>
   <p>Pick the destination and what you will study. You get the three answers families actually ask for: can they come, can your spouse work, and what extra money must you show.</p>
   <div class="tool-grid">
@@ -209,6 +215,7 @@ TOOL_HTML = """<section class="tool" id="checker">
   <div id="fr-result" aria-live="polite"></div>
 </section>
 <section class="tool" id="couple-checker">
+  <p class="eyebrow">02 · Couples</p>
   <h2>The couple checker</h2>
   <p>Both of you studying? Pick one destination and each partner’s course. Each partner gets exactly the same checked verdict the checker above gives them on their own — shown side by side, with the two verdicts’ own notes together underneath. Nothing new is worked out and nothing is reinterpreted.</p>
   <div class="tool-grid">
@@ -226,6 +233,7 @@ TOOL_HTML = """<section class="tool" id="checker">
   <p class="small">Information, not legal advice — family cases turn on individual facts, and immigration offices decide.</p>
 </section>
 <section class="tool saved-tool" id="my-comparisons">
+  <p class="eyebrow">03 · Compare</p>
   <h2>My comparisons</h2>
   <p>Checking more than one country? Save each combination and compare them side by side — can they come, can your spouse work, and the extra funds — using exactly the same checked answers as the checker above. <strong>Saved on this device only</strong>, in your browser’s storage: nothing is uploaded, there is no account, and clearing your browser data clears the list. Use <strong>Print comparison dossier</strong> under the table to print the saved comparisons with their check date as a tidy dossier.</p>
   <div id="fr-saved" aria-live="polite"></div>
@@ -244,6 +252,7 @@ FAQ_LD = ('<script type="application/ld+json">{"@context":"https://schema.org","
 
 FAQ_HTML = """
 <section>
+  <p class="eyebrow">Official answers</p>
   <h2>Family questions, answered from the official rules</h2>
   <h3>Which countries let a student’s spouse work in 2026?</h3>
   <p>Germany, Finland, Sweden and Norway (on a family immigration permit) allow it at every degree level in this checker, and New Zealand allows it for level 9/10 and Green List qualifications. Denmark allows it only for PhD students’ families since 1 October 2026. The USA (F-2), Spain (student family stay) and the Netherlands (partner of a student) do not allow the spouse to work at all.</p>
@@ -263,13 +272,33 @@ PAGES["index.html"] = page(
     "Family Rights Atlas — Can Your Family Come on Your Student Visa?",
     "Free checker — can your family come on your student visa? 60 checked combinations across 15 destinations and 4 study levels: who can bring a spouse and children, whether your spouse can work, and the extra funds each country demands.",
     "/", f"""
-<section class="hero">
-  <h1>Can your family come with you? <span>Get the answer in seconds — free.</span></h1>
-  <p class="lede">No sign-up, no fee: pick a destination and your course below and get the three answers that decide a family’s move — can they come, can your spouse work, and what extra funds must you show. <strong>60 checked combinations: 15 destinations × 4 study levels</strong>, every one read against official immigration sources. Between 2024 and 2026, the UK, Canada and Australia each rewrote these rules — check before you apply.</p>
+<section class="hero hero-home">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow on-deep">Family Rights Atlas</p>
+      <h1>Can your family come <span>with you.</span></h1>
+      <p class="lede">No sign-up, no fee: pick a destination and your course below and get the three answers that decide a family’s move — can they come, can your spouse work, and what extra funds must you show, every one read against official immigration sources. Between 2024 and 2026, the UK, Canada and Australia each rewrote these rules — check before you apply.</p>
+      <div class="proof-stats">
+        <div class="stat"><b>60</b><span>checked combinations</span></div>
+        <div class="stat"><b>15</b><span>destinations</span></div>
+        <div class="stat"><b>4</b><span>study levels</span></div>
+      </div>
+    </div>
+    <div class="hero-panel" aria-label="A real checked verdict from the checker">
+      <span class="v-tag" style="background:#1B7A43;color:#fff;display:inline-block;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;padding:3px 10px;border-radius:999px">Your family can come</span>
+      <h3>Germany — Bachelor’s degree</h3>
+      <p>Family reunification is open to students at every level: your spouse applies for a family-reunification residence permit, and that permit allows unrestricted work in Germany.</p>
+      <p><strong>Work:</strong> Your spouse can work.</p>
+      <p><strong>Extra funds:</strong> No fixed family figure: you must show the household’s livelihood is secured and housing is adequate — your blocked account covers you; your family’s costs must be covered on top.</p>
+      <p class="small">A real verdict from the checker below — checked 5 December 2026 against official immigration sources.</p>
+      <p><a class="panel-link" href="#checker">Run the family checker ↓</a></p>
+    </div>
+  </div>
 </section>
 {TOOL_HTML}
 <div class="ad-slot" data-slot="results"></div>
-<section>
+<section class="band-tint">
+  <p class="eyebrow">What changed</p>
   <h2>The three doors that closed</h2>
   <div class="cards">
     <div class="card"><h3>United Kingdom — Jan 2024</h3><p>Dependants now only for research-based postgraduates and government-sponsored students. The taught master’s door closed. <a href="/uk-dependants-2024/">UK rules →</a></p></div>
@@ -284,7 +313,15 @@ PAGES["index.html"] = page(
   </div>
   <h2>Before you choose a country</h2>
   <p>Three questions decide a family’s life abroad: <strong>can they come, can your spouse work, and what extra funds must you prove?</strong> The <a href="/extra-funds-table/">extra-funds table</a> puts the money side by side, <a href="/children-and-schooling/">children and schooling</a> covers the school question, and the <a href="/change-log-2024-2026/">2024–2026 change log</a> shows how fast these rules are moving — which is why every page here carries its check date.</p>
-</section>""" + FAQ_HTML, TOOL_LD + FAQ_LD)
+</section>""" + FAQ_HTML + """
+<section class="closing-band">
+  <p class="eyebrow on-deep">Before you apply</p>
+  <h2>Check before you apply.</h2>
+  <p>Can they come, can your spouse work, and what extra funds must you show — three answers, checked against official immigration sources, in seconds.</p>
+  <p><a class="btn btn-light" href="#checker">Run the family checker</a></p>
+  <p class="small">""" + DISCLAIMER + """</p>
+</section>
+""", TOOL_LD + FAQ_LD)
 
 PAGES["uk-dependants-2024/index.html"] = page(
     "UK Student Dependants After January 2024 — Who Can Still Bring Family",
