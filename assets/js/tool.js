@@ -131,7 +131,62 @@
     return { dest: d.name, come: r.come, work: r.work, note: r.note, funds: d.funds };
   }
 
-  var api = { LEVELS: LEVELS, DESTS: DESTS, check: check };
+  /* "My comparisons" — saved combinations, stored in the visitor's own
+     browser (localStorage) only. Nothing is uploaded; no account.
+     Rows are built exclusively from check()'s existing fields. */
+  var SAVE_KEY = "fra-my-comparisons-v1";
+  var COME_SHORT = { yes: "Can come", limited: "Possible — with conditions", no: "Cannot come on this route" };
+  var WORK_SHORT = { yes: "Spouse can work", limited: "Spouse’s work rights are limited", no: "Spouse cannot work", na: "—" };
+
+  function levelLabel(levelId) {
+    for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i][0] === levelId) return LEVELS[i][1];
+    return levelId;
+  }
+
+  function parseSaved(raw) {
+    try {
+      var a = JSON.parse(raw || "[]");
+      if (!Array.isArray(a)) return [];
+      return a.filter(function (k) {
+        var p = String(k).split("|");
+        return p.length === 2 && !!DESTS[p[0]] && !!DESTS[p[0]].by[p[1]];
+      });
+    } catch (e) { return []; }
+  }
+
+  function loadSaved(storage) {
+    try { return parseSaved(storage.getItem(SAVE_KEY)); } catch (e) { return []; }
+  }
+
+  function persistSaved(storage, list) {
+    try { storage.setItem(SAVE_KEY, JSON.stringify(list)); } catch (e) { /* storage unavailable */ }
+    return list;
+  }
+
+  function addSaved(storage, destId, levelId) {
+    if (!check(destId, levelId)) return loadSaved(storage);
+    var list = loadSaved(storage), key = destId + "|" + levelId;
+    if (list.indexOf(key) === -1) list.push(key);
+    return persistSaved(storage, list);
+  }
+
+  function removeSaved(storage, key) {
+    return persistSaved(storage, loadSaved(storage).filter(function (k) { return k !== key; }));
+  }
+
+  function comparisonRows(list) {
+    return list.map(function (key) {
+      var p = String(key).split("|"), r = check(p[0], p[1]);
+      if (!r) return null;
+      return { key: key, dest: r.dest, level: levelLabel(p[1]),
+               come: COME_SHORT[r.come], work: WORK_SHORT[r.work],
+               note: r.note, funds: r.funds };
+    }).filter(function (row) { return !!row; });
+  }
+
+  var api = { LEVELS: LEVELS, DESTS: DESTS, check: check, SAVE_KEY: SAVE_KEY,
+              loadSaved: loadSaved, addSaved: addSaved, removeSaved: removeSaved,
+              comparisonRows: comparisonRows };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var COME = { yes: ["Your family can come", "v-allowed"], limited: ["Possible — with conditions", "v-declare"], no: ["Your family cannot come on this route", "v-banned"] };
@@ -149,6 +204,47 @@
       (WORK[r.work] ? "<p><strong>Work:</strong> " + WORK[r.work] + "</p>" : "") +
       "<p><strong>Extra funds:</strong> " + r.funds + "</p>" +
       '<p class="small">Checked 5 December 2026 against official immigration sources. Information, not legal advice — family cases turn on individual facts, and immigration offices decide.</p></div>';
+    var key = dest + "|" + level;
+    var isSaved = loadSaved(window.localStorage).indexOf(key) !== -1;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn save-btn";
+    btn.textContent = isSaved ? "Saved to My comparisons ✓" : "Save to My comparisons";
+    btn.addEventListener("click", function () {
+      if (loadSaved(window.localStorage).indexOf(key) !== -1) removeSaved(window.localStorage, key);
+      else addSaved(window.localStorage, dest, level);
+      render();
+      renderSaved();
+    });
+    out.querySelector(".verdict").appendChild(btn);
+  }
+
+  function renderSaved() {
+    var box = document.getElementById("fr-saved");
+    if (!box) return;
+    var rows = comparisonRows(loadSaved(window.localStorage));
+    if (!rows.length) {
+      box.innerHTML = '<p class="small">Nothing saved yet. Check a combination above and press “Save to My comparisons” — it will appear here, side by side with the others.</p>';
+      return;
+    }
+    var html = '<div style="overflow-x:auto"><table class="data compare-table"><thead><tr>' +
+      "<th>Destination</th><th>Your course</th><th>Family can come</th><th>Spouse can work</th><th>Extra funds</th><th>Note</th><th></th>" +
+      "</tr></thead><tbody>";
+    rows.forEach(function (row) {
+      html += "<tr><td>" + row.dest + "</td><td>" + row.level + "</td><td>" + row.come + "</td><td>" + row.work +
+        "</td><td>" + row.funds + "</td><td>" + row.note + "</td>" +
+        '<td><button type="button" class="btn btn-small" data-remove="' + row.key + '">Remove</button></td></tr>';
+    });
+    html += "</tbody></table></div>" +
+      '<p class="small">Same checked answers as the checker above — nothing added, nothing summarised away. Checked 5 December 2026 against official immigration sources. Information, not legal advice.</p>';
+    box.innerHTML = html;
+    box.querySelectorAll("[data-remove]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        removeSaved(window.localStorage, b.getAttribute("data-remove"));
+        render();
+        renderSaved();
+      });
+    });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -162,5 +258,6 @@
     });
     sd.addEventListener("change", render); sl.addEventListener("change", render);
     render();
+    renderSaved();
   });
 })();

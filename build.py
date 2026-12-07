@@ -208,6 +208,11 @@ TOOL_HTML = """<section class="tool" id="checker">
   </div>
   <div id="fr-result" aria-live="polite"></div>
 </section>
+<section class="tool saved-tool" id="my-comparisons">
+  <h2>My comparisons</h2>
+  <p>Checking more than one country? Save each combination and compare them side by side — can they come, can your spouse work, and the extra funds — using exactly the same checked answers as the checker above. <strong>Saved on this device only</strong>, in your browser’s storage: nothing is uploaded, there is no account, and clearing your browser data clears the list.</p>
+  <div id="fr-saved" aria-live="polite"></div>
+</section>
 <script src="/assets/js/tool.js"></script>"""
 
 PAGES = {}
@@ -239,13 +244,14 @@ FAQ_HTML = """
 
 PAGES["index.html"] = page(
     "Family Rights Atlas — Can Your Family Come on Your Student Visa?",
-    "The 2024–2026 dependant crackdowns, checked country by country: who can bring a spouse and children, whether your spouse can work, and the extra funds each country demands.",
+    "Free checker — can your family come on your student visa? 60 checked combinations across 15 destinations and 4 study levels: who can bring a spouse and children, whether your spouse can work, and the extra funds each country demands.",
     "/", f"""
 <section class="hero">
-  <h1>Study abroad — <span>can your family come with you?</span></h1>
-  <p class="lede">Between 2024 and 2026, the UK, Canada and Australia each rewrote who may bring a family on a student visa — and thousands of students learned the new rules after they had already chosen a course. Check before you apply: 15 destinations, every study level.</p>
+  <h1>Can your family come with you? <span>Get the answer in seconds — free.</span></h1>
+  <p class="lede">No sign-up, no fee: pick a destination and your course below and get the three answers that decide a family’s move — can they come, can your spouse work, and what extra funds must you show. <strong>60 checked combinations: 15 destinations × 4 study levels</strong>, every one read against official immigration sources. Between 2024 and 2026, the UK, Canada and Australia each rewrote these rules — check before you apply.</p>
 </section>
 {TOOL_HTML}
+<div class="ad-slot" data-slot="results"></div>
 <section>
   <h2>The three doors that closed</h2>
   <div class="cards">
@@ -589,6 +595,14 @@ def build():
             _block = f'<section><h2>Related pages</h2><ul class="notes">{_links}</ul></section>\n'
             html = html.replace('<div class="ad-slot" data-slot="page-bottom"></div>',
                                 _block + '<div class="ad-slot" data-slot="page-bottom"></div>', 1)
+            # Wave 3 ads: one in-content 300x250 right after the intro (hero)
+            # section, where readers actually are — never over content.
+            _hero = html.find('class="hero"')
+            if _hero != -1:
+                _close = html.find('</section>', _hero)
+                if _close != -1:
+                    _at = _close + len('</section>')
+                    html = html[:_at] + '\n<div class="ad-slot" data-slot="in-content"></div>' + html[_at:]
         path = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
