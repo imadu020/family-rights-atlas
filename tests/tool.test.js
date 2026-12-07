@@ -114,4 +114,78 @@ ok("comparison of an empty list is empty", () => {
   assert.deepStrictEqual(api.comparisonRows([]), []);
 });
 
+/* --- couple checker (Wave C): two partners x one destination --- */
+ok("couple run deep-equals the two individual check() outputs", () => {
+  const res = api.coupleCheck("germany", "bachelor", "phd");
+  assert.ok(res);
+  assert.deepStrictEqual(res.a, api.check("germany", "bachelor"));
+  assert.deepStrictEqual(res.b, api.check("germany", "phd"));
+  assert.strictEqual(res.dest, api.check("germany", "bachelor").dest);
+  // seeded pair where the two verdicts genuinely differ
+  const res2 = api.coupleCheck("united-kingdom", "bachelor", "phd");
+  assert.deepStrictEqual(res2.a, api.check("united-kingdom", "bachelor"));
+  assert.deepStrictEqual(res2.b, api.check("united-kingdom", "phd"));
+  assert.notDeepStrictEqual(res2.a, res2.b);
+  // invalid input yields no couple result at all
+  assert.strictEqual(api.coupleCheck("atlantis", "phd", "phd"), null);
+  assert.strictEqual(api.coupleCheck("spain", "phd", "kindergarten"), null);
+});
+
+ok("couple run matches individual check() for every destination and level pair", () => {
+  for (const destId of Object.keys(api.DESTS))
+    for (const [la] of api.LEVELS)
+      for (const [lb] of api.LEVELS) {
+        const res = api.coupleCheck(destId, la, lb);
+        assert.deepStrictEqual(res.a, api.check(destId, la), destId + "/" + la);
+        assert.deepStrictEqual(res.b, api.check(destId, lb), destId + "/" + lb);
+      }
+});
+
+ok("combined line is composed ONLY of the two verdicts' own note fields", () => {
+  for (const destId of Object.keys(api.DESTS))
+    for (const [la] of api.LEVELS)
+      for (const [lb] of api.LEVELS) {
+        const res = api.coupleCheck(destId, la, lb);
+        const a = api.check(destId, la), b = api.check(destId, lb);
+        // substring-verified: both notes appear verbatim, and removing
+        // them leaves nothing but the single joining space
+        assert.ok(res.combined.includes(a.note), destId + "/" + la);
+        assert.ok(res.combined.includes(b.note), destId + "/" + lb);
+        assert.strictEqual(res.combined, a.note + " " + b.note);
+        assert.strictEqual(res.combined.replace(a.note, "").replace(b.note, ""), " ");
+      }
+});
+
+/* --- printable comparison dossier (Wave C) --- */
+ok("dossier renders exactly the saved comparisons, with date + disclaimer", () => {
+  const keys = ["germany|bachelor", "spain|phd", "denmark|taught-short"];
+  const d = api.dossierData(keys);
+  assert.deepStrictEqual(d.rows, api.comparisonRows(keys));
+  assert.strictEqual(d.rows.length, keys.length);
+  for (const row of d.rows) {
+    const [destId, levelId] = row.key.split("|");
+    const r = api.check(destId, levelId);
+    assert.strictEqual(row.note, r.note);   // verbatim
+    assert.strictEqual(row.funds, r.funds); // verbatim
+  }
+  assert.strictEqual(d.checked, api.CHECKED_DATE);
+  assert.ok(d.checked.length > 0);
+  assert.ok(d.disclaimer.includes("not legal advice"));
+  assert.ok(d.disclaimer.includes(d.checked));
+  assert.deepStrictEqual(api.dossierData([]).rows, []);
+});
+
+ok("built homepage carries the couple checker + dossier print surface", () => {
+  const fs = require("fs");
+  const html = fs.readFileSync(__dirname + "/../index.html", "utf8");
+  for (const id of ["fr-couple-dest", "fr-couple-level-a", "fr-couple-level-b", "fr-couple-result", "my-comparisons"])
+    assert.ok(html.includes('id="' + id + '"'), id);
+  const css = fs.readFileSync(__dirname + "/../assets/css/style.css", "utf8");
+  assert.ok(css.includes("@media print"), "print CSS present");
+  assert.ok(css.includes("#my-comparisons"), "print CSS targets the dossier");
+  const js = fs.readFileSync(__dirname + "/../assets/js/tool.js", "utf8");
+  assert.ok(js.includes("Print comparison dossier"), "print button rendered");
+  assert.ok(js.includes("window.print()"), "print is the export surface");
+});
+
 console.log("\n" + passed + " tests passed");

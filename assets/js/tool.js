@@ -184,9 +184,37 @@
     }).filter(function (row) { return !!row; });
   }
 
+  /* "Couple checker" (Wave C) — two partners, one destination. Each partner
+     is run through the EXISTING check() with their own course level; the two
+     verdicts are shown side by side. The combined line is ONLY the two
+     verdicts' own note fields, verbatim, joined with a single space — no new
+     wording, no new interpretation. If either verdict is missing, there is
+     no couple result at all. */
+  var CHECKED_DATE = "5 December 2026";
+  var NOT_LEGAL_ADVICE = "Checked " + CHECKED_DATE + " against official immigration sources. " +
+    "Information, not legal advice — family cases turn on individual facts, and immigration offices decide.";
+
+  function coupleCheck(destId, levelA, levelB) {
+    var a = check(destId, levelA), b = check(destId, levelB);
+    if (!a || !b) return null;
+    var combined = (a.note && b.note) ? a.note + " " + b.note : null;
+    return { dest: a.dest, a: a, b: b, combined: combined };
+  }
+
+  /* Printable comparison dossier (Wave C) — the print view of My
+     Comparisons. Rows are exactly comparisonRows(): the saved comparisons,
+     verbatim note/funds fields, plus the check date and the
+     not-legal-advice line. Print is the export surface; there is no
+     download. */
+  function dossierData(list) {
+    return { rows: comparisonRows(list), checked: CHECKED_DATE, disclaimer: NOT_LEGAL_ADVICE };
+  }
+
   var api = { LEVELS: LEVELS, DESTS: DESTS, check: check, SAVE_KEY: SAVE_KEY,
               loadSaved: loadSaved, addSaved: addSaved, removeSaved: removeSaved,
-              comparisonRows: comparisonRows };
+              comparisonRows: comparisonRows, coupleCheck: coupleCheck,
+              dossierData: dossierData, CHECKED_DATE: CHECKED_DATE,
+              NOT_LEGAL_ADVICE: NOT_LEGAL_ADVICE };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var COME = { yes: ["Your family can come", "v-allowed"], limited: ["Possible — with conditions", "v-declare"], no: ["Your family cannot come on this route", "v-banned"] };
@@ -227,17 +255,23 @@
       box.innerHTML = '<p class="small">Nothing saved yet. Check a combination above and press “Save to My comparisons” — it will appear here, side by side with the others.</p>';
       return;
     }
-    var html = '<div style="overflow-x:auto"><table class="data compare-table"><thead><tr>' +
+    var dossier = dossierData(loadSaved(window.localStorage));
+    var html = '<div class="dossier-only"><h2>Family Rights Atlas — comparison dossier</h2>' +
+      "<p>" + dossier.disclaimer + "</p><p>Checked: " + dossier.checked + "</p></div>" +
+      '<div style="overflow-x:auto"><table class="data compare-table"><thead><tr>' +
       "<th>Destination</th><th>Your course</th><th>Family can come</th><th>Spouse can work</th><th>Extra funds</th><th>Note</th><th></th>" +
       "</tr></thead><tbody>";
-    rows.forEach(function (row) {
+    dossier.rows.forEach(function (row) {
       html += "<tr><td>" + row.dest + "</td><td>" + row.level + "</td><td>" + row.come + "</td><td>" + row.work +
         "</td><td>" + row.funds + "</td><td>" + row.note + "</td>" +
         '<td><button type="button" class="btn btn-small" data-remove="' + row.key + '">Remove</button></td></tr>';
     });
     html += "</tbody></table></div>" +
-      '<p class="small">Same checked answers as the checker above — nothing added, nothing summarised away. Checked 5 December 2026 against official immigration sources. Information, not legal advice.</p>';
+      '<p class="small">Same checked answers as the checker above — nothing added, nothing summarised away. ' + NOT_LEGAL_ADVICE + "</p>" +
+      '<p><button type="button" class="btn print-btn">Print comparison dossier</button></p>';
     box.innerHTML = html;
+    var printBtn = box.querySelector(".print-btn");
+    if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
     box.querySelectorAll("[data-remove]").forEach(function (b) {
       b.addEventListener("click", function () {
         removeSaved(window.localStorage, b.getAttribute("data-remove"));
@@ -247,17 +281,58 @@
     });
   }
 
+  function coupleCard(r, label) {
+    var C = COME[r.come];
+    return '<div class="verdict ' + C[1] + '"><span class="v-tag">' + C[0] + '</span>' +
+      "<h3>" + label + " — " + r.dest + "</h3><p>" + r.note + "</p>" +
+      (WORK[r.work] ? "<p><strong>Work:</strong> " + WORK[r.work] + "</p>" : "") +
+      "<p><strong>Extra funds:</strong> " + r.funds + "</p></div>";
+  }
+
+  function renderCouple() {
+    var destEl = document.getElementById("fr-couple-dest");
+    var aEl = document.getElementById("fr-couple-level-a");
+    var bEl = document.getElementById("fr-couple-level-b");
+    var out = document.getElementById("fr-couple-result");
+    if (!destEl || !aEl || !bEl || !out) return;
+    var res = coupleCheck(destEl.value, aEl.value, bEl.value);
+    if (!res) { out.innerHTML = ""; return; }
+    var html = '<div class="couple-grid">' + coupleCard(res.a, "Partner A") + coupleCard(res.b, "Partner B") + "</div>";
+    if (res.combined) {
+      html += '<div class="couple-combined"><h3>What this means together</h3><p>' + res.combined + "</p></div>";
+    }
+    html += '<p class="small">' + NOT_LEGAL_ADVICE + "</p>";
+    out.innerHTML = html;
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var sd = document.getElementById("fr-dest"), sl = document.getElementById("fr-level");
     if (!sd) return;
-    Object.keys(DESTS).forEach(function (k) {
-      var o = document.createElement("option"); o.value = k; o.textContent = DESTS[k].name; sd.appendChild(o);
-    });
-    LEVELS.forEach(function (l) {
-      var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1]; sl.appendChild(o);
-    });
+    function fillDest(sel) {
+      if (!sel) return;
+      Object.keys(DESTS).forEach(function (k) {
+        var o = document.createElement("option"); o.value = k; o.textContent = DESTS[k].name; sel.appendChild(o);
+      });
+    }
+    function fillLevel(sel) {
+      if (!sel) return;
+      LEVELS.forEach(function (l) {
+        var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1]; sel.appendChild(o);
+      });
+    }
+    fillDest(sd); fillLevel(sl);
     sd.addEventListener("change", render); sl.addEventListener("change", render);
     render();
     renderSaved();
+    var cd = document.getElementById("fr-couple-dest"),
+        ca = document.getElementById("fr-couple-level-a"),
+        cb = document.getElementById("fr-couple-level-b");
+    if (cd && ca && cb) {
+      fillDest(cd); fillLevel(ca); fillLevel(cb);
+      cd.addEventListener("change", renderCouple);
+      ca.addEventListener("change", renderCouple);
+      cb.addEventListener("change", renderCouple);
+      renderCouple();
+    }
   });
 })();

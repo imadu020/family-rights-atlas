@@ -101,6 +101,24 @@ input[type="date"],input[type="number"]{width:100%;padding:12px;border:1px solid
 table.compare-table td:first-child{font-weight:700}
 .saved-tool{background:#fff}
 
+/* Couple checker + printable comparison dossier (Wave C) */
+.couple-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.couple-grid .verdict{margin-top:0}
+.couple-combined{background:#fff;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:16px 18px;margin-top:14px}
+.couple-combined h3{margin-top:0}
+.dossier-only{display:none}
+@media (max-width:760px){.couple-grid{grid-template-columns:1fr}}
+@media print{
+  /* Scoped with :has() so printing any other page is completely unaffected. */
+  body:has(#my-comparisons)>*{display:none !important}
+  body:has(#my-comparisons)>main{display:block !important}
+  body:has(#my-comparisons) main>*{display:none !important}
+  body:has(#my-comparisons) main>#my-comparisons{display:block !important;border:none;background:#fff;margin:0;padding:0}
+  #my-comparisons [data-remove],#my-comparisons .print-btn{display:none !important}
+  #my-comparisons .dossier-only{display:block !important}
+  #my-comparisons table.compare-table{font-size:11px}
+  #my-comparisons table.compare-table th:last-child,#my-comparisons table.compare-table td:last-child{display:none}
+}
 .ad-slot{margin:22px auto;text-align:center}
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#666);text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
