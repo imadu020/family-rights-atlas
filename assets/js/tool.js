@@ -2,8 +2,12 @@
    Pure logic exported for headless tests; DOM wiring in the browser only.
    Rules from official immigration sources (GOV.UK, IRCC, Home Affairs,
    BAMF/auswaertiges-amt, US State Dept, Irish ISD, IND, INZ, ISA Japan,
-   Migrationsverket, Spanish BOE), checked 5 Dec 2026.
-   come: yes | limited | no.  work: yes | limited | no | na. */
+   Migrationsverket, Spanish BOE), checked 5 Dec 2026, re-verified
+   8 Dec 2026 (see REVIEW_8DEC.md and the change log for the corrections).
+   come: yes | limited | no.  work: yes | limited | no | na.
+   R()'s optional 4th field, watch, is an exception that can flip the
+   headline answer for a defined class of student — rendered as its own
+   line so a "no" is never the whole story where an exception exists. */
 (function () {
   "use strict";
 
@@ -14,30 +18,62 @@
     ["phd", "Research master’s / PhD"]
   ];
 
-  function R(come, work, note) { return { come: come, work: work, note: note }; }
+  function R(come, work, note, watch) { return { come: come, work: work, note: note, watch: watch || null }; }
+
+  /* The guide page on this site for each destination (where one exists),
+     and the official source each verdict is checked against. Rendered in
+     every verdict so the trust claim has a click behind it. URLs live-
+     verified 8 Dec 2026 (REVIEW_8DEC.md). */
+  var GUIDES = {
+    "united-kingdom": "/uk-dependants-2024/", "canada": "/canada-sowp-2025/",
+    "australia": "/australia-october-2026/", "germany": "/germany-family-reunification/",
+    "united-states": "/usa-f2-rules/", "denmark": "/denmark-october-2026/",
+    "finland": "/finland-family-permit/", "norway": "/norway-family-immigration/",
+    "ireland": "/ireland-student-dependants/", "france": "/france-student-family/",
+    "netherlands": "/netherlands-student-partner/", "new-zealand": "/new-zealand-student-family/",
+    "japan": "/japan-dependant-status/", "sweden": "/sweden-student-family/",
+    "spain": "/spain-student-family-stay/"
+  };
+  var SOURCES = {
+    "united-kingdom": ["GOV.UK — Student visa: your partner and children", "https://www.gov.uk/student-visa/family-members"],
+    "canada": ["IRCC — Help your spouse or common-law partner work in Canada", "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/help-your-spouse-common-law-partner-work-canada.html"],
+    "australia": ["Department of Home Affairs — Student visa (subclass 500)", "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"],
+    "germany": ["Make it in Germany — family reunification", "https://www.make-it-in-germany.com/en/visa-residence/family-reunification"],
+    "united-states": ["US Department of State — Student visa", "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"],
+    "ireland": ["Immigration Service Delivery — coming to study in Ireland", "https://www.irishimmigration.ie/coming-to-study-in-ireland/"],
+    "france": ["France-Visas — the official French visa portal", "https://france-visas.gouv.fr/en/"],
+    "netherlands": ["IND — residence permit for partner", "https://ind.nl/en/residence-permits/family-and-partner/residence-permit-for-partner"],
+    "new-zealand": ["Immigration New Zealand — Partner of a Student Work Visa", "https://www.immigration.govt.nz/visas/partner-of-a-student-work-visa/"],
+    "japan": ["Immigration Services Agency of Japan — Dependent status", "https://www.moj.go.jp/isa/applications/status/dependent.html"],
+    "sweden": ["Swedish Migration Agency — studying in Sweden", "https://www.migrationsverket.se/en/you-want-to-apply/study.html"],
+    "spain": ["BOE — Real Decreto 1155/2024 (Reglamento de Extranjería)", "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099"],
+    "finland": ["Migri — income requirement for family members", "https://migri.fi/en/income-requirement"],
+    "norway": ["UDI — want to apply: family immigration", "https://www.udi.no/en/want-to-apply/family-immigration/"],
+    "denmark": ["SIRI / New to Denmark — accompanying family members", "https://nyidanmark.dk/en-GB/You-want-to-apply/Family/Accompanying-family-members"]
+  };
 
   var DESTS = {
     "united-kingdom": { name: "United Kingdom",
       funds: "Per dependant: £845 per month (London) or £680 per month (outside London), for up to 9 months — held 28 days like your own funds.",
       by: {
-        bachelor: R("no", "na", "Since 1 January 2024, only research-based postgraduate students and government-sponsored students can bring dependants. A bachelor’s student cannot."),
-        "taught-short": R("no", "na", "A taught master’s no longer qualifies, however strong the university. Only research-based higher degrees (RQF level 7+, at least 9 months) and government-sponsored courses of 6+ months qualify."),
-        "taught-long": R("no", "na", "Length does not rescue a taught course: the UK test is research-based, not duration. Only research degrees and government sponsorship qualify."),
+        bachelor: R("no", "na", "Since 1 January 2024, only research-based postgraduate students and government-sponsored students can bring dependants. A bachelor’s student cannot.", "Government sponsorship flips this: a government-sponsored student on a course of 6 months or more CAN bring dependants, at any level."),
+        "taught-short": R("no", "na", "A taught master’s no longer qualifies, however strong the university. Only research-based higher degrees (RQF level 7+, at least 9 months) and government-sponsored courses of 6+ months qualify.", "Government sponsorship flips this: a government-sponsored student on a course of 6 months or more CAN bring dependants, even on a taught course."),
+        "taught-long": R("no", "na", "Length does not rescue a taught course: the UK test is research-based, not duration. Only research degrees and government sponsorship qualify.", "Government sponsorship flips this: a government-sponsored student on a course of 6 months or more CAN bring dependants, even on a taught course."),
         phd: R("yes", "yes", "PhD and other research-based higher-degree students (RQF 7+, 9+ months) can bring a partner and children. A dependant partner can usually work full-time (some jobs, like professional sportsperson, are excluded).") } },
     canada: { name: "Canada",
       funds: "Your proof of funds rises with family size — the federal table runs from CAD 23,448 (you alone) to CAD 62,054 (family of 7), from 1 September 2026.",
       by: {
-        bachelor: R("no", "na", "Since 21 January 2025, open work permits for spouses are limited to master’s (16+ months), doctoral and listed professional programmes. A bachelor’s student’s spouse is outside the measure."),
-        "taught-short": R("no", "na", "A master’s under 16 months no longer qualifies your spouse for an open work permit since 21 January 2025."),
+        bachelor: R("no", "na", "Since 21 January 2025, open work permits for spouses are limited to master’s (16+ months), doctoral and listed professional programmes. A bachelor’s student’s spouse is outside the measure.", "A listed professional degree flips this: spouses of students in listed professional programmes (such as medicine, law, pharmacy, engineering, nursing and education) DO qualify — if that is your programme, the answer is yes."),
+        "taught-short": R("no", "na", "A master’s under 16 months no longer qualifies your spouse for an open work permit since 21 January 2025.", "A listed professional degree flips this: spouses of students in listed professional programmes (such as medicine, law, pharmacy, engineering, nursing and education) DO qualify, whatever the programme length."),
         "taught-long": R("yes", "yes", "A master’s programme of 16 months or longer qualifies: your spouse can apply for an open work permit (SOWP). Note: dependent children are no longer eligible under the family work-permit measure — children apply on their own status."),
         phd: R("yes", "yes", "Doctoral students qualify for spousal open work permits. Dependent children are no longer covered by the family measure and apply separately.") } },
     australia: { name: "Australia",
       funds: "Where family can be included: partner adds A$10,394 a year, each child A$4,449, plus A$13,502 a year for a school-age child, to the A$29,710 base.",
       by: {
-        bachelor: R("no", "na", "From 2 October 2026, including family on a student visa is restricted to listed exemptions (such as PhD and certain sponsored or scholarship students). A bachelor’s student is generally outside them, and adding family later as subsequent entrants is closed."),
-        "taught-short": R("no", "na", "From 2 October 2026, family inclusion is limited to exemptions. A taught master’s is generally not one of them — check the exemption list for sponsored and scholarship cases."),
-        "taught-long": R("no", "na", "Duration does not change the October 2026 position: outside the exemptions, family cannot be added, and subsequent-entrant applications are closed."),
-        phd: R("yes", "yes", "PhD students sit inside the exemptions and can include family. A student’s partner has unlimited work rights where the student studies a master’s by research or PhD; other student partners are capped at 48 hours a fortnight.") } },
+        bachelor: R("no", "na", "From 2 October 2026, including family on a student visa is restricted to listed exemptions (such as PhD and certain sponsored or scholarship students). A bachelor’s student is generally outside them, and adding family later as subsequent entrants is closed.", "Check the full exemption list before concluding: it also covers eligible nationals of Pacific Island and ASEAN countries, and students whose family is already included on a current visa."),
+        "taught-short": R("no", "na", "From 2 October 2026, family inclusion is limited to exemptions. A taught master’s is generally not one of them — check the exemption list for sponsored and scholarship cases.", "Check the full exemption list before concluding: it also covers eligible nationals of Pacific Island and ASEAN countries, and students whose family is already included on a current visa."),
+        "taught-long": R("no", "na", "Duration does not change the October 2026 position: outside the exemptions, family cannot be added, and subsequent-entrant applications are closed.", "Check the full exemption list before concluding: it also covers eligible nationals of Pacific Island and ASEAN countries, and students whose family is already included on a current visa."),
+        phd: R("yes", "yes", "PhD students sit inside the exemptions and can include family. Partner work rights (Home Affairs condition 8104): a partner has unlimited work rights where the student studies a master’s — coursework, extended or by research — or a doctorate. Partners of other students are capped at 48 hours a fortnight, and the family cap applies at all times, including course breaks — unlike the student’s own cap, which pauses out of session.") } },
     germany: { name: "Germany",
       funds: "No fixed family figure: you must show the household’s livelihood is secured and housing is adequate — your blocked account covers you; your family’s costs must be covered on top.",
       by: {
@@ -53,7 +89,7 @@
         "taught-long": R("yes", "no", "F-2 dependants can accompany you. Your spouse cannot work at all on F-2; children may attend school full-time."),
         phd: R("yes", "no", "F-2 dependants can accompany you for the whole doctorate. Your spouse still cannot work on F-2 — families plan around this from day one.") } },
     ireland: { name: "Ireland",
-      funds: "Where dependants are permitted at all, you must show funds for the whole household on top of the €12,000-a-year student living figure.",
+      funds: "Where dependants are permitted at all, you must show funds for the whole household on top of the €10,000-a-year student living figure (Immigration Service Delivery).",
       by: {
         bachelor: R("no", "na", "Ireland generally does not permit dependants of students, outside limited cases such as PhD study and some government-sponsored programmes."),
         "taught-short": R("no", "na", "Student dependants are generally not permitted in Ireland; a taught master’s is not one of the limited exceptions."),
@@ -76,7 +112,7 @@
     "new-zealand": { name: "New Zealand",
       funds: "You must show funds for yourself plus support for your family for the first year, at the rates Immigration New Zealand publishes.",
       by: {
-        bachelor: R("limited", "no", "A partner can usually only come on a visitor visa at bachelor’s level — the Partner of a Student Work Visa is reserved for higher and Green List qualifications. A visitor cannot work."),
+        bachelor: R("limited", "no", "A partner can usually only come on a visitor visa at bachelor’s level — the Partner of a Student Work Visa is reserved for higher and Green List qualifications. A visitor cannot work.", "A Green List qualification flips this: if your bachelor’s is a Green List qualification, your partner CAN apply for the Partner of a Student Work Visa with open work rights."),
         "taught-short": R("yes", "yes", "A master’s is level 9: your partner can apply for a Partner of a Student Work Visa and work in any job. Children can apply as dependants."),
         "taught-long": R("yes", "yes", "Your partner can apply for a Partner of a Student Work Visa with open work rights. Children can apply as dependants."),
         phd: R("yes", "yes", "Your partner can apply for a Partner of a Student Work Visa with open work rights, and PhD students pay domestic-level fees — the strongest family package in this guide.") } },
@@ -128,7 +164,8 @@
     var d = DESTS[destId];
     if (!d || !d.by[levelId]) return null;
     var r = d.by[levelId];
-    return { dest: d.name, come: r.come, work: r.work, note: r.note, funds: d.funds };
+    return { dest: d.name, come: r.come, work: r.work, note: r.note, funds: d.funds,
+             watch: r.watch || null, source: SOURCES[destId] || null, guide: GUIDES[destId] || null };
   }
 
   /* "My comparisons" — saved combinations, stored in the visitor's own
@@ -190,14 +227,19 @@
      verdicts' own note fields, verbatim, joined with a single space — no new
      wording, no new interpretation. If either verdict is missing, there is
      no couple result at all. */
-  var CHECKED_DATE = "5 December 2026";
+  var CHECKED_DATE = "8 December 2026";
   var NOT_LEGAL_ADVICE = "Checked " + CHECKED_DATE + " against official immigration sources. " +
     "Information, not legal advice — family cases turn on individual facts, and immigration offices decide.";
 
   function coupleCheck(destId, levelA, levelB) {
     var a = check(destId, levelA), b = check(destId, levelB);
     if (!a || !b) return null;
-    var combined = (a.note && b.note) ? a.note + " " + b.note : null;
+    /* Composed ONLY of the two verdicts' own note fields, verbatim. When
+       both partners picked the same level the notes are identical, so the
+       note is shown once — repeating it word-for-word added no meaning
+       (8 Dec 2026 fix; previously it printed twice). */
+    var combined = null;
+    if (a.note && b.note) combined = (a.note === b.note) ? a.note : a.note + " " + b.note;
     return { dest: a.dest, a: a, b: b, combined: combined };
   }
 
@@ -210,7 +252,7 @@
     return { rows: comparisonRows(list), checked: CHECKED_DATE, disclaimer: NOT_LEGAL_ADVICE };
   }
 
-  var api = { LEVELS: LEVELS, DESTS: DESTS, check: check, SAVE_KEY: SAVE_KEY,
+  var api = { LEVELS: LEVELS, DESTS: DESTS, SOURCES: SOURCES, GUIDES: GUIDES, check: check, SAVE_KEY: SAVE_KEY,
               loadSaved: loadSaved, addSaved: addSaved, removeSaved: removeSaved,
               comparisonRows: comparisonRows, coupleCheck: coupleCheck,
               dossierData: dossierData, CHECKED_DATE: CHECKED_DATE,
@@ -218,7 +260,15 @@
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var COME = { yes: ["Your family can come", "v-allowed"], limited: ["Possible — with conditions", "v-declare"], no: ["Your family cannot come on this route", "v-banned"] };
-  var WORK = { yes: "Your spouse can work.", limited: "Your spouse’s work rights are limited — read the note.", no: "Your spouse cannot work on this route.", na: "" };
+  var WORK = { yes: "Your spouse can work.", limited: "Your spouse’s work rights are limited — read the note.", no: "Your spouse cannot work on this route.", na: "Not applicable — your family cannot join on this route, so there is no dependant work right to use." };
+
+  function verdictExtras(r) {
+    var html = "";
+    if (r.watch) html += '<p class="v-watch"><strong>Exception to check:</strong> ' + r.watch + "</p>";
+    if (r.guide) html += '<p><a href="' + r.guide + '">Read the full ' + r.dest + " guide →</a></p>";
+    if (r.source) html += '<p class="small">Official source: <a href="' + r.source[1] + '" target="_blank" rel="noopener">' + r.source[0] + "</a></p>";
+    return html;
+  }
 
   function render() {
     var dest = document.getElementById("fr-dest").value;
@@ -227,11 +277,12 @@
     var r = check(dest, level);
     if (!r) { out.innerHTML = ""; return; }
     var C = COME[r.come];
+    var fundsLabel = (r.come === "no") ? "Extra funds (the money test if a qualifying route applied)" : "Extra funds";
     out.innerHTML = '<div class="verdict ' + C[1] + '"><span class="v-tag">' + C[0] + '</span>' +
-      "<h3>" + r.dest + "</h3><p>" + r.note + "</p>" +
-      (WORK[r.work] ? "<p><strong>Work:</strong> " + WORK[r.work] + "</p>" : "") +
-      "<p><strong>Extra funds:</strong> " + r.funds + "</p>" +
-      '<p class="small">Checked 5 December 2026 against official immigration sources. Information, not legal advice — family cases turn on individual facts, and immigration offices decide.</p></div>';
+      "<h3>" + r.dest + "</h3><p>" + r.note + "</p>" + verdictExtras(r) +
+      "<p><strong>Work:</strong> " + WORK[r.work] + "</p>" +
+      "<p><strong>" + fundsLabel + ":</strong> " + r.funds + "</p>" +
+      '<p class="small">Checked ' + CHECKED_DATE + ' against official immigration sources. Information, not legal advice — family cases turn on individual facts, and immigration offices decide.</p></div>';
     var key = dest + "|" + level;
     var isSaved = loadSaved(window.localStorage).indexOf(key) !== -1;
     var btn = document.createElement("button");
@@ -283,10 +334,12 @@
 
   function coupleCard(r, label) {
     var C = COME[r.come];
+    var fundsLabel = (r.come === "no") ? "Extra funds (if a qualifying route applied)" : "Extra funds";
     return '<div class="verdict ' + C[1] + '"><span class="v-tag">' + C[0] + '</span>' +
       "<h3>" + label + " — " + r.dest + "</h3><p>" + r.note + "</p>" +
-      (WORK[r.work] ? "<p><strong>Work:</strong> " + WORK[r.work] + "</p>" : "") +
-      "<p><strong>Extra funds:</strong> " + r.funds + "</p></div>";
+      (r.watch ? '<p class="v-watch"><strong>Exception to check:</strong> ' + r.watch + "</p>" : "") +
+      "<p><strong>Work:</strong> " + WORK[r.work] + "</p>" +
+      "<p><strong>" + fundsLabel + ":</strong> " + r.funds + "</p></div>";
   }
 
   function renderCouple() {
@@ -300,6 +353,9 @@
     var html = '<div class="couple-grid">' + coupleCard(res.a, "Partner A") + coupleCard(res.b, "Partner B") + "</div>";
     if (res.combined) {
       html += '<div class="couple-combined"><h3>What this means together</h3><p>' + res.combined + "</p></div>";
+    }
+    if (res.a.source) {
+      html += '<p class="small">Official source: <a href="' + res.a.source[1] + '" target="_blank" rel="noopener">' + res.a.source[0] + "</a></p>";
     }
     html += '<p class="small">' + NOT_LEGAL_ADVICE + "</p>";
     out.innerHTML = html;
@@ -321,6 +377,12 @@
       });
     }
     fillDest(sd); fillLevel(sl);
+    /* Arriving from a guide page (/?dest=canada#checker) preselects that
+       destination, so the reader lands on the country they just read. */
+    try {
+      var want = new URLSearchParams(window.location.search).get("dest");
+      if (want && DESTS[want]) sd.value = want;
+    } catch (e) { /* no query string — defaults stand */ }
     sd.addEventListener("change", render); sl.addEventListener("change", render);
     render();
     renderSaved();

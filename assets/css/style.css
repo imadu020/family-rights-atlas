@@ -14,6 +14,7 @@
   --sh-2:0 2px 4px rgba(31,44,50,.08), 0 24px 48px -16px rgba(31,44,50,.28);
   --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px;
   --r-s:10px; --r-m:14px; --r-l:20px; --r-pill:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:96px}
@@ -39,7 +40,7 @@ p{margin:.6em 0}
 .brand-logo{border-radius:var(--r-s);flex:0 0 auto;display:block}
 .logo-mark{background:var(--brand);border-radius:var(--r-s);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 .site-head nav,.main-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.site-head nav a,.main-nav a{color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:var(--r-s);font-size:.98rem}
+.site-head nav a,.main-nav a{color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:var(--r-s);font-size:.98rem;min-height:44px;display:inline-flex;align-items:center}
 .site-head nav a:hover,.main-nav a:hover{background:var(--tint-1)}
 .main-nav a[aria-current="page"]{background:var(--brand);color:#fff}
 /* Hero — deep brand field (Pattern A on home, compact band on interiors) */
@@ -138,7 +139,7 @@ input[type="date"],input[type="number"]{width:100%;padding:12px;border:1px solid
 .fleet-group a:hover{text-decoration:underline}
 /* My comparisons (Wave 3) */
 .save-btn{margin-top:12px}
-.btn-small{padding:6px 12px;font-size:.85rem}
+.btn-small{padding:10px 14px;font-size:.85rem;min-height:44px}
 table.compare-table td:first-child{font-weight:700}
 .saved-tool{background:#fff}
 /* Couple checker + printable comparison dossier (Wave C) */
@@ -162,9 +163,26 @@ table.compare-table td:first-child{font-weight:700}
   #my-comparisons table.compare-table th:last-child,#my-comparisons table.compare-table td:last-child{display:none}
 }
 .ad-slot{margin:var(--s3) auto;text-align:center}
+/* CLS reserves (8 Dec 2026): every slot holds its unit's height before
+   the ad arrives, so content never jumps. Leader = 728x90 + label;
+   300x250 slots = 250 + label. Unfilled slots still remove themselves
+   (ads.js), which is a deliberate collapse, not a shift under content. */
+.ad-slot.leader-slot{min-height:118px}
+.ad-slot[data-slot="page-bottom"],.ad-slot[data-slot="results"],.ad-slot[data-slot="in-content"]{min-height:278px}
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#666);text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
 @media (max-width:760px){.ad-slot.leader-slot{display:none}}
+
+/* Masterpiece pass (8 Dec 2026) — one motion system + trust elements */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.checked-line{font-size:.92rem;color:var(--brand-ink);background:var(--tint-1);border-left:4px solid var(--brand);border-radius:0 var(--r-s) var(--r-s) 0;padding:10px 14px;margin:0 0 var(--s2)}
+.v-watch{background:#fdf6e0;border:1px solid #e3c878;border-radius:var(--r-s);padding:10px 14px}
+@keyframes fra-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.verdict{animation:fra-rise .45s var(--ease)}
+.sister-card{transition:border-color .18s var(--ease),transform .18s var(--ease)}
+.sister-card:hover{transform:translateY(-2px)}
+.btn{transition:background .18s var(--ease),transform .18s var(--ease)}
+.card{transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
 
 /* Pass 2 refinement — focus/selection/motion system */
 button,input,select,textarea{font:inherit}

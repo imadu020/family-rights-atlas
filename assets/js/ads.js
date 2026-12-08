@@ -38,6 +38,10 @@ window.ADS_CONFIG = {
   }
   function run() {
     document.querySelectorAll(".ad-slot[data-slot]").forEach(function (slot) {
+      /* The 728x90 leader is display:none at <=760px — don't inject (and
+         execute) a banner that can never be seen on phones. */
+      if (slot.getAttribute("data-slot") === "page-top" &&
+          window.matchMedia("(max-width:760px)").matches) { slot.remove(); return; }
       if (!fill(slot)) {
         /* No code yet: remove the empty slot so no blank box ever shows */
         setTimeout(function () { slot.remove(); }, 4500);

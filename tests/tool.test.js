@@ -147,13 +147,49 @@ ok("combined line is composed ONLY of the two verdicts' own note fields", () => 
       for (const [lb] of api.LEVELS) {
         const res = api.coupleCheck(destId, la, lb);
         const a = api.check(destId, la), b = api.check(destId, lb);
-        // substring-verified: both notes appear verbatim, and removing
-        // them leaves nothing but the single joining space
         assert.ok(res.combined.includes(a.note), destId + "/" + la);
         assert.ok(res.combined.includes(b.note), destId + "/" + lb);
-        assert.strictEqual(res.combined, a.note + " " + b.note);
-        assert.strictEqual(res.combined.replace(a.note, "").replace(b.note, ""), " ");
+        if (a.note === b.note) {
+          // 8 Dec 2026: identical notes are shown once, not repeated
+          // word-for-word (previously the same note printed twice)
+          assert.strictEqual(res.combined, a.note);
+        } else {
+          assert.strictEqual(res.combined, a.note + " " + b.note);
+          assert.strictEqual(res.combined.replace(a.note, "").replace(b.note, ""), " ");
+        }
       }
+});
+
+/* --- 8 Dec 2026: sources, guides, exceptions, corrected facts --- */
+ok("every destination carries an official source and a guide page", () => {
+  for (const destId of Object.keys(api.DESTS)) {
+    const r = api.check(destId, "phd");
+    assert.ok(r.source && /^https:\/\//.test(r.source[1]), destId + " source");
+    assert.ok(r.guide && r.guide.startsWith("/"), destId + " guide");
+    assert.strictEqual(api.SOURCES[destId], r.source);
+    assert.strictEqual(api.GUIDES[destId], r.guide);
+  }
+});
+
+ok("exceptions (watch) surface exactly where a class flips a 'no'", () => {
+  for (const lvl of ["bachelor", "taught-short", "taught-long"])
+    assert.ok(api.check("united-kingdom", lvl).watch.includes("Government sponsorship"), "UK " + lvl);
+  assert.ok(api.check("canada", "bachelor").watch.includes("professional degree"));
+  assert.ok(api.check("canada", "taught-short").watch.includes("professional degree"));
+  assert.ok(api.check("new-zealand", "bachelor").watch.includes("Green List"));
+  assert.ok(api.check("australia", "bachelor").watch.includes("Pacific Island"));
+  // and a plain yes carries no watch line
+  assert.strictEqual(api.check("germany", "phd").watch, null);
+});
+
+ok("corrected facts (8 Dec 2026 re-verification)", () => {
+  const ie = api.check("ireland", "phd");
+  assert.ok(ie.funds.includes("€10,000"), "Ireland figure is EUR 10,000 (ISD)");
+  assert.ok(!ie.funds.includes("€12,000"), "old EUR 12,000 figure is gone");
+  const au = api.check("australia", "phd");
+  assert.ok(au.note.includes("coursework"), "Australia: coursework master's partners unlimited");
+  assert.ok(au.note.includes("course breaks"), "Australia: family cap applies in breaks");
+  assert.strictEqual(api.CHECKED_DATE, "8 December 2026");
 });
 
 /* --- printable comparison dossier (Wave C) --- */

@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Family Rights Atlas — can your family come on your student visa?
-Static build, fleet pattern. Colour #37474F. Checked 5 December 2026.
+Static build, fleet pattern. Colour #37474F. Checked 5 December 2026,
+re-verified 8 December 2026 (REVIEW_8DEC.md: 4 release-blocking fact
+fixes — UK worked total, Australia partner work rights + exemption list,
+Ireland funds figure — plus official-source links on every verdict).
 Facts from official immigration sources (GOV.UK, IRCC, Home Affairs,
 German missions, US State Dept, ISD Ireland, IND, INZ, ISA, Migrationsverket)."""
 import json, os, re
 
 BASE = "https://family-rights-atlas.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "5 December 2026"
+CHECKED = "8 December 2026"
+CHECKED_ISO = "2026-12-08"
 DISCLAIMER = ("Family Rights Atlas gives general information from official immigration sources, "
               "checked on the date shown. It is not legal advice. Family cases turn on individual "
               "facts — confirm with the immigration authority or a licensed adviser before you apply.")
@@ -200,7 +204,25 @@ def breadcrumb_ld(title, path):
 def page(title, desc, path, body, ld_extra=""):
     if path != "/":
         ld_extra = ld_extra + breadcrumb_ld(title, path)
+        if path != "/privacy/":
+            art = {"@context": "https://schema.org", "@type": "Article",
+                   "headline": title.split(" — ")[0].split(" | ")[0],
+                   "dateModified": CHECKED_ISO,
+                   "mainEntityOfPage": BASE + path,
+                   "publisher": {"@type": "Organization", "name": "Family Rights Atlas"}}
+            ld_extra = ld_extra + '<script type="application/ld+json">' + json.dumps(art) + '</script>'
     return head(title, desc, path, ld_extra) + body + (directory() if path == "/" else "") + foot()
+
+
+def checked_line(source_label=None, source_url=None):
+    """The standard in-body trust line for guide pages: check date +
+    the official source + the not-legal-advice line, on the first
+    screen — not only in the footer (Phase 1 finding I-5)."""
+    src = ""
+    if source_label and source_url:
+        src = f' · Official source: <a href="{source_url}" target="_blank" rel="noopener">{source_label}</a>'
+    return (f'<p class="checked-line">Checked {CHECKED} against official immigration sources{src}'
+            ' · Information, not legal advice.</p>')
 
 
 TOOL_LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication",'
@@ -210,7 +232,8 @@ TOOL_LD = ('<script type="application/ld+json">{"@context":"https://schema.org",
 TOOL_HTML = """<section class="tool" id="checker">
   <p class="eyebrow">01 · Checker</p>
   <h2>The family checker</h2>
-  <p>Pick the destination and what you will study. You get the three answers families actually ask for: can they come, can your spouse work, and what extra money must you show.</p>
+  <p>Pick the destination and what you will study — the verdict updates as you choose. You get the three answers families actually ask for: can they come, can your spouse work, and what extra money must you show.</p>
+  <noscript><div class="warn-box"><p><strong>The checker needs JavaScript.</strong> Without it, use the country guides: <a href="/uk-dependants-2024/">UK</a>, <a href="/canada-sowp-2025/">Canada</a>, <a href="/australia-october-2026/">Australia</a>, <a href="/germany-family-reunification/">Germany</a>, <a href="/usa-f2-rules/">USA</a>, <a href="/denmark-october-2026/">Denmark</a>, <a href="/finland-family-permit/">Finland</a>, <a href="/norway-family-immigration/">Norway</a> — and the <a href="/extra-funds-table/">extra-funds table</a>.</p></div></noscript>
   <div class="tool-grid">
     <label>Destination
       <select id="fr-dest"></select>
@@ -224,7 +247,7 @@ TOOL_HTML = """<section class="tool" id="checker">
 <section class="tool" id="couple-checker">
   <p class="eyebrow">02 · Couples</p>
   <h2>The couple checker</h2>
-  <p>Both of you studying? Pick one destination and each partner’s course. Each partner gets exactly the same checked verdict the checker above gives them on their own — shown side by side, with the two verdicts’ own notes together underneath. Nothing new is worked out and nothing is reinterpreted.</p>
+  <p>Both of you studying? Pick one destination and each partner’s course. You each get your own checked verdict — exactly the same one the checker above gives — shown side by side: whether family could join each of you, and whether a spouse could work. The line underneath is the two verdicts’ own notes together (shown once if they are identical). Nothing new is worked out and nothing is reinterpreted.</p>
   <div class="tool-grid">
     <label>Destination
       <select id="fr-couple-dest"></select>
@@ -250,7 +273,7 @@ TOOL_HTML = """<section class="tool" id="checker">
 PAGES = {}
 
 FAQ_LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":['
- '{"@type":"Question","name":"Which countries let a student spouse work in 2026?","acceptedAnswer":{"@type":"Answer","text":"Germany, Finland, Sweden and Norway (on a family immigration permit) allow a student spouse to work at every degree level in this checker, and New Zealand allows it for level 9/10 and Green List qualifications. Denmark allows it only for PhD students families since 1 October 2026. The USA (F-2), Spain (student family stay) and the Netherlands (partner of a student) do not allow the spouse to work."}},'
+ '{"@type":"Question","name":"Which countries let a student spouse work in 2026?","acceptedAnswer":{"@type":"Answer","text":"Germany, Finland, Sweden and Norway (on a family immigration permit) allow a student spouse to work at every degree level in this checker. New Zealand allows it at master’s (level 9) and PhD level and for Green List qualifications; Japan allows limited work (up to 28 hours a week, with permission). Denmark allows it only for PhD students’ families since 1 October 2026. The USA (F-2), Spain (student family stay) and the Netherlands (partner of a student) do not allow the spouse to work."}},'
  '{"@type":"Question","name":"Can a taught master student bring dependants to the UK?","acceptedAnswer":{"@type":"Answer","text":"No. Since 1 January 2024, UK student dependants are limited to research-based postgraduate students (RQF level 7+, at least 9 months) and government-sponsored students on courses of 6 months or more."}},'
  '{"@type":"Question","name":"Can my spouse work in Spain on a student family stay?","acceptedAnswer":{"@type":"Answer","text":"No. Under Royal Decree 1155/2024, in force since 20 May 2025, family members of higher-education students can be granted a stay to accompany the student, but that stay does not authorise them to work."}},'
  '{"@type":"Question","name":"What changed in Denmark on 1 October 2026?","acceptedAnswer":{"@type":"Answer","text":"For students in state-approved bachelor and master programmes who apply on or after 1 October 2026, accompanying family members can no longer be granted a residence permit. PhD students are not affected, per SIRI."}},'
@@ -262,7 +285,7 @@ FAQ_HTML = """
   <p class="eyebrow">Official answers</p>
   <h2>Family questions, answered from the official rules</h2>
   <h3>Which countries let a student’s spouse work in 2026?</h3>
-  <p>Germany, Finland, Sweden and Norway (on a family immigration permit) allow it at every degree level in this checker, and New Zealand allows it for level 9/10 and Green List qualifications. Denmark allows it only for PhD students’ families since 1 October 2026. The USA (F-2), Spain (student family stay) and the Netherlands (partner of a student) do not allow the spouse to work at all.</p>
+  <p>Germany, Finland, Sweden and Norway (on a family immigration permit) allow it at every degree level in this checker. New Zealand allows it at master’s (level 9) and PhD level and for Green List qualifications; Japan allows limited work (up to 28 hours a week, with permission). Denmark allows it only for PhD students’ families since 1 October 2026. The USA (F-2), Spain (student family stay) and the Netherlands (partner of a student) do not allow the spouse to work at all.</p>
   <h3>Can a taught master’s student bring dependants to the UK?</h3>
   <p>No — since 1 January 2024, UK student dependants are limited to research-based postgraduate students and government-sponsored students. <a href="/uk-dependants-2024/">The UK page →</a></p>
   <h3>Can my spouse work in Spain on a student family stay?</h3>
@@ -276,8 +299,8 @@ FAQ_HTML = """
 </section>"""
 
 PAGES["index.html"] = page(
-    "Family Rights Atlas — Can Your Family Come on Your Student Visa?",
-    "Free checker — can your family come on your student visa? 60 checked combinations across 15 destinations and 4 study levels: who can bring a spouse and children, whether your spouse can work, and the extra funds each country demands.",
+    "Student Visa Family Rights Checker — Family Rights Atlas",
+    "Free checker — can your family come on your student visa? 60 checked combinations, 15 destinations: who can come, spouse work rights, extra funds.",
     "/", f"""
 <section class="hero hero-home">
   <div class="hero-grid">
@@ -297,7 +320,7 @@ PAGES["index.html"] = page(
       <p>Family reunification is open to students at every level: your spouse applies for a family-reunification residence permit, and that permit allows unrestricted work in Germany.</p>
       <p><strong>Work:</strong> Your spouse can work.</p>
       <p><strong>Extra funds:</strong> No fixed family figure: you must show the household’s livelihood is secured and housing is adequate — your blocked account covers you; your family’s costs must be covered on top.</p>
-      <p class="small">A real verdict from the checker below — checked 5 December 2026 against official immigration sources.</p>
+      <p class="small">A real verdict from the checker below — checked {CHECKED} against official immigration sources.</p>
       <p><a class="panel-link" href="#checker">Run the family checker ↓</a></p>
     </div>
   </div>
@@ -316,6 +339,13 @@ PAGES["index.html"] = page(
     <div class="card"><h3>Denmark — Oct 2026</h3><p>From 1 October 2026, new bachelor’s and master’s students can no longer bring accompanying family — PhD students are exempt. <a href="/denmark-october-2026/">Denmark rules →</a></p></div>
     <div class="card"><h3>Finland — family can work</h3><p>A family-ties permit gives your spouse an unrestricted right to work, at every degree level. <a href="/finland-family-permit/">Finland →</a></p></div>
     <div class="card"><h3>Norway — family immigration</h3><p>University students can be joined by family if the income test is met — and a spouse on the permit can work. <a href="/norway-family-immigration/">Norway →</a></p></div>
+    <div class="card"><h3>Ireland — PhD only</h3><p>Dependants are generally not permitted for students — PhD study and some sponsored programmes are the exceptions. <a href="/ireland-student-dependants/">Ireland →</a></p></div>
+    <div class="card"><h3>France — the visitor route</h3><p>No dependant visa attaches to a student visa; a spouse usually comes as a visitor, without work rights. <a href="/france-student-family/">France →</a></p></div>
+    <div class="card"><h3>Netherlands — come, no work</h3><p>A partner can join if the IND income norm is met — and is not allowed to work while you study. <a href="/netherlands-student-partner/">Netherlands →</a></p></div>
+    <div class="card"><h3>New Zealand — level 9 opens work</h3><p>A master’s or PhD student’s partner gets an open work visa; Green List bachelor’s qualifications qualify too. <a href="/new-zealand-student-family/">New Zealand →</a></p></div>
+    <div class="card"><h3>Japan — dependant status</h3><p>Family can hold Dependant status at every level; a spouse may work up to 28 hours a week with permission. <a href="/japan-dependant-status/">Japan →</a></p></div>
+    <div class="card"><h3>Sweden — family can work</h3><p>Family permits run alongside the student permit, and family members are generally allowed to work. <a href="/sweden-student-family/">Sweden →</a></p></div>
+    <div class="card"><h3>Spain — come, no work</h3><p>Family can accompany a higher-education student since May 2025 — the family stay carries no work right. <a href="/spain-student-family-stay/">Spain →</a></p></div>
     <div class="card"><h3>Taught master’s rescue plan</h3><p>Already holding a taught-master’s offer? The honest routes that still keep a family together. <a href="/taught-masters-with-family/">The guide →</a></p></div>
   </div>
   <h2>Before you choose a country</h2>
@@ -331,8 +361,8 @@ PAGES["index.html"] = page(
 """, TOOL_LD + FAQ_LD)
 
 PAGES["uk-dependants-2024/index.html"] = page(
-    "UK Student Dependants After January 2024 — Who Can Still Bring Family",
-    "Since 1 January 2024 only research-based postgraduate students (RQF 7+, 9+ months) and government-sponsored students can bring dependants to the UK. Dependant funds £845/£680 a month, and dependant work rights.",
+    "UK Student Dependants 2024 — Who Can Still Bring Family",
+    "Since 1 January 2024 only research-based postgraduates and government-sponsored students can bring UK dependants. Funds £845/£680 a month; work rights.",
     "/uk-dependants-2024/", """
 <section class="hero"><h1>The UK after January 2024: <span>research degrees only</span></h1>
 <p class="lede">For courses starting on or after 1 January 2024, the UK limited student dependants to two groups: students on research-based higher degrees, and government-sponsored students. Everyone else studies alone.</p></section>
@@ -345,15 +375,15 @@ PAGES["uk-dependants-2024/index.html"] = page(
 <li><strong>Taught master’s, bachelor’s, diplomas</strong> — no, whatever the university’s ranking.</li>
 </ul>
 <h2>The money</h2>
-<p>Each dependant needs <strong>£845 a month in London</strong> or <strong>£680 a month outside London</strong>, for up to 9 months, held for 28 days like your own maintenance. A partner and child in London therefore add up to £13,725 of evidence. The calculator at <a href="https://fundsproof.pages.dev">FundsProof</a> adds dependants to your UK total.</p>
+<p>Each dependant needs <strong>£845 a month in London</strong> or <strong>£680 a month outside London</strong>, for up to 9 months, held for 28 days like your own maintenance. A partner and child in London therefore add up to <strong>£15,210</strong> of evidence (£845 × 9 months × 2 dependants). The calculator at <a href="https://fundsproof.pages.dev">FundsProof</a> adds dependants to your UK total.</p>
 <h2>The work</h2>
 <p>A dependant partner can usually work full-time, including self-employment — with narrow exclusions such as professional sportsperson roles. That second income is exactly why the route mattered, and why its closure changed so many families’ plans.</p>
-<p><a href="/">Check another destination →</a></p>
+<p><a href="/?dest=united-kingdom#checker">Check another destination →</a></p>
 </section>""")
 
 PAGES["canada-sowp-2025/index.html"] = page(
-    "Canada SOWP After 21 January 2025 — Which Students’ Spouses Still Qualify",
-    "From 21 January 2025, spousal open work permits require a master's of 16+ months, a doctorate, or a listed professional degree. Dependent children are no longer in the family measure.",
+    "Canada SOWP 2025 — Which Students’ Spouses Still Qualify",
+    "From 21 January 2025, spousal open work permits require a master’s of 16+ months, a doctorate, or a listed professional degree. Children are out of the measure.",
     "/canada-sowp-2025/", """
 <section class="hero"><h1>Canada after 21 January 2025: <span>the 16-month line</span></h1>
 <p class="lede">Canada did not close the family door — it measured it. A spouse’s open work permit now turns on what you study and, for master’s students, exactly how long the programme runs.</p></section>
@@ -369,12 +399,12 @@ PAGES["canada-sowp-2025/index.html"] = page(
 <p>Dependent children are no longer eligible under the family work-permit measure. A child who wants to study applies for their own study permit; a younger child applies as a visitor or student in their own right. Families who planned around “everyone on one application” must now run parallel applications.</p>
 <h2>The money</h2>
 <p>Your proof of funds scales with the whole family — from CAD 23,448 for you alone to CAD 62,054 for a family of seven, on the table in force since 1 September 2026. Run your family size through the <a href="https://fundsproof.pages.dev/canada-proof-of-funds/">Canada funds calculator</a>.</p>
-<p><a href="/">Check another destination →</a></p>
+<p><a href="/?dest=canada#checker">Check another destination →</a></p>
 </section>""")
 
 PAGES["australia-october-2026/index.html"] = page(
-    "Australia’s October 2026 Family Change — Exemptions Only, No Subsequent Entrants",
-    "From 2 October 2026, including family on an Australian student visa is restricted to exemptions such as PhD and certain sponsored students — and adding family later is closed.",
+    "Australia’s Oct 2026 Family Change — Exemptions Only",
+    "From 2 October 2026, family on an Australian student visa is exemptions-only — PhD, sponsored, Pacific/ASEAN nationals — and adding family later is closed.",
     "/australia-october-2026/", """
 <section class="hero"><h1>Australia, 2 October 2026: <span>family by exemption only</span></h1>
 <p class="lede">Australia’s change is the sharpest of the three: from 2 October 2026, family members can be included on a student visa only where an exemption applies — and the old fallback, adding family later as subsequent entrants, is closed.</p></section>
@@ -383,20 +413,22 @@ PAGES["australia-october-2026/index.html"] = page(
 <ul>
 <li><strong>PhD students</strong> — family inclusion remains available.</li>
 <li><strong>Certain sponsored and scholarship students</strong> named in the exemption list.</li>
+<li><strong>Eligible nationals of Pacific Island and ASEAN countries</strong> named in the exemption list.</li>
+<li><strong>Students whose family is already included</strong> on a current student visa.</li>
 <li>Everyone else — bachelor’s, taught master’s, vocational — is generally outside, whatever the course length.</li>
 </ul>
 <h2>What “no subsequent entrants” means</h2>
 <p>Before, a student could arrive alone and apply to bring family later. That sequencing is gone: if your family is not includable at the start under an exemption, there is no later door. Families must decide before the first application, not after the first semester.</p>
 <h2>Work rights where family is included</h2>
-<p>The partner of a student studying a <strong>master’s by research or a PhD</strong> has unlimited work rights. Partners of other students who hold family status are capped at <strong>48 hours per fortnight</strong> — the same cap as the student.</p>
+<p>Under Home Affairs condition 8104, the partner of a student studying a <strong>master’s — coursework, extended or by research — or a PhD</strong> has unlimited work rights. Partners of other students who hold family status are capped at <strong>48 hours per fortnight</strong> — and for family members that cap applies <strong>at all times, including course breaks</strong>, unlike the student’s own cap, which pauses when the course is out of session.</p>
 <h2>The money</h2>
 <p>Where family is included: your A$29,710 base, plus <strong>A$10,394</strong> for a partner, <strong>A$4,449</strong> per child and <strong>A$13,502</strong> per school-age child, plus course fees and travel. <a href="https://fundsproof.pages.dev/australia-funds/">The Australia funds stack →</a></p>
-<p><a href="/">Check another destination →</a></p>
+<p><a href="/?dest=australia#checker">Check another destination →</a></p>
 </section>""")
 
 PAGES["germany-family-reunification/index.html"] = page(
     "Germany Family Reunification for Students — The Open Door",
-    "Germany lets students at every level bring a spouse, and the family-reunification permit allows the spouse to work without restriction. The real tests: livelihood and housing.",
+    "Germany lets students at every level bring a spouse, and the family permit allows unrestricted work. The real tests: livelihood, housing and insurance.",
     "/germany-family-reunification/", """
 <section class="hero"><h1>Germany: <span>the door that stayed open</span></h1>
 <p class="lede">While the UK, Canada and Australia narrowed their family routes, Germany kept the classic model: a student’s spouse applies for family reunification — and the permit that arrives allows unrestricted work.</p></section>
@@ -415,12 +447,12 @@ PAGES["germany-family-reunification/index.html"] = page(
 </ul>
 <h2>Why families choose it</h2>
 <p>No tuition at most public universities, a working spouse from arrival, and an 18-month post-study job-seeker permit afterwards. The trade-off is paperwork and the German language — not a closed door. <a href="https://fundsproof.pages.dev/germany-blocked-account/">The blocked-account guide →</a></p>
-<p><a href="/">Check another destination →</a></p>
+<p><a href="/?dest=germany#checker">Check another destination →</a></p>
 </section>""")
 
 PAGES["usa-f2-rules/index.html"] = page(
-    "USA F-2 Rules — Your Family Can Come; Your Spouse Can Never Work",
-    "F-2 dependants can accompany any F-1 student at any level. The price is absolute: an F-2 spouse may not work in the United States, in any job, ever, on that status.",
+    "USA F-2 Rules — Family Can Come; a Spouse Can Never Work",
+    "F-2 dependants can accompany any F-1 student at any level. The price is absolute: an F-2 spouse may not work in the United States, in any job, on that status.",
     "/usa-f2-rules/", """
 <section class="hero"><h1>The F-2 bargain: <span>together, on one income</span></h1>
 <p class="lede">The United States is the mirror image of the new UK rules: any F-1 student — bachelor’s, master’s, PhD — may bring a spouse and unmarried children under 21. But the F-2 spouse’s work ban is total.</p></section>
@@ -428,14 +460,14 @@ PAGES["usa-f2-rules/index.html"] = page(
 <h2>The rules</h2>
 <ul>
 <li><strong>Who:</strong> spouse and unmarried children under 21, each with their own F-2 I-20 from your school.</li>
-<li><strong>Work:</strong> an F-2 spouse may <strong>never</strong> be employed in the US — no part-time work, no remote work for a US employer, no exceptions on F-2 status.</li>
+<li><strong>Work:</strong> an F-2 spouse may <strong>never</strong> be employed in the US — no part-time work, and no remote work for any employer, US or foreign, while physically in the US. No exceptions on F-2 status.</li>
 <li><strong>Study:</strong> an F-2 spouse may study part-time or recreationally; full-time study needs their own F-1.</li>
 <li><strong>Children:</strong> F-2 children may attend elementary and secondary school full-time.</li>
 <li><strong>Money:</strong> your school adds a stated amount per dependant to your I-20 funding evidence — amounts are set school by school, not nationally.</li>
 </ul>
 <h2>Planning around the ban</h2>
 <p>Families who thrive on F-2 plan the whole degree on one income plus savings: assistantships (which only the F-1 can hold), lower-cost cities, and a spouse using the years for part-time study toward their own status later. What does not work is assuming the ban will bend — it is the oldest, hardest line in US student immigration.</p>
-<p><a href="/">Check another destination →</a></p>
+<p><a href="/?dest=united-states#checker">Check another destination →</a></p>
 </section>""")
 
 PAGES["extra-funds-table/index.html"] = page(
@@ -443,28 +475,30 @@ PAGES["extra-funds-table/index.html"] = page(
     "How much extra proof of funds a spouse and children add in the UK, Canada, Australia, Germany, the USA and beyond — verified figures with their check date.",
     "/extra-funds-table/", """
 <section class="hero"><h1>The extra-funds table: <span>what a family adds to the bill</span></h1>
-<p class="lede">Every country that lets family come charges for it in evidence. These are the verified dependant amounts, checked 5 December 2026 — full calculators live at <a href="https://fundsproof.pages.dev">FundsProof</a>.</p></section>
+<p class="lede">Every country that lets family come charges for it in evidence. These are the verified dependant amounts, checked 8 December 2026 — full calculators live at <a href="https://fundsproof.pages.dev">FundsProof</a>.</p></section>
 <section>
-<table>
+<div class="table-wrap">
+<table class="data">
 <tr><th>Destination</th><th>Partner adds</th><th>Each child adds</th></tr>
 <tr><td>United Kingdom</td><td>£845/month (London) or £680/month, up to 9 months</td><td>Same rate per child</td></tr>
 <tr><td>Canada</td><td colspan="2">Family table: CAD 23,448 (1 person) → 29,192 (2) → 35,888 (3) → 43,572 (4) → 49,419 (5) → 55,736 (6) → 62,054 (7)</td></tr>
 <tr><td>Australia</td><td>A$10,394 per year</td><td>A$4,449 per year, plus A$13,502 if school-age</td></tr>
-<tr><td>Germany</td><td colspan="2">No fixed table — household livelihood and housing must be evidenced</td></tr>
+<tr><td>Germany</td><td colspan="2">No fixed family table — household livelihood and housing must be evidenced. The student’s own blocked account is €11,904 for 2026; family costs sit on top</td></tr>
 <tr><td>United States</td><td colspan="2">Set by your school on the I-20 — varies by institution</td></tr>
-<tr><td>Ireland</td><td colspan="2">Household evidence on top of €12,000/year — only where dependants are permitted (mainly PhD)</td></tr>
+<tr><td>Ireland</td><td colspan="2">Household evidence on top of €10,000/year (Immigration Service Delivery) — only where dependants are permitted (mainly PhD)</td></tr>
 <tr><td>France</td><td colspan="2">No student-dependant route; a visitor spouse shows their own resources</td></tr>
 <tr><td>Netherlands</td><td colspan="2">Student study norm (higher education, 2026): €1,130.77/month (IND). A partner application carries its own IND income requirement, published half-yearly</td></tr>
 <tr><td>New Zealand</td><td colspan="2">Support funds for the family’s first year at INZ-published rates</td></tr>
 <tr><td>Japan</td><td colspan="2">Stable household support evidenced over several months; university guidance applies</td></tr>
 <tr><td>Sweden</td><td>SEK 4,440/month</td><td>SEK 2,664/month per child (on top of SEK 10,656/month for the student, 2026 applications)</td></tr>
 <tr><td>Spain</td><td>€450/month (75% of IPREM) for the first family member</td><td>€300/month (50% of IPREM) for each additional family member; student shows €600/month (100% of IPREM)</td></tr>
-<tr><td>Finland</td><td>€610/month (Helsinki area; €550/€520 in other municipality groups)</td><td>€610/month first child, €480/month second child (Helsinki area), on top of €800/month for the student</td></tr>
+<tr><td>Finland</td><td>€610/month (Helsinki area; €550/€520 in other municipality groups)</td><td>€610/month first child, €480/month second child, €360/month for a third and each further child (Helsinki area), on top of €800/month for the student</td></tr>
 <tr><td>Norway</td><td colspan="2">Household test, not per person: the student sponsor must show at least NOK 368,683/year before tax (UDI checklist)</td></tr>
 <tr><td>Denmark</td><td colspan="2">PhD families only since Oct 2026: DKK 7,426/month per family member (2026 level, up to 12 months); waived if the PhD student is salaried by a university or company</td></tr>
 </table>
+</div>
 <p class="small">Where a country publishes norms through its own calculator or yearly notice rather than a fixed table, we say so instead of inventing a number. Course fees, insurance and travel sit on top of every figure here.</p>
-<p><a href="/">Back to the checker →</a></p>
+<p><a href="/#checker">Back to the checker →</a></p>
 </section>""")
 
 PAGES["change-log-2024-2026/index.html"] = page(
@@ -474,23 +508,26 @@ PAGES["change-log-2024-2026/index.html"] = page(
 <section class="hero"><h1>2024–2026: <span>three years that redrew the map</span></h1>
 <p class="lede">Student-family rules used to change slowly. Then three of the biggest destinations rewrote them in three consecutive years. This log keeps the dates straight — because which rule applies to you depends on when your course starts.</p></section>
 <section>
-<table>
+<div class="table-wrap">
+<table class="data">
 <tr><th>Date</th><th>Change</th></tr>
 <tr><td>1 Jan 2024</td><td><strong>UK:</strong> dependants limited to research-based postgraduate and government-sponsored students, for courses starting on or after this date.</td></tr>
 <tr><td>21 Jan 2025</td><td><strong>Canada:</strong> spousal open work permits limited to master’s (16+ months), doctoral and listed professional programmes; dependent children leave the family measure.</td></tr>
 <tr><td>20 May 2025</td><td><strong>Spain:</strong> new immigration regulation (Royal Decree 1155/2024) takes effect: higher-education students’ family members can be granted a stay to accompany them — and that stay does <strong>not</strong> authorise the family members to work. (This corrects our launch entry, which repeated early summaries claiming work authorisation had opened; the official text and the Ministry of Inclusion sheet say otherwise.) Family funds: 75% of IPREM for the first family member, 50% for each additional one.</td></tr>
-<tr><td>5 Dec 2026</td><td><strong>Netherlands (verified, no rule change):</strong> IND confirms the partner of a study-permit holder is not allowed to work. Our checker previously described Dutch partner work rights as “following the permit endorsement” — corrected to a plain no.</td></tr>
-<tr><td>2 Oct 2026</td><td><strong>Australia:</strong> family inclusion restricted to exemptions; subsequent-entrant family applications closed.</td></tr>
 <tr><td>1 Oct 2026</td><td><strong>Denmark:</strong> for students in state-approved bachelor’s and master’s programmes applying on or after this date, accompanying family members can no longer be granted a residence permit; the post-study job-seeking period falls from 3 years to 1 year. PhD students are not affected (SIRI, published 30 September 2026).</td></tr>
+<tr><td>2 Oct 2026</td><td><strong>Australia:</strong> family inclusion restricted to exemptions; subsequent-entrant family applications closed.</td></tr>
+<tr><td>5 Dec 2026</td><td><strong>Netherlands (verified, no rule change):</strong> IND confirms the partner of a study-permit holder is not allowed to work. Our checker previously described Dutch partner work rights as “following the permit endorsement” — corrected to a plain no.</td></tr>
+<tr><td>8 Dec 2026</td><td><strong>Our corrections (re-verification against official sources):</strong> Australia — partner work rights corrected: partners of master’s students (coursework, extended or by research) have unlimited work rights under condition 8104, not only master’s-by-research partners, and the family 48-hour cap applies at all times including course breaks; the exemption list now also names eligible Pacific Island and ASEAN nationals. Ireland — the student living figure is <strong>€10,000</strong> a year (Immigration Service Delivery), not €12,000. UK — a worked total on the UK page mixed the London and outside-London rates; a partner and child in London add up to <strong>£15,210</strong>, not £13,725.</td></tr>
 </table>
+</div>
 <h2>How to use a change log</h2>
 <p>Find your course start date, then read the rule that was in force for that start — transitional protection often covers students already enrolled. And assume the log will grow: family rules are now an active policy lever in every major destination. We re-check this atlas on a rolling basis and date every page.</p>
-<p><a href="/">Check your destination →</a></p>
+<p><a href="/#checker">Check your destination →</a></p>
 </section>""")
 
 PAGES["taught-masters-with-family/index.html"] = page(
-    "Taught Master’s With a Family — The Honest Routes That Still Work",
-    "A taught master's offer plus a family is the combination the 2024–2026 rules hit hardest. The real options: 16-month Canadian programmes, research conversion, Germany, NZ level 9, and sequencing.",
+    "Taught Master’s With a Family — Routes That Still Work",
+    "A taught master’s plus a family is the profile the 2024–2026 rules hit hardest. What still works: Canada 16+ months, NZ level 9, Germany, Finland, research.",
     "/taught-masters-with-family/", """
 <section class="hero"><h1>Taught master’s, with a family: <span>what still works</span></h1>
 <p class="lede">This is the exact profile the new rules were written about: a one-year taught master’s, a spouse, maybe a child. The UK door is shut and Australia’s nearly is — but the map is bigger than two countries.</p></section>
@@ -507,12 +544,12 @@ PAGES["taught-masters-with-family/index.html"] = page(
 </ol>
 <h2>What not to do</h2>
 <p>Note what closed: Denmark joined the closed list on 1 October 2026 for new bachelor’s and master’s students (PhD exempt). Do not enrol a spouse as a “visitor” expecting them to live with you long-term — visitor status is for visits, and refusals follow families for years. Do not trust any agent who promises the old rules still apply. Check the checker, then check the official source it points to.</p>
-<p><a href="/">Run your combination through the checker →</a></p>
+<p><a href="/#checker">Run your combination through the checker →</a></p>
 </section>""")
 
 PAGES["children-and-schooling/index.html"] = page(
-    "Children & Schooling on a Student Visa — What Parents Must Know",
-    "Can your children attend school, is it free, and what changed for children in Canada's 2025 rules and Australia's 2026 rules — the parent's page.",
+    "Children & Schooling on a Student Visa — Parents’ Guide",
+    "Can your children attend school abroad, is it free, and what changed for children in Canada’s 2025 rules and Australia’s 2026 rules — the parent’s page.",
     "/children-and-schooling/", """
 <section class="hero"><h1>Children and schooling: <span>the parent’s page</span></h1>
 <p class="lede">Work rights get the headlines, but for parents the first question is simpler: can my child go to school — and what will it cost?</p></section>
@@ -530,13 +567,13 @@ PAGES["children-and-schooling/index.html"] = page(
 <li><strong>Denmark:</strong> children under 18 of new bachelor’s/master’s students (applications on or after 1 October 2026) can no longer be granted an accompanying-family permit; children of students who applied before that date can still apply, and PhD students’ children are unaffected.</li>
 </ul>
 <h2>The budget line parents miss</h2>
-<p>Even where school is “free”, the funds evidence is not: Australia prices a school-age child at A$13,502 a year before fees, and Canada’s family table rises by roughly CAD 6,300–7,700 per person. Run the whole household through <a href="https://fundsproof.pages.dev">FundsProof</a> before the school conversation, not after.</p>
-<p><a href="/">Back to the checker →</a></p>
+<p>Even where school is “free”, the funds evidence is not: Australia prices a school-age child at A$13,502 a year before fees, and Canada’s family table rises by roughly CAD 5,700–7,700 per person. Run the whole household through <a href="https://fundsproof.pages.dev">FundsProof</a> before the school conversation, not after.</p>
+<p><a href="/#checker">Back to the checker →</a></p>
 </section>""")
 
 PAGES["denmark-october-2026/index.html"] = page(
-    "Denmark's October 2026 Family Change — No Family for New Bachelor's and Master's Students",
-    "From 1 October 2026, accompanying family members can no longer be granted a residence permit for new students in state-approved bachelor's and master's programmes in Denmark. PhD students are exempt — SIRI rules, funds and work rights.",
+    "Denmark Oct 2026 — Family Closed for New Students Below PhD",
+    "From 1 October 2026, no accompanying-family permits for new bachelor’s and master’s students in Denmark. PhD exempt — SIRI rules, funds, work rights.",
     "/denmark-october-2026/", """
 <section class="hero"><h1>Denmark, 1 October 2026: <span>family closed below PhD level</span></h1>
 <p class="lede">Denmark is the fourth door to close in three years. SIRI's new rules, published 30 September 2026, end accompanying-family permits for new bachelor's and master's students — while leaving PhD families untouched.</p></section>
@@ -561,12 +598,12 @@ PAGES["denmark-october-2026/index.html"] = page(
 <li><strong>Fee:</strong> DKK 3,080 per family application (SIRI, at check date).</li>
 <li>Family members must live at the same address as the sponsor and may not receive benefits under the Active Social Policy Act.</li>
 </ul>
-<p><a href="/">Check another destination →</a></p>
+<p><a href="/?dest=denmark#checker">Check another destination →</a></p>
 </section>""")
 
 PAGES["finland-family-permit/index.html"] = page(
-    "Finland Family-Ties Permit for Students — Spouse Can Work Without Restriction",
-    "Finland lets a student's spouse, partner and children under 18 apply for a residence permit on the basis of family ties — with an unrestricted right to work. Migri income requirement: 800 euros a month for the student plus 610 for a spouse in the Helsinki area.",
+    "Finland Family Permit for Students — Spouse Can Work Freely",
+    "Finland lets a student’s spouse, partner and children under 18 apply on family ties — with an unrestricted right to work. Migri income figures inside.",
     "/finland-family-permit/", """
 <section class="hero"><h1>Finland: <span>family comes, spouse works freely</span></h1>
 <p class="lede">Finland runs the classic open model at every degree level: your family applies for residence permits on the basis of family ties, and the permit that arrives carries an unrestricted right to work.</p></section>
@@ -586,12 +623,12 @@ PAGES["finland-family-permit/index.html"] = page(
 <li><strong>Children:</strong> first child +€610, second +€480, third and each further +€360 (Helsinki-area figures; lower in other groups).</li>
 <li>Income is counted net, and it cannot be based on social assistance, labour market subsidy, basic unemployment allowance or the general social security benefit.</li>
 </ul>
-<p><a href="/">Check another destination →</a></p>
+<p><a href="/?dest=finland#checker">Check another destination →</a></p>
 </section>""")
 
 PAGES["norway-family-immigration/index.html"] = page(
-    "Norway Family Immigration With a Student — NOK 368,683 and a Working Spouse",
-    "University and university-college students in Norway can be joined by a spouse, cohabitant and children through family immigration. UDI income requirement for a student sponsor: at least NOK 368,683 a year before tax — and the spouse can work.",
+    "Norway Family Immigration for Students — Income Test & Work",
+    "University students in Norway can be joined by spouse, cohabitant and children through family immigration. UDI income test: NOK 368,683 a year; spouse works.",
     "/norway-family-immigration/", """
 <section class="hero"><h1>Norway: <span>family immigration, with an income test</span></h1>
 <p class="lede">Norway lets university students bring their family — but it prices the invitation. The route is family immigration through UDI, and the student sponsor must clear a set income bar before a spouse or child can be granted a permit.</p></section>
@@ -608,12 +645,130 @@ PAGES["norway-family-immigration/index.html"] = page(
 <p>UDI states that a person granted a residence permit to live with their spouse in Norway <strong>can work in Norway</strong> — the family immigration permit is not a sit-at-home status.</p>
 <h2>The honest catch</h2>
 <p>NOK 368,683 a year is a worker's income, not a typical student budget: most student families clear it with a scholarship-plus-loan package, savings in a Norwegian account, or part-time work combined — or they do not clear it at all. Run the numbers before the application, not after.</p>
-<p><a href="/">Check another destination →</a></p>
+<p><a href="/?dest=norway#checker">Check another destination →</a></p>
+</section>""")
+
+PAGES["ireland-student-dependants/index.html"] = page(
+    "Ireland Student Dependants — PhD and Sponsored Cases Only",
+    "Ireland generally does not permit student dependants — the exceptions are PhD study and some government-sponsored programmes. Student figure: €10,000 a year.",
+    "/ireland-student-dependants/", """
+<section class="hero"><h1>Ireland: <span>dependants are the exception</span></h1>
+<p class="lede">Ireland runs one of the tightest family policies in this atlas: students generally cannot bring dependants at all. The door exists — but it opens mainly for PhD students and some government-sponsored programmes.</p></section>
+<section>
+<h2>The verdicts, level by level</h2>
+<ul>
+<li><strong>Bachelor’s:</strong> Ireland generally does not permit dependants of students, outside limited cases such as PhD study and some government-sponsored programmes.</li>
+<li><strong>Taught master’s (either length):</strong> student dependants are generally not permitted; a taught master’s is not one of the limited exceptions, and length does not change it.</li>
+<li><strong>Research master’s / PhD:</strong> PhD students fall inside Ireland’s limited exceptions and can apply to bring family. A partner’s permission to work depends on the stamp granted — check the current ISD guidance before relying on it.</li>
+</ul>
+<h2>The money</h2>
+<p>Where dependants are permitted at all, you must show funds for the whole household on top of the <strong>€10,000-a-year</strong> student living figure (Immigration Service Delivery).</p>
+<p><a href="/?dest=ireland#checker">Check Ireland in the checker →</a></p>
+</section>""")
+
+PAGES["france-student-family/index.html"] = page(
+    "France Student Family — No Dependant Visa; Visitor Route",
+    "France has no dependant visa on a student visa: a spouse usually comes as a long-stay visitor, with no right to work. The Talent Passport family exception.",
+    "/france-student-family/", """
+<section class="hero"><h1>France: <span>no dependant visa on a student visa</span></h1>
+<p class="lede">France never attached a family visa to its student visa. A spouse who wants to live with a student in France usually applies for a long-stay visitor visa in their own right — and that visa carries no right to work.</p></section>
+<section>
+<h2>The verdicts, level by level</h2>
+<ul>
+<li><strong>Bachelor’s and taught master’s:</strong> no automatic family route exists for students, whatever the course length. Your spouse’s realistic options are a visitor long-stay visa (no work) or a status of their own.</li>
+<li><strong>Research master’s / PhD:</strong> doctoral candidates hosted under a research agreement can fall under the Talent Passport family route instead — worth checking, as it does carry family and work rights. On the plain student visa, a spouse is a visitor without work rights.</li>
+</ul>
+<h2>The money</h2>
+<p>No dependant amount exists on the student route — a spouse on a visitor visa must show their own resources.</p>
+<p><a href="/?dest=france#checker">Check France in the checker →</a></p>
+</section>""")
+
+PAGES["netherlands-student-partner/index.html"] = page(
+    "Netherlands Student Partner — Can Come; Cannot Work (IND)",
+    "A student’s partner can join in the Netherlands if the IND household income norm is met — but the IND states a student’s partner is not allowed to work.",
+    "/netherlands-student-partner/", """
+<section class="hero"><h1>Netherlands: <span>your partner can come — and cannot work</span></h1>
+<p class="lede">The Netherlands splits the two family questions cleanly. Joining you is possible if the household meets the IND income requirement. Working is not: the IND states plainly that the partner of a study-permit holder is not allowed to work.</p></section>
+<section>
+<h2>The verdicts, level by level</h2>
+<ul>
+<li><strong>Bachelor’s and taught master’s:</strong> family reunification is possible for students who meet the IND income requirement — you must prove sufficient, sustainable means for the household, which is the real barrier on a student budget. Plan on one income: your partner cannot work.</li>
+<li><strong>Research master’s / PhD:</strong> possible if the household meets the IND income norm; employed PhD candidates usually clear it through salary. Note the IND rule covers study-permit holders — a researcher-permit route is different, so check which permit you actually hold.</li>
+</ul>
+<h2>The money</h2>
+<p>The IND’s 2026 study norm for higher education is <strong>€1,130.77 a month</strong> for the student. A partner application carries its own IND income requirement, published half-yearly in the IND required-amounts table — check the current figure before you apply.</p>
+<p><a href="/?dest=netherlands#checker">Check the Netherlands in the checker →</a></p>
+</section>""")
+
+PAGES["new-zealand-student-family/index.html"] = page(
+    "New Zealand Student Family — Partner Work Visa From Level 9",
+    "A master’s (level 9) or PhD student’s partner can get an open work visa in NZ; Green List bachelor’s qualifications also qualify. Visitor route below that.",
+    "/new-zealand-student-family/", """
+<section class="hero"><h1>New Zealand: <span>level 9 opens the work visa</span></h1>
+<p class="lede">New Zealand ties the family answer to the qualification level. Study at level 9 or 10 — a master’s or doctorate — and your partner can apply for a Partner of a Student Work Visa with open work rights. Below that, the partner route is a visitor visa.</p></section>
+<section>
+<h2>The verdicts, level by level</h2>
+<ul>
+<li><strong>Bachelor’s:</strong> a partner can usually only come on a visitor visa — the Partner of a Student Work Visa is reserved for higher and Green List qualifications. A visitor cannot work. <em>Exception:</em> if your bachelor’s is a Green List qualification, your partner can apply for the work visa.</li>
+<li><strong>Taught master’s (either length):</strong> a master’s is level 9 — your partner can apply for a Partner of a Student Work Visa and work in any job. Children can apply as dependants.</li>
+<li><strong>Research master’s / PhD:</strong> your partner can apply for the work visa with open work rights, and PhD students pay domestic-level fees — the strongest family package in this guide.</li>
+</ul>
+<h2>The money</h2>
+<p>You must show funds for yourself plus support for your family for the first year, at the rates Immigration New Zealand publishes.</p>
+<p><a href="/?dest=new-zealand#checker">Check New Zealand in the checker →</a></p>
+</section>""")
+
+PAGES["japan-dependant-status/index.html"] = page(
+    "Japan Dependant Status for Students — Spouse Works 28 Hours",
+    "A student’s spouse and children can hold Dependant status in Japan; a spouse may work up to 28 hours a week with the activity permission. Funds: stable support.",
+    "/japan-dependant-status/", """
+<section class="hero"><h1>Japan: <span>dependant status, part-time work</span></h1>
+<p class="lede">Japan’s answer is the same at every study level: your spouse and children can hold Dependant status, and a dependant spouse may work part-time — up to 28 hours a week — after receiving permission to engage in other activities.</p></section>
+<section>
+<h2>The verdicts, level by level</h2>
+<ul>
+<li><strong>Every level — bachelor’s, taught master’s, research master’s / PhD:</strong> Dependant status is available for your spouse and children; your spouse may work up to 28 hours a week with the activity permission.</li>
+</ul>
+<h2>The money</h2>
+<p>No single national figure: your university and immigration look for stable support for the household, evidenced over several months.</p>
+<p><a href="/?dest=japan#checker">Check Japan in the checker →</a></p>
+</section>""")
+
+PAGES["sweden-student-family/index.html"] = page(
+    "Sweden Student Family Permits — Family Can Come and Work",
+    "Family members can get residence permits alongside a Swedish student permit and are generally allowed to work. Maintenance: SEK 10,656 + 4,440 + 2,664 a month.",
+    "/sweden-student-family/", """
+<section class="hero"><h1>Sweden: <span>family comes, family can work</span></h1>
+<p class="lede">Sweden keeps the open model at every degree level: family members can get residence permits alongside a student permit, and accompanying family members are generally allowed to work. The test is the household maintenance requirement.</p></section>
+<section>
+<h2>The verdicts, level by level</h2>
+<ul>
+<li><strong>Every level — bachelor’s, taught master’s, research master’s / PhD:</strong> your family can apply with you; family members are generally allowed to work. Doctoral students’ families can accompany them on the same terms.</li>
+</ul>
+<h2>The money</h2>
+<p>For 2026 applications the Migration Agency maintenance requirement is <strong>SEK 10,656 a month</strong> for you, plus <strong>SEK 4,440 a month</strong> for a spouse or cohabiting partner and <strong>SEK 2,664 a month</strong> for each child.</p>
+<p><a href="/?dest=sweden#checker">Check Sweden in the checker →</a></p>
+</section>""")
+
+PAGES["spain-student-family-stay/index.html"] = page(
+    "Spain Student Family Stay — Family Can Come; Cannot Work",
+    "Under RD 1155/2024, higher-education students’ families can be granted a stay to accompany them — but it does not authorise work. Funds: IPREM 100/75/50%.",
+    "/spain-student-family-stay/", """
+<section class="hero"><h1>Spain: <span>family can come — the stay carries no work right</span></h1>
+<p class="lede">Spain’s 2025 immigration regulation (Royal Decree 1155/2024, in force since 20 May 2025) lets higher-education students’ family members be granted a stay to accompany them. What it does not do — despite early summaries claiming otherwise — is authorise those family members to work.</p></section>
+<section>
+<h2>The verdicts, level by level</h2>
+<ul>
+<li><strong>Every level — bachelor’s, taught master’s, research master’s / PhD:</strong> families can accompany the student under the 2025 regulation, and the family stay carries no right to work. A spouse who wants to work needs a route of their own.</li>
+</ul>
+<h2>The money</h2>
+<p>IPREM-based, per the Spanish Ministry of Inclusion: you show 100% of IPREM (<strong>€600 a month</strong>), plus 75% of IPREM (<strong>€450 a month</strong>) for the first family member and 50% (<strong>€300 a month</strong>) for each additional family member.</p>
+<p><a href="/?dest=spain#checker">Check Spain in the checker →</a></p>
 </section>""")
 
 PAGES["about/index.html"] = page(
     "About Family Rights Atlas — Sources and Method",
-    "Family Rights Atlas tracks one question across 15 destinations: what happens to your family when you study abroad? Built from official immigration sources, dated on every page.",
+    "Family Rights Atlas tracks one question across 15 destinations: what happens to your family when you study abroad? Official sources, dated on every page.",
     "/about/", f"""
 <section class="hero"><h1>About the <span>Atlas</span></h1></section>
 <section>
@@ -621,7 +776,7 @@ PAGES["about/index.html"] = page(
 <h2>Sources</h2>
 <p>Every verdict comes from the destination’s official immigration authority: GOV.UK and the UK Immigration Rules, IRCC, the Australian Department of Home Affairs, the German Federal Foreign Office and BAMF, the US Department of State, Ireland’s Immigration Service Delivery, the Dutch IND, Immigration New Zealand, Japan’s Immigration Services Agency, the Swedish Migration Agency, Spain’s official state bulletin and Ministry of Inclusion, Finland’s Migri, Norway’s UDI and Denmark’s SIRI (newtodenmark.dk). Rules checked {CHECKED} and re-checked on a rolling basis; the change log records every major shift we verify.</p>
 <h2>Honest limits</h2>
-<p>The checker answers the general rule for a course type. Sponsorships, scholarships, exchange agreements and individual circumstances create exceptions in both directions. Where a rule is genuinely unsettled, the page says so and tells you to check the current official text. Where we get a rule wrong, the change log records the correction — it already holds two: Spain’s family work rights and the Netherlands’ partner work ban, both corrected on 5 December 2026 after re-verification against the official sources.</p>
+<p>The checker answers the general rule for a course type. Sponsorships, scholarships, exchange agreements and individual circumstances create exceptions in both directions — which is why verdicts now carry an “exception to check” line wherever a defined class flips the answer. Where a rule is genuinely unsettled, the page says so and tells you to check the current official text. Where we get a rule wrong, the change log records the correction — it holds five: Spain’s family work rights and the Netherlands’ partner work ban (corrected 5 December 2026), and Australia’s partner work rights, Ireland’s student funds figure and a UK worked total (corrected 8 December 2026), each after re-verification against the official sources. Every verdict and guide page now links the official source it was checked against.</p>
 <p>{DISCLAIMER}</p>
 </section>""")
 
@@ -631,13 +786,34 @@ PAGES["privacy/index.html"] = page(
     "/privacy/", """
 <section class="hero"><h1>Privacy</h1></section>
 <section>
-<p>The checker runs entirely in your browser: the destination and course you pick never leave your device. We do not ask for names, passport details or family information, and there is no account to create. We do not collect, sell or share personal information. This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p>
+<p>The checker runs entirely in your browser: the destination and course you pick never leave your device. We do not ask for names, passport details or family information, and there is no account to create. We do not collect, sell or share personal information. We use Google Analytics (GA4) to count visits in aggregate — Google may set cookies for that measurement; no checker selections are sent to it. This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p>
 </section>""")
 
 PAGES["404.html"] = head("Page not found — Family Rights Atlas", "That page is not here.", "/404.html", noindex=True) + """
 <section class="hero"><h1>404 — <span>wrong route</span></h1>
 <p class="lede">That page does not exist. The checker does:</p>
 <p><a class="btn" href="/">Open the family checker</a></p></section>""" + foot()
+
+
+GUIDE_SOURCES = {
+    "/uk-dependants-2024/": ("GOV.UK — Student visa: your partner and children", "https://www.gov.uk/student-visa/family-members"),
+    "/canada-sowp-2025/": ("IRCC — Help your spouse or common-law partner work in Canada", "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/help-your-spouse-common-law-partner-work-canada.html"),
+    "/australia-october-2026/": ("Department of Home Affairs — Student visa (subclass 500)", "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"),
+    "/germany-family-reunification/": ("Make it in Germany — family reunification", "https://www.make-it-in-germany.com/en/visa-residence/family-reunification"),
+    "/usa-f2-rules/": ("US Department of State — Student visa", "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"),
+    "/ireland-student-dependants/": ("Immigration Service Delivery — coming to study in Ireland", "https://www.irishimmigration.ie/coming-to-study-in-ireland/"),
+    "/france-student-family/": ("France-Visas — the official French visa portal", "https://france-visas.gouv.fr/en/"),
+    "/netherlands-student-partner/": ("IND — residence permit for partner", "https://ind.nl/en/residence-permits/family-and-partner/residence-permit-for-partner"),
+    "/new-zealand-student-family/": ("Immigration New Zealand — Partner of a Student Work Visa", "https://www.immigration.govt.nz/visas/partner-of-a-student-work-visa/"),
+    "/japan-dependant-status/": ("Immigration Services Agency of Japan — Dependent status", "https://www.moj.go.jp/isa/applications/status/dependent.html"),
+    "/sweden-student-family/": ("Swedish Migration Agency — studying in Sweden", "https://www.migrationsverket.se/en/you-want-to-apply/study.html"),
+    "/spain-student-family-stay/": ("BOE — Real Decreto 1155/2024 (Reglamento de Extranjería)", "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099"),
+    "/finland-family-permit/": ("Migri — income requirement for family members", "https://migri.fi/en/income-requirement"),
+    "/norway-family-immigration/": ("UDI — want to apply: family immigration", "https://www.udi.no/en/want-to-apply/family-immigration/"),
+    "/denmark-october-2026/": ("SIRI / New to Denmark — accompanying family members", "https://nyidanmark.dk/en-GB/You-want-to-apply/Family/Accompanying-family-members"),
+    "/extra-funds-table/": None, "/children-and-schooling/": None,
+    "/taught-masters-with-family/": None, "/change-log-2024-2026/": None,
+}
 
 
 def build():
@@ -664,13 +840,23 @@ def build():
                 if _close != -1:
                     _at = _close + len('</section>')
                     html = html[:_at] + '\n<div class="ad-slot" data-slot="in-content"></div>' + html[_at:]
+            # Checked line (8 Dec 2026): date + official source + disclaimer
+            # at the top of the first content section of every guide page.
+            _path = "/" + rel.replace("index.html", "")
+            if _path in GUIDE_SOURCES:
+                _gs = GUIDE_SOURCES[_path]
+                _line = checked_line(*_gs) if _gs else checked_line()
+                _sec = html.find('<section>', _at if _hero != -1 else 0)
+                if _sec != -1:
+                    _at2 = _sec + len('<section>')
+                    html = html[:_at2] + "\n" + _line + html[_at2:]
         path = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(html)
     urls = [BASE + ("/" if rel == "index.html" else "/" + rel.replace("index.html", "")) for rel in PAGES if rel != "404.html"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"<url><loc>{u}</loc></url>" for u in sorted(urls)]
+    sm += [f"<url><loc>{u}</loc><lastmod>{CHECKED_ISO}</lastmod></url>" for u in sorted(urls)]
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")
