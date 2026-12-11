@@ -252,10 +252,92 @@
     return { rows: comparisonRows(list), checked: CHECKED_DATE, disclaimer: NOT_LEGAL_ADVICE };
   }
 
+
+  /* --- Dependant funds calculator (11 Dec 2026 SEO/query pass) ---
+     ONLY countries with a published numeric per-family-member formula in
+     the verified data above get a calculation. Every rate below is copied
+     from the funds strings / extra-funds table checked 8 Dec 2026.
+     Countries with no fixed figure return calculable:false with the
+     verified funds text — never an invented number. */
+  var CANADA_LADDER = [23448, 29192, 35888, 43572, 49419, 55736, 62054];
+  function clampInt(v, lo, hi) { v = Math.floor(Number(v) || 0); return Math.max(lo, Math.min(hi, v)); }
+  function money(sym, n) { return sym + n.toLocaleString("en-GB"); }
+  function fundsCalc(input) {
+    input = input || {};
+    var dest = DESTS[input.country];
+    if (!dest) return null;
+    var spouse = !!input.spouse;
+    var children = clampInt(input.children, 0, 10);
+    var school = Math.min(clampInt(input.schoolChildren, 0, 10), children);
+    var months = clampInt(input.months == null ? 12 : input.months, 1, 24);
+    var family = (spouse ? 1 : 0) + children;
+    var lines = [], total = 0, sym = "", period = "", note = "";
+    function add(label, amount) { if (amount) { lines.push([label, amount]); total += amount; } }
+    switch (input.country) {
+      case "united-kingdom": {
+        sym = "£"; var rate = input.london ? 845 : 680;
+        var m = Math.min(months, 9); period = m + " month" + (m > 1 ? "s" : "") + (months > 9 ? " (UK caps dependant evidence at 9 months)" : "");
+        add(family + " dependant(s) × " + money(sym, rate) + "/month × " + m + " months (" + (input.london ? "London" : "outside London") + ")", rate * m * family);
+        note = "Held for 28 days, like your own funds. Only research-degree and government-sponsored students can bring dependants — see the UK guide.";
+        break; }
+      case "canada": {
+        sym = "CAD "; var people = 1 + family;
+        var famTotal = people <= 7 ? CANADA_LADDER[people - 1] : CANADA_LADDER[6] + (people - 7) * 6318;
+        period = "one year, family of " + people + " (from 1 September 2026, outside Quebec)";
+        add("Family living-cost table for " + people + " people", famTotal);
+        add("Less: you alone (CAD 23,448)", -23448);
+        total = famTotal - 23448;
+        note = "Extra over studying alone. Tuition and travel sit on top. Each person beyond 7 adds CAD 6,318.";
+        return { country: dest.name, calculable: true, lines: lines, total: total, familyTotal: famTotal,
+                 totalLabel: money(sym, total) + " extra", period: period, note: note, funds: dest.funds };
+      }
+      case "australia":
+        sym = "A$"; period = "per year";
+        if (spouse) add("Partner", 10394);
+        add(children + " child(ren) × A$4,449", children * 4449);
+        add(school + " school-age child(ren) × A$13,502 schooling", school * 13502);
+        note = "On top of the A$29,710 student base. Since 2 October 2026 family inclusion is exemptions-only — check you qualify first.";
+        break;
+      case "sweden":
+        sym = "SEK "; period = "per month × " + months + " months";
+        add("Spouse SEK 4,440/month × " + months, spouse ? 4440 * months : 0);
+        add(children + " child(ren) × SEK 2,664/month × " + months, children * 2664 * months);
+        note = "On top of SEK 10,656/month for you (2026 applications). Monthly extra: " + money(sym, (spouse ? 4440 : 0) + children * 2664) + ".";
+        break;
+      case "spain": {
+        sym = "€"; period = "per month × " + months + " months";
+        var monthly = family === 0 ? 0 : 450 + (family - 1) * 300;
+        add("First family member €450/month (75% IPREM) × " + months, family ? 450 * months : 0);
+        add(Math.max(0, family - 1) + " additional × €300/month (50% IPREM) × " + months, Math.max(0, family - 1) * 300 * months);
+        note = "On top of €600/month (100% IPREM) for you. Monthly extra: " + money(sym, monthly) + ". The family stay carries no work right.";
+        break; }
+      case "finland": {
+        sym = "€"; period = "per month × " + months + " months (Helsinki metropolitan area)";
+        var childRates = [610, 480]; var cMonthly = 0;
+        for (var i = 0; i < children; i++) cMonthly += i < 2 ? childRates[i] : 360;
+        add("Spouse €610/month × " + months, spouse ? 610 * months : 0);
+        add(children + " child(ren) (€610 first, €480 second, €360 each further) × " + months, cMonthly * months);
+        note = "On top of €800/month for you. Spouse/child amounts are lower in Migri's other municipality groups (€550/€520 for a spouse). Monthly extra: " + money(sym, (spouse ? 610 : 0) + cMonthly) + ".";
+        break; }
+      case "denmark": {
+        sym = "DKK "; var dm = Math.min(months, 12);
+        period = "per month × " + dm + " months" + (months > 12 ? " (SIRI caps at 12 months)" : "");
+        add(family + " family member(s) × DKK 7,426/month × " + dm, family * 7426 * dm);
+        note = "PhD families only since 1 October 2026 (2026 level). Waived if the PhD student is salaried by a university or company.";
+        break; }
+      default:
+        return { country: dest.name, calculable: false, lines: [], total: null, totalLabel: null,
+                 period: "", note: "No fixed published figure to calculate — we will not invent one.", funds: dest.funds };
+    }
+    if (family === 0) { lines = [["No spouse or children selected", 0]]; total = 0; }
+    return { country: dest.name, calculable: true, lines: lines, total: total,
+             totalLabel: money(sym, total) + " extra", period: period, note: note, funds: dest.funds };
+  }
+
   var api = { LEVELS: LEVELS, DESTS: DESTS, SOURCES: SOURCES, GUIDES: GUIDES, check: check, SAVE_KEY: SAVE_KEY,
               loadSaved: loadSaved, addSaved: addSaved, removeSaved: removeSaved,
               comparisonRows: comparisonRows, coupleCheck: coupleCheck,
-              dossierData: dossierData, CHECKED_DATE: CHECKED_DATE,
+              dossierData: dossierData, fundsCalc: fundsCalc, CHECKED_DATE: CHECKED_DATE,
               NOT_LEGAL_ADVICE: NOT_LEGAL_ADVICE };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
@@ -361,9 +443,63 @@
     out.innerHTML = html;
   }
 
+
+  /* Funds calculator DOM (extra-funds page). Live preview on every input;
+     the result is exactly fundsCalc() of the visitor's own selections. */
+  function initFundsCalc() {
+    var country = document.getElementById("fc-country");
+    if (!country) return;
+    var spouse = document.getElementById("fc-spouse"), children = document.getElementById("fc-children"),
+        school = document.getElementById("fc-school"), months = document.getElementById("fc-months"),
+        london = document.getElementById("fc-london"), out = document.getElementById("fc-result");
+    function run() {
+      var r = fundsCalc({ country: country.value, spouse: spouse.checked,
+        children: children.value, schoolChildren: school.value,
+        months: months.value, london: london.checked });
+      if (!r) { out.innerHTML = ""; return; }
+      if (!r.calculable) {
+        out.innerHTML = '<div class="verdict v-declare"><span class="v-tag">No fixed figure</span>' +
+          "<h3>" + r.country + "</h3><p>" + r.funds + "</p><p>" + r.note + "</p>" +
+          '<p class="small">' + NOT_LEGAL_ADVICE + "</p></div>";
+        return;
+      }
+      var rows = r.lines.map(function (l) {
+        return "<tr><td>" + l[0] + "</td><td>" + (l[1] < 0 ? "−" : "") +
+          Math.abs(l[1]).toLocaleString("en-GB") + "</td></tr>";
+      }).join("");
+      out.innerHTML = '<div class="verdict v-allowed"><span class="v-tag">Extra funds to show</span>' +
+        "<h3>" + r.country + "</h3>" +
+        '<p class="big-figure">' + r.totalLabel + "</p>" +
+        "<p>" + r.period + ".</p>" +
+        '<div class="table-wrap"><table class="data"><tbody>' + rows + "</tbody></table></div>" +
+        "<p>" + r.note + "</p>" +
+        '<p class="small">' + NOT_LEGAL_ADVICE + "</p></div>";
+    }
+    [country, spouse, children, school, months, london].forEach(function (el) {
+      el.addEventListener("change", run); el.addEventListener("input", run);
+    });
+    run();
+  }
+
+  /* Matrix filter (all-countries page): level buttons highlight one column.
+     The full table is in the HTML — this only enhances, never gates. */
+  function initMatrixFilter() {
+    var table = document.getElementById("fr-matrix");
+    if (!table) return;
+    var btns = document.querySelectorAll("[data-matrix-level]");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lvl = b.getAttribute("data-matrix-level");
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        table.querySelectorAll("[data-level]").forEach(function (cell) {
+          cell.classList.toggle("matrix-dim", lvl !== "all" && cell.getAttribute("data-level") !== lvl);
+        });
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var sd = document.getElementById("fr-dest"), sl = document.getElementById("fr-level");
-    if (!sd) return;
     function fillDest(sel) {
       if (!sel) return;
       Object.keys(DESTS).forEach(function (k) {
@@ -376,16 +512,20 @@
         var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1]; sel.appendChild(o);
       });
     }
-    fillDest(sd); fillLevel(sl);
+    if (sd && sl) { fillDest(sd); fillLevel(sl); }
     /* Arriving from a guide page (/?dest=canada#checker) preselects that
        destination, so the reader lands on the country they just read. */
-    try {
-      var want = new URLSearchParams(window.location.search).get("dest");
-      if (want && DESTS[want]) sd.value = want;
-    } catch (e) { /* no query string — defaults stand */ }
-    sd.addEventListener("change", render); sl.addEventListener("change", render);
-    render();
-    renderSaved();
+    if (sd && sl) {
+      try {
+        var want = new URLSearchParams(window.location.search).get("dest");
+        if (want && DESTS[want]) sd.value = want;
+      } catch (e) { /* no query string — defaults stand */ }
+      sd.addEventListener("change", render); sl.addEventListener("change", render);
+      render();
+      renderSaved();
+    }
+    initFundsCalc();
+    initMatrixFilter();
     var cd = document.getElementById("fr-couple-dest"),
         ca = document.getElementById("fr-couple-level-a"),
         cb = document.getElementById("fr-couple-level-b");

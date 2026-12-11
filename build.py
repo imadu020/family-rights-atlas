@@ -17,7 +17,8 @@ DISCLAIMER = ("Family Rights Atlas gives general information from official immig
               "facts — confirm with the immigration authority or a licensed adviser before you apply.")
 
 NAV = [("Checker", "/"), ("UK 2024", "/uk-dependants-2024/"), ("Canada 2025", "/canada-sowp-2025/"),
-       ("Australia 2026", "/australia-october-2026/"), ("Funds table", "/extra-funds-table/"), ("About", "/about/")]
+       ("Australia 2026", "/australia-october-2026/"), ("All countries", "/countries-that-allow-spouse-on-student-visa/"),
+       ("Funds table", "/extra-funds-table/"), ("About", "/about/")]
 
 
 def head(title, desc, path, ld_extra="", noindex=False):
@@ -48,6 +49,8 @@ gtag('config', 'G-CMVW0M0G58');
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:alt" content="Family Rights Atlas — can your family come on your student visa?">
+<meta name="twitter:image" content="{BASE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -349,7 +352,7 @@ PAGES["index.html"] = page(
     <div class="card"><h3>Taught master’s rescue plan</h3><p>Already holding a taught-master’s offer? The honest routes that still keep a family together. <a href="/taught-masters-with-family/">The guide →</a></p></div>
   </div>
   <h2>Before you choose a country</h2>
-  <p>Three questions decide a family’s life abroad: <strong>can they come, can your spouse work, and what extra funds must you prove?</strong> The <a href="/extra-funds-table/">extra-funds table</a> puts the money side by side, <a href="/children-and-schooling/">children and schooling</a> covers the school question, and the <a href="/change-log-2024-2026/">2024–2026 change log</a> shows how fast these rules are moving — which is why every page here carries its check date.</p>
+  <p>Three questions decide a family’s life abroad: <strong>can they come, can your spouse work, and what extra funds must you prove?</strong> The <a href="/countries-that-allow-spouse-on-student-visa/">all-countries comparison</a> puts every destination side by side, <a href="/can-my-spouse-work-on-a-student-visa/">can my spouse work?</a> answers the income question country by country, the <a href="/extra-funds-table/">extra-funds calculator and table</a> puts the money side by side, <a href="/children-and-schooling/">children and schooling</a> covers the school question, and the <a href="/change-log-2024-2026/">2024–2026 change log</a> shows how fast these rules are moving — which is why every page here carries its check date.</p>
 </section>""" + FAQ_HTML + """
 <section class="closing-band">
   <p class="eyebrow on-deep">Before you apply</p>
@@ -471,11 +474,55 @@ PAGES["usa-f2-rules/index.html"] = page(
 </section>""")
 
 PAGES["extra-funds-table/index.html"] = page(
-    "Extra Funds for Dependants — The Table, Country by Country",
-    "How much extra proof of funds a spouse and children add in the UK, Canada, Australia, Germany, the USA and beyond — verified figures with their check date.",
+    "Dependant Funds Calculator — Extra Money by Country",
+    "Free calculator: how much extra proof of funds a spouse and children add in the UK, Canada, Australia, Sweden, Spain, Finland and Denmark — checked figures.",
     "/extra-funds-table/", """
-<section class="hero"><h1>The extra-funds table: <span>what a family adds to the bill</span></h1>
+<section class="hero"><h1>Dependant funds calculator: <span>what a family adds</span></h1>
 <p class="lede">Every country that lets family come charges for it in evidence. These are the verified dependant amounts, checked 8 December 2026 — full calculators live at <a href="https://fundsproof.pages.dev">FundsProof</a>.</p></section>
+<section class="tool" id="funds-calculator">
+  <p class="eyebrow">Free calculator</p>
+  <h2>How much extra must your family show?</h2>
+  <p>Pick the destination and your family — the extra proof of funds updates as you choose. Only countries with a published per-family-member figure are calculated; where no fixed figure exists, the calculator says so instead of inventing one. Figures checked 8 December 2026 against official sources.</p>
+  <noscript><div class="warn-box"><p><strong>The calculator needs JavaScript.</strong> The full verified table below works without it.</p></div></noscript>
+  <div class="tool-grid">
+    <label>Destination
+      <select id="fc-country">
+        <option value="united-kingdom">United Kingdom</option>
+        <option value="canada">Canada</option>
+        <option value="australia">Australia</option>
+        <option value="germany">Germany</option>
+        <option value="united-states">United States (F-2)</option>
+        <option value="ireland">Ireland</option>
+        <option value="france">France</option>
+        <option value="netherlands">Netherlands</option>
+        <option value="new-zealand">New Zealand</option>
+        <option value="japan">Japan</option>
+        <option value="sweden">Sweden</option>
+        <option value="spain">Spain</option>
+        <option value="finland">Finland</option>
+        <option value="norway">Norway</option>
+        <option value="denmark">Denmark</option>
+      </select>
+    </label>
+    <label>Children coming with you
+      <input id="fc-children" type="number" min="0" max="10" step="1" value="1" inputmode="numeric">
+    </label>
+    <label>Of those, school-age (Australia)
+      <input id="fc-school" type="number" min="0" max="10" step="1" value="0" inputmode="numeric">
+    </label>
+    <label>Months to evidence
+      <input id="fc-months" type="number" min="1" max="24" step="1" value="9" inputmode="numeric">
+    </label>
+  </div>
+  <div class="tool-grid">
+    <label class="check-field"><input id="fc-spouse" type="checkbox" checked> Spouse / partner coming too</label>
+    <label class="check-field"><input id="fc-london" type="checkbox" checked> Studying in London (UK rate)</label>
+  </div>
+  <div id="fc-result" aria-live="polite"></div>
+  <p class="small">Worked example: a UK research student in London with a spouse and one child evidences 2 × £845 × 9 months = <strong>£15,210</strong> extra — the calculator above gives exactly that. Information, not legal advice.</p>
+</section>
+<script src="/assets/js/tool.js"></script>
+
 <section>
 <div class="table-wrap">
 <table class="data">
@@ -770,6 +817,151 @@ PAGES["spain-student-family-stay/index.html"] = page(
 <p><a href="/?dest=spain#checker">Check Spain in the checker →</a></p>
 </section>""")
 
+
+# ------------------------------------------------------------ 11 Dec 2026
+# SEO/query pass: the 60 verdicts were JS-only, so search engines could not
+# read them. These two pages render the SAME verified checker data as static
+# HTML (loaded from assets/js/tool.js at build time — single source of
+# truth, zero drift), targeting the comparison / spouse-work queries.
+import subprocess as _sp
+_ATLAS = json.loads(_sp.check_output(
+    ["node", "-e", "const a=require('./assets/js/tool.js');"
+     "console.log(JSON.stringify({LEVELS:a.LEVELS,DESTS:a.DESTS,GUIDES:a.GUIDES}))"],
+    cwd=ROOT, text=True))
+_COME_CHIP = {"yes": ("Can come", "chip-yes"), "limited": ("With conditions", "chip-limited"),
+              "no": ("Cannot come", "chip-no")}
+_WORK_CHIP = {"yes": ("Spouse can work", "chip-yes"), "limited": ("Work limited", "chip-limited"),
+              "no": ("Spouse cannot work", "chip-no"), "na": ("—", "chip-na")}
+
+
+def _chip(mapping, key):
+    label, cls = mapping[key]
+    return f'<span class="chip {cls}">{label}</span>'
+
+
+def _names_where(level, field, value):
+    return [d["name"] for d in _ATLAS["DESTS"].values() if d["by"][level][field] == value]
+
+
+def _faq_ld(pairs):
+    data = {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
+    return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
+
+
+def _matrix_table():
+    head = "".join(f'<th data-level="{lid}">{label}</th>' for lid, label in _ATLAS["LEVELS"])
+    rows = ""
+    for dest_id, d in _ATLAS["DESTS"].items():
+        cells = ""
+        for lid, _label in _ATLAS["LEVELS"]:
+            r = d["by"][lid]
+            cells += (f'<td data-level="{lid}">{_chip(_COME_CHIP, r["come"])}<br>'
+                      f'<span class="chip chip-work {_WORK_CHIP[r["work"]][1]}">{_WORK_CHIP[r["work"]][0]}</span></td>')
+        rows += (f'<tr><th scope="row"><a href="{_ATLAS["GUIDES"][dest_id]}">{d["name"]}</a><br>'
+                 f'<a class="small" href="/?dest={dest_id}#checker">Check →</a></th>{cells}</tr>')
+    return (f'<div class="matrix-wrap"><table class="data matrix" id="fr-matrix">'
+            f'<thead><tr><th scope="col">Destination</th>{head}</tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+
+def _level_summary(level, label):
+    come_yes = _names_where(level, "come", "yes")
+    come_lim = _names_where(level, "come", "limited")
+    come_no = _names_where(level, "come", "no")
+    work_yes = _names_where(level, "work", "yes")
+    return (f'<h3>{label}</h3><p>Family can come in <strong>{len(come_yes)} of 15</strong> destinations '
+            f'({", ".join(come_yes)})'
+            + (f'; possible with conditions in {", ".join(come_lim)}' if come_lim else '')
+            + (f'; closed on this route in {", ".join(come_no)}' if come_no else '')
+            + f'. A spouse can work in {", ".join(work_yes)}.</p>')
+
+
+_MATRIX_FAQ = [
+    ("Which countries allow a spouse on a student visa in 2026?",
+     "Of the 15 destinations checked here, a bachelor's student's family can come in Germany, the United States (F-2), Japan, Sweden, Spain, Finland and Norway, and with conditions in France, the Netherlands and New Zealand. At research master's / PhD level family can come in 13 of 15 — France and the Netherlands are the conditional cases. The UK, Canada, Australia, Ireland and Denmark restrict family by course type since their 2024–2026 rule changes."),
+    ("Can a taught master's student bring a spouse anywhere?",
+     "Yes. On a taught master's under 16 months, family can come in Germany, the United States, New Zealand, Japan, Sweden, Spain, Finland and Norway. A taught master's of 16 months or more adds Canada, where the spouse can also get an open work permit. The UK and Australia do not allow it on a taught course outside exemptions."),
+    ("Which country is best for studying abroad with a spouse who needs to work?",
+     "There is no single best country — it depends on your course. Germany, Finland, Sweden and Norway allow a student spouse to work at every degree level in this comparison; New Zealand allows it from master's (level 9) level. The USA, Spain and the Netherlands let family come but do not allow the spouse to work, so those routes need a one-income budget."),
+]
+
+PAGES["countries-that-allow-spouse-on-student-visa/index.html"] = page(
+    "Countries That Allow Spouse on Student Visa — Compared",
+    "All 15 destinations compared: where your spouse and children can come on a student visa, by bachelor, taught master's and PhD — and where a spouse can work.",
+    "/countries-that-allow-spouse-on-student-visa/", f"""
+<section class="hero"><h1>Countries that allow a spouse <span>on a student visa</span></h1>
+<p class="lede">The whole map on one page: 15 destinations × 4 study levels, checked {CHECKED} against official immigration sources. Green means family can come, amber means possible with conditions, red means closed on that route — the second chip is whether your spouse may work.</p></section>
+<section>
+<p class="eyebrow">The comparison</p>
+<h2>Can your family come? All 15 destinations, side by side</h2>
+<div class="filter-row" role="group" aria-label="Highlight a study level">
+<button type="button" data-matrix-level="all" aria-pressed="true">All levels</button>
+<button type="button" data-matrix-level="bachelor" aria-pressed="false">Bachelor’s</button>
+<button type="button" data-matrix-level="taught-short" aria-pressed="false">Taught master’s &lt;16 mo</button>
+<button type="button" data-matrix-level="taught-long" aria-pressed="false">Taught master’s 16+ mo</button>
+<button type="button" data-matrix-level="phd" aria-pressed="false">Research / PhD</button>
+</div>
+<div class="legend-row"><span><span class="chip chip-yes">Can come</span> family route open</span><span><span class="chip chip-limited">With conditions</span> route exists, tests apply</span><span><span class="chip chip-no">Cannot come</span> closed on this route</span></div>
+{_matrix_table()}
+<p class="small">Exceptions can flip a red cell for a defined class — government-sponsored students in the UK, listed professional degrees in Canada, Green List qualifications in New Zealand, Pacific/ASEAN and sponsored exemptions in Australia. The <a href="/#checker">family checker</a> shows the exception line for your exact combination, with the official source.</p>
+<h2>The short answer, level by level</h2>
+{''.join(_level_summary(lid, label) for lid, label in _ATLAS["LEVELS"])}
+<h2>Before you choose</h2>
+<p>Coming is only half the decision. <a href="/can-my-spouse-work-on-a-student-visa/">Can my spouse work?</a> breaks down the income question, the <a href="/extra-funds-table/">dependant funds calculator</a> works out the extra money to show, and <a href="/children-and-schooling/">children and schooling</a> covers the school question. Rules checked {CHECKED}; information, not legal advice — confirm with the immigration authority or a licensed adviser before you apply.</p>
+<h2>Questions families ask</h2>
+{''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in _MATRIX_FAQ)}
+</section>
+<script src="/assets/js/tool.js"></script>""", _faq_ld(_MATRIX_FAQ))
+
+_WORK_FAQ = [
+    ("Can my spouse work while I study abroad?",
+     "It depends on the country and your course. Germany, Finland, Sweden and Norway (family immigration permit) allow a student spouse to work at every degree level in this comparison. New Zealand allows open work rights for partners of master's (level 9) and PhD students and Green List qualifications. Japan allows up to 28 hours a week with permission. The USA (F-2), Spain (student family stay), the Netherlands (partner of a student) and France (visitor route) do not allow the spouse to work."),
+    ("Which countries give a student spouse an open work permit?",
+     "Canada gives a spousal open work permit where the student is in a master's of 16 months or more, a doctorate, or a listed professional programme. New Zealand's Partner of a Student Work Visa is an open work visa from level 9. In Germany, Finland, Sweden and Norway the family permit itself carries the right to work."),
+    ("Can an F-2 spouse work in the USA?",
+     "No. An F-2 spouse may not work in the United States in any job on that status — the ban is absolute. F-2 children may attend school full-time. Families choosing the USA plan on one income for the whole course."),
+]
+
+
+def _work_groups(level, label):
+    groups = [("Spouse can work", "yes"), ("Work rights limited", "limited"),
+              ("Spouse cannot work on this route", "no"),
+              ("Family cannot come on this route", "na")]
+    out = f"<h3>{label}</h3>"
+    for title, val in groups:
+        names = _names_where(level, "work", val)
+        if names:
+            out += f'<p>{_chip(_WORK_CHIP, val)} <strong>{title}:</strong> {", ".join(names)}.</p>'
+    return out
+
+
+PAGES["can-my-spouse-work-on-a-student-visa/index.html"] = page(
+    "Can My Spouse Work on a Student Visa? — By Country",
+    "Where a student spouse can legally work in 2026: open work permits, limited hours, and the countries where family can come but a spouse cannot earn — checked.",
+    "/can-my-spouse-work-on-a-student-visa/", f"""
+<section class="hero"><h1>Can my spouse work <span>on a student visa?</span></h1>
+<p class="lede">The income question decides more family moves than admissions do. Here is the checked answer for 15 destinations at every study level — including the trap countries where your family can come but your spouse cannot earn.</p></section>
+<section>
+<p class="eyebrow">Work rights, level by level</p>
+<h2>Where a student spouse can work — and where they cannot</h2>
+{''.join(_work_groups(lid, label) for lid, label in _ATLAS["LEVELS"])}
+<h2>The traps: together, on one income</h2>
+<ul>
+<li><strong>United States (F-2):</strong> family can accompany any student, at any level — and an F-2 spouse may never work. <a href="/usa-f2-rules/">USA F-2 rules →</a></li>
+<li><strong>Spain:</strong> the student family stay lets family accompany you and does not authorise work. <a href="/spain-student-family-stay/">Spain →</a></li>
+<li><strong>Netherlands:</strong> a partner can join if the IND income norm is met; the IND states a student’s partner is not allowed to work. <a href="/netherlands-student-partner/">Netherlands →</a></li>
+<li><strong>France:</strong> no dependant visa attaches to a student visa; a spouse usually comes as a visitor, without work rights. <a href="/france-student-family/">France →</a></li>
+<li><strong>Japan:</strong> work is allowed but capped — up to 28 hours a week with the activity permission. <a href="/japan-dependant-status/">Japan →</a></li>
+</ul>
+<h2>Where the spouse’s income is part of the plan</h2>
+<p>Germany, Finland, Sweden and Norway allow a student spouse to work at every degree level in this comparison. New Zealand opens partner work rights at master’s (level 9) and above, Canada from a 16-month master’s, and the UK, Australia and Denmark only where family can come at all — research and PhD routes. See the <a href="/countries-that-allow-spouse-on-student-visa/">all-countries comparison</a> for the full matrix, then run your exact combination in the <a href="/#checker">family checker</a> and price it with the <a href="/extra-funds-table/">dependant funds calculator</a>.</p>
+<p class="small">Checked {CHECKED} against official immigration sources. Information, not legal advice — family cases turn on individual facts, and immigration offices decide.</p>
+<h2>Questions families ask</h2>
+{''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in _WORK_FAQ)}
+</section>""", _faq_ld(_WORK_FAQ))
+
 PAGES["about/index.html"] = page(
     "About Family Rights Atlas — Sources and Method",
     "Family Rights Atlas tracks one question across 15 destinations: what happens to your family when you study abroad? Official sources, dated on every page.",
@@ -815,7 +1007,8 @@ GUIDE_SOURCES = {
     "/finland-family-permit/": ("Migri — income requirement for family members", "https://migri.fi/en/income-requirement"),
     "/norway-family-immigration/": ("UDI — want to apply: family immigration", "https://www.udi.no/en/want-to-apply/family-immigration/"),
     "/denmark-october-2026/": ("SIRI / New to Denmark — accompanying family members", "https://nyidanmark.dk/en-GB/You-want-to-apply/Family/Accompanying-family-members"),
-    "/extra-funds-table/": None, "/children-and-schooling/": None,
+    "/extra-funds-table/": None, "/countries-that-allow-spouse-on-student-visa/": None,
+    "/can-my-spouse-work-on-a-student-visa/": None, "/children-and-schooling/": None,
     "/taught-masters-with-family/": None, "/change-log-2024-2026/": None,
 }
 
@@ -860,7 +1053,9 @@ def build():
             f.write(html)
     urls = [BASE + ("/" if rel == "index.html" else "/" + rel.replace("index.html", "")) for rel in PAGES if rel != "404.html"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"<url><loc>{u}</loc><lastmod>{CHECKED_ISO}</lastmod></url>" for u in sorted(urls)]
+    _changed = {"/", "/extra-funds-table/", "/countries-that-allow-spouse-on-student-visa/",
+                "/can-my-spouse-work-on-a-student-visa/"}
+    sm += [f"<url><loc>{u}</loc><lastmod>{'2026-12-11' if u[len(BASE):] in _changed else CHECKED_ISO}</lastmod></url>" for u in sorted(urls)]
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")

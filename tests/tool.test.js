@@ -224,4 +224,47 @@ ok("built homepage carries the couple checker + dossier print surface", () => {
   assert.ok(js.includes("window.print()"), "print is the export surface");
 });
 
+
+/* --- 11 Dec 2026: dependant funds calculator (own-result) --- */
+ok("funds calculator: UK London spouse+child 9 months = GBP 15,210 (corrected total)", () => {
+  const r = api.fundsCalc({country:"united-kingdom",spouse:true,children:1,months:9,london:true});
+  assert.strictEqual(r.total, 15210); assert.strictEqual(r.totalLabel, "£15,210 extra");
+  const cap = api.fundsCalc({country:"united-kingdom",spouse:true,children:0,months:24,london:false});
+  assert.strictEqual(cap.total, 680*9); // 9-month cap honoured
+});
+ok("funds calculator: Canada ladder extra + beyond-7 rate", () => {
+  const r = api.fundsCalc({country:"canada",spouse:true,children:1});
+  assert.strictEqual(r.familyTotal, 35888); assert.strictEqual(r.total, 35888-23448);
+  const big = api.fundsCalc({country:"canada",spouse:true,children:8});
+  assert.strictEqual(big.familyTotal, 62054 + 3*6318);
+});
+ok("funds calculator: Australia / Sweden / Spain / Finland / Denmark rates", () => {
+  assert.strictEqual(api.fundsCalc({country:"australia",spouse:true,children:2,schoolChildren:1}).total, 10394+2*4449+13502);
+  assert.strictEqual(api.fundsCalc({country:"sweden",spouse:true,children:1,months:12}).total, (4440+2664)*12);
+  assert.strictEqual(api.fundsCalc({country:"spain",spouse:true,children:1,months:12}).total, (450+300)*12);
+  assert.strictEqual(api.fundsCalc({country:"finland",spouse:true,children:3,months:12}).total, (610+610+480+360)*12);
+  assert.strictEqual(api.fundsCalc({country:"denmark",spouse:true,children:1,months:24}).total, 2*7426*12);
+});
+ok("funds calculator: no fixed figure = honest refusal, never invented", () => {
+  for (const c of ["germany","united-states","ireland","france","netherlands","new-zealand","japan","norway"]) {
+    const r = api.fundsCalc({country:c,spouse:true,children:2});
+    assert.strictEqual(r.calculable, false, c); assert.strictEqual(r.total, null, c);
+    assert.ok(r.funds.length > 0, c);
+  }
+  assert.strictEqual(api.fundsCalc({country:"atlantis"}), null);
+  assert.strictEqual(api.fundsCalc({country:"spain",spouse:false,children:0}).total, 0);
+});
+ok("built comparison + spouse-work + calculator pages carry static verdicts", () => {
+  const fs = require("fs");
+  const matrix = fs.readFileSync(__dirname + "/../countries-that-allow-spouse-on-student-visa/index.html", "utf8");
+  assert.ok(matrix.includes('id="fr-matrix"'));
+  assert.strictEqual((matrix.match(/chip chip-yes|chip chip-limited|chip chip-no/g) || []).length >= 60, true);
+  for (const d of Object.values(api.DESTS)) assert.ok(matrix.includes(d.name), d.name);
+  const work = fs.readFileSync(__dirname + "/../can-my-spouse-work-on-a-student-visa/index.html", "utf8");
+  assert.ok(work.includes("Can My Spouse Work")); assert.ok(work.includes("F-2"));
+  const funds = fs.readFileSync(__dirname + "/../extra-funds-table/index.html", "utf8");
+  for (const id of ["fc-country","fc-spouse","fc-children","fc-result"]) assert.ok(funds.includes('id="'+id+'"'), id);
+  assert.ok(funds.includes("£15,210"), "worked example present");
+});
+
 console.log("\n" + passed + " tests passed");

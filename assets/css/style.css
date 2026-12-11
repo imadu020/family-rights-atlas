@@ -195,3 +195,20 @@ button,input,select,textarea{font:inherit}
   *,*::before,*::after{transition:none !important;animation:none !important}
   .btn:hover,.card:hover{transform:none}
 }
+
+/* 11 Dec 2026: matrix chips, level filter, funds calculator */
+.chip{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.02em;padding:3px 10px;border-radius:var(--r-pill);color:#fff;white-space:nowrap}
+.chip-yes{background:#1B7A43}.chip-limited{background:#B26A00}.chip-no{background:#B3261E}.chip-na{background:#5F6B73}
+.chip-work{margin-top:4px}
+.matrix-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.data.matrix{min-width:760px}
+table.data.matrix th:first-child,table.data.matrix td:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:150px}
+table.data.matrix thead th:first-child{background:var(--tint-2)}
+.matrix-dim{opacity:.28}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filter-row button{border:2px solid var(--brand);background:#fff;color:var(--brand-ink);font-weight:700;border-radius:var(--r-pill);padding:9px 16px;min-height:44px;cursor:pointer}
+.filter-row button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.check-field{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}
+.check-field input{width:22px;height:22px;accent-color:var(--brand)}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0;font-size:.92rem}
+.hero .lede a{color:#fff;text-decoration:underline;text-underline-offset:3px}
