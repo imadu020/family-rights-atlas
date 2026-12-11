@@ -69,11 +69,12 @@ gtag('config', 'G-CMVW0M0G58');
 {ld_extra}
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-head">
   <a class="brand" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="" width="38" height="38">Family Rights <span>Atlas</span></a>
   <nav>{''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)}</nav>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
@@ -319,7 +320,7 @@ PAGES["index.html"] = page(
     </div>
     <div class="hero-panel" aria-label="A real checked verdict from the checker">
       <span class="v-tag" style="background:#1B7A43;color:#fff;display:inline-block;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;padding:3px 10px;border-radius:999px">Your family can come</span>
-      <h3>Germany — Bachelor’s degree</h3>
+      <h2>Germany — Bachelor’s degree</h2>
       <p>Family reunification is open to students at every level: your spouse applies for a family-reunification residence permit, and that permit allows unrestricted work in Germany.</p>
       <p><strong>Work:</strong> Your spouse can work.</p>
       <p><strong>Extra funds:</strong> No fixed family figure: you must show the household’s livelihood is secured and housing is adequate — your blocked account covers you; your family’s costs must be covered on top.</p>
