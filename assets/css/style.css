@@ -220,3 +220,32 @@ table.data.matrix thead th:first-child{background:var(--tint-2)}
 
 /* Mobile overflow guard (11 Dec): third-party ad content (native widget) can inject wider than the viewport (416px at 390) — contain it inside the slot with inner scroll; ad code/keys untouched, desktop unchanged. */
 @media (max-width:760px){.ad-slot{max-width:100%;overflow-x:auto;overflow-y:hidden}.ad-slot iframe,.ad-slot img{max-width:100%}}
+
+
+/* DESIGN REBUILD 16DEC batch7b — Family Rights Atlas: atlas plate.
+   Slate field with faint latitude/longitude grid, checker panel as a
+   passport page, proof numbers as dashed entry stamps, brass accent. */
+:root{--brass:#E8A100}
+.hero{background-color:#22333B;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 56px);padding-top:clamp(36px,5vw,56px)}
+.hero h1{max-width:15em}
+.hero h1 span{color:#FFC94D;text-decoration:underline dashed rgba(255,201,77,.65) 3px;text-underline-offset:9px}
+.hero-panel{border-radius:8px;border-top:6px solid var(--brass);box-shadow:0 26px 50px -24px rgba(0,0,0,.55)}
+.proof-stats .stat{border:2px dashed rgba(255,255,255,.5);border-radius:8px;padding:12px 16px}
+.proof-stats .stat:nth-child(1){transform:rotate(-1.4deg)}
+.proof-stats .stat:nth-child(2){transform:rotate(1deg)}
+.proof-stats .stat:nth-child(3){transform:rotate(-.6deg)}
+.proof-stats .stat b{color:#FFC94D;font-variant-numeric:tabular-nums}
+.card{border-radius:8px;border-left:5px solid var(--brand);box-shadow:0 10px 26px -18px rgba(31,44,50,.45);transition:transform .18s var(--ease)}
+.card:hover{transform:translateY(-3px);border-left-color:var(--brass)}
+.site-head{border-bottom:3px solid var(--brand)}
+:focus-visible{outline-color:var(--brass)}
+::selection{background:var(--brass);color:#22333B}
+@media(max-width:820px){.proof-stats .stat{transform:none}}
+
+.eyebrow,.kicker{text-transform:none;letter-spacing:.02em;font-size:13.5px}
+.eyebrow::before{content:"";display:inline-block;width:9px;height:9px;background:var(--brand);margin-right:9px;vertical-align:-1px}
+.on-deep .eyebrow::before,.hero-home .eyebrow::before,.hero-band .eyebrow::before,.closing-band .eyebrow::before{background:#fff}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+::selection{background:var(--brand);color:#fff}
+.ad-slot.native-slot{min-height:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
