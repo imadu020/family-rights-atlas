@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap");
 /* Family Rights Atlas — Design Elevation (kit v1, 7 Dec 2026)
    Identity colour unchanged: --brand/--accent #37474F (byte-identical).
    Derived: --brand-deep #1F2C32 (same slate hue, darkened field),
@@ -249,3 +250,8 @@ table.data.matrix thead th:first-child{background:var(--tint-2)}
 ::selection{background:var(--brand);color:#fff}
 .ad-slot.native-slot{min-height:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* rounded18: Nunito ExtraBold headings/logo, sentence-case eyebrows (Imad 18 Dec) */
+h1,h2,h3,.logo,.brand,.site-title,.nav-logo,.hero-title,.card h3{font-family:"Nunito","Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.12}
+h1 span,h2 span{color:inherit;background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor}
+[class*="eyebrow"],[class*="kicker"]{font-family:"Nunito","Source Sans 3",system-ui,sans-serif;font-weight:700;text-transform:none;letter-spacing:.01em;font-style:normal}
