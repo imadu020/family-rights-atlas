@@ -21,6 +21,8 @@ NAV = [("Checker", "/"), ("UK 2024", "/uk-dependants-2024/"), ("Canada 2025", "/
        ("Funds table", "/extra-funds-table/"), ("About", "/about/")]
 
 
+# Brand head integrated 18 Dec 2026: 13 Dec brand fix was hand-injected into
+# HTML only (root og-image/favicon set); a rebuild would have reverted it.
 def head(title, desc, path, ld_extra="", noindex=False):
     url = BASE + path
     ld = ('{"@context":"https://schema.org","@type":"WebSite","name":"Family Rights Atlas","url":"' + BASE + '/"}')
@@ -48,18 +50,16 @@ gtag('config', 'G-CMVW0M0G58');
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image" content="{BASE}/og-image.png">
 <meta property="og:image:alt" content="Family Rights Atlas — can your family come on your student visa?">
-<meta name="twitter:image" content="{BASE}/assets/og.png">
+<meta name="twitter:image" content="{BASE}/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#37474F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -341,7 +341,7 @@ PAGES["index.html"] = page(
     <div class="card"><h3>Germany — the open door</h3><p>Spouses can join students at every level, and the family permit allows unrestricted work. <a href="/germany-family-reunification/">Germany →</a></p></div>
     <div class="card"><h3>USA — come, but no work</h3><p>F-2 family can accompany any student — and an F-2 spouse can never work. Plan for one income. <a href="/usa-f2-rules/">USA F-2 →</a></p></div>
     <div class="card"><h3>Denmark — Oct 2026</h3><p>From 1 October 2026, new bachelor’s and master’s students can no longer bring accompanying family — PhD students are exempt. <a href="/denmark-october-2026/">Denmark rules →</a></p></div>
-    <div class="card"><h3>Finland — family can work</h3><p>A family-ties permit gives your spouse an unrestricted right to work, at every degree level. <a href="/finland-family-permit/">Finland →</a></p></div>
+    <div class="card"><h3>Finland — family can work, for now</h3><p>A family-ties permit gives your spouse an unrestricted right to work — but from 5 April 2027 a student must generally have lived in Finland a year before family can be granted a permit (Migri). <a href="/finland-family-permit/">Finland →</a></p></div>
     <div class="card"><h3>Norway — family immigration</h3><p>University students can be joined by family if the income test is met — and a spouse on the permit can work. <a href="/norway-family-immigration/">Norway →</a></p></div>
     <div class="card"><h3>Ireland — PhD only</h3><p>Dependants are generally not permitted for students — PhD study and some sponsored programmes are the exceptions. <a href="/ireland-student-dependants/">Ireland →</a></p></div>
     <div class="card"><h3>France — the visitor route</h3><p>No dependant visa attaches to a student visa; a spouse usually comes as a visitor, without work rights. <a href="/france-student-family/">France →</a></p></div>
@@ -354,6 +354,17 @@ PAGES["index.html"] = page(
   </div>
   <h2>Before you choose a country</h2>
   <p>Three questions decide a family’s life abroad: <strong>can they come, can your spouse work, and what extra funds must you prove?</strong> The <a href="/countries-that-allow-spouse-on-student-visa/">all-countries comparison</a> puts every destination side by side, <a href="/can-my-spouse-work-on-a-student-visa/">can my spouse work?</a> answers the income question country by country, the <a href="/extra-funds-table/">extra-funds calculator and table</a> puts the money side by side, <a href="/children-and-schooling/">children and schooling</a> covers the school question, and the <a href="/change-log-2024-2026/">2024–2026 change log</a> shows how fast these rules are moving — which is why every page here carries its check date.</p>
+</section>
+<section>
+  <p class="eyebrow">Answer in 10 seconds</p>
+  <h2>Answer in 10 seconds</h2>
+  <h3>Can a bachelor’s student bring a spouse anywhere?</h3>
+  <p>Yes — in 7 of the 15 destinations checked here family can come at bachelor’s level (Germany, the United States, Japan, Sweden, Spain, Finland and Norway), with conditions in France, the Netherlands and New Zealand. The UK, Canada, Australia, Ireland and Denmark are closed on this route outside defined exceptions. <a href="/can-bachelor-students-bring-spouse/">The bachelor’s map →</a></p>
+  <h3>Which countries are best for PhD students with family?</h3>
+  <p>Research students get the widest choice: family can come in 13 of 15 destinations, and a spouse can work in most of them. The honest comparison, including the one-income traps, is on the <a href="/best-countries-phd-students-with-family/">PhD + family page →</a></p>
+  <h3>What changes in Finland on 5 April 2027?</h3>
+  <p>Migri: for family applications submitted on or after 5 April 2027, the student must generally have lived in Finland on a residence permit for at least one year before a family member can be granted a permit. Applications before that date are not caught by the wait. <a href="/finland-family-permit/">Finland rules →</a></p>
+  <p class="small">Free · No sign-up · Checker runs on your device · Information, not legal advice.</p>
 </section>""" + FAQ_HTML + """
 <section class="closing-band">
   <p class="eyebrow on-deep">Before you apply</p>
@@ -566,12 +577,13 @@ PAGES["change-log-2024-2026/index.html"] = page(
 <tr><td>1 Oct 2026</td><td><strong>Denmark:</strong> for students in state-approved bachelor’s and master’s programmes applying on or after this date, accompanying family members can no longer be granted a residence permit; the post-study job-seeking period falls from 3 years to 1 year. PhD students are not affected (SIRI, published 30 September 2026).</td></tr>
 <tr><td>2 Oct 2026</td><td><strong>Australia:</strong> family inclusion restricted to exemptions; subsequent-entrant family applications closed.</td></tr>
 <tr><td>5 Dec 2026</td><td><strong>Netherlands (verified, no rule change):</strong> IND confirms the partner of a study-permit holder is not allowed to work. Our checker previously described Dutch partner work rights as “following the permit endorsement” — corrected to a plain no.</td></tr>
+<tr><td>5 Apr 2027<br>(announced Dec 2026)</td><td><strong>Finland:</strong> for student-family applications submitted on or after this date, the student must generally have lived in Finland on a residence permit for at least one year before a family member can be granted a permit; maximum processing time rises from 3 to 9 months. Applications before 5 April 2027 are not caught by the wait (Migri, checked 18 Dec 2026). <a href="/finland-family-permit/">Finland page →</a></td></tr>
 <tr><td>8 Dec 2026</td><td><strong>Our corrections (re-verification against official sources):</strong> Australia — partner work rights corrected: partners of master’s students (coursework, extended or by research) have unlimited work rights under condition 8104, not only master’s-by-research partners, and the family 48-hour cap applies at all times including course breaks; the exemption list now also names eligible Pacific Island and ASEAN nationals. Ireland — the student living figure is <strong>€10,000</strong> a year (Immigration Service Delivery), not €12,000. UK — a worked total on the UK page mixed the London and outside-London rates; a partner and child in London add up to <strong>£15,210</strong>, not £13,725.</td></tr>
 </table>
 </div>
 <h2>How to use a change log</h2>
 <p>Find your course start date, then read the rule that was in force for that start — transitional protection often covers students already enrolled. And assume the log will grow: family rules are now an active policy lever in every major destination. We re-check this atlas on a rolling basis and date every page.</p>
-<p class="checked-line">Official sources behind this log: <a href="https://www.gov.uk/student-visa/family-members" target="_blank" rel="noopener">GOV.UK</a> · <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/help-your-spouse-common-law-partner-work-canada.html" target="_blank" rel="noopener">IRCC</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099" target="_blank" rel="noopener">BOE — RD 1155/2024</a> · <a href="https://nyidanmark.dk/en-GB/You-want-to-apply/Family/Accompanying-family-members" target="_blank" rel="noopener">SIRI</a> · <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener">Home Affairs</a> · <a href="https://ind.nl/en/residence-permits/family-and-partner/residence-permit-for-partner" target="_blank" rel="noopener">IND</a></p>
+<p class="checked-line">Official sources behind this log: <a href="https://www.gov.uk/student-visa/family-members" target="_blank" rel="noopener">GOV.UK</a> · <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/help-your-spouse-common-law-partner-work-canada.html" target="_blank" rel="noopener">IRCC</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099" target="_blank" rel="noopener">BOE — RD 1155/2024</a> · <a href="https://nyidanmark.dk/en-GB/You-want-to-apply/Family/Accompanying-family-members" target="_blank" rel="noopener">SIRI</a> · <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener">Home Affairs</a> · <a href="https://ind.nl/en/residence-permits/family-and-partner/residence-permit-for-partner" target="_blank" rel="noopener">IND</a> · <a href="https://migri.fi/en/-/legislative-amendments-affecting-students-and-their-family-members-to-enter-into-force-during-the-year-2027" target="_blank" rel="noopener">Migri (2027 amendments)</a></p>
 <p><a href="/#checker">Check your destination →</a></p>
 </section>""")
 
@@ -675,6 +687,9 @@ PAGES["finland-family-permit/index.html"] = page(
 <li><strong>Children:</strong> first child +€610, second +€480, third and each further +€360 (Helsinki-area figures; lower in other groups).</li>
 <li>Income is counted net, and it cannot be based on social assistance, labour market subsidy, basic unemployment allowance or the general social security benefit.</li>
 </ul>
+<h2>Changing on 5 April 2027: the one-year wait</h2>
+<div class="warn-box"><p><strong>Plan around this date.</strong> Migri announced in December 2026 that, for applications submitted <strong>on or after 5 April 2027</strong>, granting a residence permit to a student’s family member will as a rule require the student to have lived in Finland with a residence permit for <strong>at least one year</strong> first. Family applications submitted before 5 April 2027 are not caught by the wait. The maximum processing time for student family applications also rises from 3 to 9 months from the same date. Source: <a href="https://migri.fi/en/-/legislative-amendments-affecting-students-and-their-family-members-to-enter-into-force-during-the-year-2027" target="_blank" rel="noopener">Migri — legislative amendments affecting students and their family members (2027)</a>, checked 18 December 2026.</p></div>
+<p>Until then the current rules above apply. If your family’s timing straddles April 2027, the application date — not your course start — is what Migri says decides which rule you are under. Confirm on Migri before you book anything: information, not legal advice.</p>
 <p><a href="/?dest=finland#checker">Check another destination →</a></p>
 </section>""")
 
@@ -910,7 +925,7 @@ PAGES["countries-that-allow-spouse-on-student-visa/index.html"] = page(
 <h2>The short answer, level by level</h2>
 {''.join(_level_summary(lid, label) for lid, label in _ATLAS["LEVELS"])}
 <h2>Before you choose</h2>
-<p>Coming is only half the decision. <a href="/can-my-spouse-work-on-a-student-visa/">Can my spouse work?</a> breaks down the income question, the <a href="/extra-funds-table/">dependant funds calculator</a> works out the extra money to show, and <a href="/children-and-schooling/">children and schooling</a> covers the school question. Rules checked {CHECKED}; information, not legal advice — confirm with the immigration authority or a licensed adviser before you apply.</p>
+<p>Coming is only half the decision. <a href="/can-my-spouse-work-on-a-student-visa/">Can my spouse work?</a> breaks down the income question, the <a href="/extra-funds-table/">dependant funds calculator</a> works out the extra money to show, and <a href="/children-and-schooling/">children and schooling</a> covers the school question. <a href="/can-bachelor-students-bring-spouse/">Can bachelor students bring a spouse?</a> maps the fewest-options level, and <a href="/best-countries-phd-students-with-family/">best countries for PhD students with family</a> maps the widest-choice level. Rules checked {CHECKED}; information, not legal advice — confirm with the immigration authority or a licensed adviser before you apply.</p>
 <h2>Questions families ask</h2>
 {''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in _MATRIX_FAQ)}
 </section>
@@ -963,6 +978,143 @@ PAGES["can-my-spouse-work-on-a-student-visa/index.html"] = page(
 {''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in _WORK_FAQ)}
 </section>""", _faq_ld(_WORK_FAQ))
 
+
+# ------------------------------------------------------------ 18 Dec 2026
+# Fleet-push slot 36: mined Q7 (bachelor's honest map, NEW PAGE NEEDED) +
+# Q6 PhD page and homepage Answer-in-10 were hand-injected orphans a rebuild
+# would wipe/drop from the sitemap — both now generated from _ATLAS data.
+def _level_rows(level):
+    rows = ""
+    for dest_id, d in _ATLAS["DESTS"].items():
+        r = d["by"][level]
+        watch = f'<br><span class="small"><strong>Exception to check:</strong> {r["watch"]}</span>' if r.get("watch") else ""
+        rows += (f'<tr data-come="{r["come"]}" data-work="{r["work"]}" data-name="{d["name"]}">'
+                 f'<th scope="row"><a href="{_ATLAS["GUIDES"][dest_id]}">{d["name"]}</a><br>'
+                 f'<a class="small" href="/?dest={dest_id}#checker">Check →</a></th>'
+                 f'<td>{_chip(_COME_CHIP, r["come"])}</td><td>{_chip(_WORK_CHIP, r["work"])}</td>'
+                 f'<td>{r["note"]}{watch}</td></tr>')
+    return rows
+
+def _level_table(level, tid):
+    return (f'<div class="matrix-wrap"><table class="data" id="{tid}">'
+            '<thead><tr><th scope="col">Destination</th><th scope="col">Family can come?</th>'
+            '<th scope="col">Spouse can work?</th><th scope="col">The checked rule</th></tr></thead>'
+            f'<tbody>{_level_rows(level)}</tbody></table></div>')
+
+_BACH_FAQ = [
+    ("Can a bachelor's student bring a spouse on a student visa?",
+     "Yes, in some countries. Of the 15 destinations checked here, family can come at bachelor's level in Germany, the United States (F-2), Japan, Sweden, Spain, Finland and Norway, and with conditions in France, the Netherlands and New Zealand. The UK, Canada, Australia, Ireland and Denmark do not allow it on this route outside defined exceptions such as government sponsorship or a listed professional degree."),
+    ("Can an undergraduate bring dependants to the UK, Canada or Australia?",
+     "Generally no. Since 1 January 2024 UK dependants are limited to research-based postgraduates and government-sponsored students. Since 21 January 2025 Canada's spousal open work permit covers master's (16+ months), doctoral and listed professional programmes, not ordinary bachelor's degrees. Since 2 October 2026 Australia restricts family inclusion to listed exemptions."),
+    ("Where can a bachelor's student's spouse also work?",
+     "Germany, Sweden, Finland and Norway allow a student spouse to work at bachelor's level in this comparison; Japan allows up to 28 hours a week with permission. In the United States (F-2), Spain, France, the Netherlands and New Zealand (visitor route) family may come or visit but the spouse cannot work on that status."),
+    ("What changes for student families in Finland in 2027?",
+     "Migri: for family applications submitted on or after 5 April 2027, the student must generally have lived in Finland on a residence permit for at least one year before a family member can be granted a permit. Applications submitted before 5 April 2027 are not caught by the wait."),
+]
+
+PAGES["can-bachelor-students-bring-spouse/index.html"] = page(
+    "Can Bachelor Students Bring a Spouse? — 15 Countries",
+    "Where a bachelor's student's spouse can come and work across 15 destinations — the open doors, the closed ones, and the exceptions that flip them.",
+    "/can-bachelor-students-bring-spouse/", f"""
+<section class="hero"><h1>Can bachelor students <span>bring a spouse?</span></h1>
+<p class="lede">Undergraduates have the fewest options of any study level — but not zero. Of 15 destinations checked {CHECKED} against official immigration sources, family can come in <strong>7</strong>, with conditions in <strong>3</strong>, and the route is closed in <strong>5</strong>. Pick what your family needs and the map narrows honestly.</p></section>
+<section>
+<p class="eyebrow">Answer in 10 seconds</p>
+<h2>Answer in 10 seconds</h2>
+<p><strong>Yes, in 7 of 15:</strong> Germany, the United States, Japan, Sweden, Spain, Finland and Norway let a bachelor’s student’s family come. <strong>With conditions in 3:</strong> France (visitor route), the Netherlands (income norm, no spouse work) and New Zealand (visitor, unless Green List). <strong>Closed in 5:</strong> the UK, Canada, Australia, Ireland and Denmark, outside defined exceptions. A spouse can also <strong>work</strong> in Germany, Sweden, Finland and Norway, and up to 28 hours a week in Japan.</p>
+<p class="small">Free · No sign-up · Runs on your device · Information, not legal advice — confirm with the immigration authority before you apply.</p>
+<h2>Pick what matters most</h2>
+<div class="filter-row" role="group" aria-label="Filter destinations by what your family needs">
+<button type="button" data-bach-filter="all" aria-pressed="true">All 15 destinations</button>
+<button type="button" data-bach-filter="work" aria-pressed="false">Spouse must be able to work</button>
+<button type="button" data-bach-filter="together" aria-pressed="false">Together, even on one income</button>
+<button type="button" data-bach-filter="closed" aria-pressed="false">Show the closed doors</button>
+</div>
+<p id="bach-count" aria-live="polite">Showing all 15 destinations.</p>
+{_level_table("bachelor", "bach-table")}
+<p><button type="button" class="btn btn-small" id="bach-copy">Copy this shortlist</button> <span id="bach-copied" class="small" aria-live="polite"></span></p>
+<h2>The exceptions that flip a red cell</h2>
+<ul class="notes">
+<li><strong>United Kingdom:</strong> a government-sponsored student on a course of 6 months or more can bring dependants at any level.</li>
+<li><strong>Canada:</strong> a listed professional degree (such as medicine, law, pharmacy, engineering, nursing or education) qualifies for the spousal open work permit even at bachelor’s level.</li>
+<li><strong>New Zealand:</strong> a Green List bachelor’s qualification lets your partner apply for the Partner of a Student Work Visa with open work rights.</li>
+<li><strong>Australia:</strong> listed exemptions include certain sponsored/scholarship students and eligible Pacific Island and ASEAN nationals — check the full list before concluding.</li>
+</ul>
+<h2>Two timing traps</h2>
+<div class="warn-box"><p><strong>Finland, 5 April 2027:</strong> Migri says family applications submitted on or after that date will generally require the student to have lived in Finland on a residence permit for at least one year first. Apply before the date and the wait does not catch you. <a href="/finland-family-permit/">Finland page →</a></p></div>
+<p><strong>Denmark is already closed</strong> for new bachelor’s students who applied on or after 1 October 2026 — older guides still listing Denmark as open are stale. The same goes for any guide promising UK, Canada or Australia dependants on an ordinary bachelor’s degree.</p>
+<h2>Honest limits</h2>
+<p>This map covers the 15 destinations in the checker, at the general-rule level, checked {CHECKED} (Finland’s 2027 change checked 18 December 2026 against Migri). Sponsorships and individual facts create exceptions in both directions — each row links the country guide and the checker verdict with its official source. Price the move with the <a href="/extra-funds-table/">dependant funds calculator</a>, compare every level on the <a href="/countries-that-allow-spouse-on-student-visa/">all-countries matrix</a>, or see the widest-choice level on the <a href="/best-countries-phd-students-with-family/">PhD + family page</a>.</p>
+<h2>Questions families ask</h2>
+{''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in _BACH_FAQ)}
+</section>
+<script>
+(function(){{
+  var rows=[].slice.call(document.querySelectorAll('#bach-table tbody tr'));
+  var count=document.getElementById('bach-count');
+  var labels={{all:'Showing all 15 destinations.',work:'Spouse can work (full rights) at bachelor\\u2019s level:',together:'Family can come or visit, even if the spouse cannot work:',closed:'Closed on this route at bachelor\\u2019s level (exceptions below):'}};
+  function show(mode){{
+    var n=0;
+    rows.forEach(function(r){{
+      var ok = mode==='all' || (mode==='work' && r.dataset.work==='yes') ||
+               (mode==='together' && r.dataset.come!=='no') || (mode==='closed' && r.dataset.come==='no');
+      r.style.display = ok ? '' : 'none'; if(ok) n++;
+    }});
+    count.textContent = labels[mode] + (mode==='all' ? '' : ' ' + n + ' of 15 destinations.');
+  }}
+  document.querySelectorAll('[data-bach-filter]').forEach(function(b){{
+    b.addEventListener('click',function(){{
+      document.querySelectorAll('[data-bach-filter]').forEach(function(x){{x.setAttribute('aria-pressed','false');}});
+      b.setAttribute('aria-pressed','true'); show(b.dataset.bachFilter);
+    }});
+  }});
+  document.getElementById('bach-copy').addEventListener('click',function(){{
+    var lines=['Bachelor\\u2019s student family shortlist — Family Rights Atlas (checked {CHECKED}; information, not legal advice)'];
+    rows.forEach(function(r){{
+      if(r.style.display!=='none') lines.push('- '+r.dataset.name+': '+r.cells[1].textContent.trim()+' / '+r.cells[2].textContent.trim());
+    }});
+    var text=lines.join('\\n'), done=document.getElementById('bach-copied');
+    function ok(){{done.textContent='Copied — exactly the destinations shown above.';}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(text).then(ok,function(){{done.textContent=text;}});}}
+    else{{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{{document.execCommand('copy');ok();}}catch(e){{done.textContent=text;}}t.remove();}}
+  }});
+}})();
+</script>""", _faq_ld(_BACH_FAQ))
+
+_PHD_FAQ = [
+    ("Which countries are best for PhD students with family?",
+     "There is no single best country, but research students get the widest choice: of 15 destinations checked here, family can come at research master's / PhD level in 13, with France and the Netherlands the conditional cases. Where a spouse must also work, Germany, Finland, Sweden, Norway, Canada, New Zealand, the UK and Denmark all allow it at this level in this comparison."),
+    ("Can a PhD student bring dependants to the UK?",
+     "Yes. Since 1 January 2024 UK student dependants are limited to research-based postgraduate students (including PhD) and government-sponsored students — a PhD is exactly the route that stayed open."),
+    ("Where can a PhD student's family come but the spouse cannot work?",
+     "The United States (F-2 spouse may never work) and Spain (student family stay carries no work right) are the one-income traps at every level, PhD included. France and the Netherlands are conditional cases at research level — check the country guide for your exact permit type."),
+]
+
+PAGES["best-countries-phd-students-with-family/index.html"] = page(
+    "Best Countries for PhD Students With Family — Compared",
+    "PhD students get the widest family choice: 13 of 15 destinations let family come. Spouse work rights and the one-income traps, checked per country.",
+    "/best-countries-phd-students-with-family/", f"""
+<section class="hero"><h1>Best countries for PhD students <span>with family</span></h1>
+<p class="lede">Doctoral students get the widest choice of any study level — several countries that closed the door to taught-master’s families kept it open for researchers. Of 15 destinations checked {CHECKED}, family can come in <strong>13</strong>; France and the Netherlands are the conditional cases.</p></section>
+<section>
+<p class="eyebrow">Answer in 10 seconds</p>
+<h2>Answer in 10 seconds</h2>
+<p><strong>Widest choice:</strong> family can come at research level in 13 of 15 destinations, and a spouse can work in most of them — including the UK, Canada, Australia and Denmark, whose doors are shut or narrow at lower levels. <strong>One-income traps:</strong> the United States (F-2, spouse may never work) and Spain (no work right on the family stay). <strong>Timing trap:</strong> Finland’s one-year family wait starts for applications on or after 5 April 2027.</p>
+<p class="small">Free · No sign-up · Runs on your device · Information, not legal advice — confirm with the immigration authority before you apply.</p>
+<h2>The honest comparison, all 15 destinations</h2>
+{_level_table("phd", "phd-table")}
+<h2>How to choose</h2>
+<ul class="notes">
+<li><strong>Spouse must work:</strong> start from the green work chips, then price the household with the <a href="/extra-funds-table/">dependant funds calculator</a> — funds rules differ more than work rules.</li>
+<li><strong>Children and schooling:</strong> the <a href="/children-and-schooling/">children and schooling page</a> covers where children can attend school and what it costs.</li>
+<li><strong>Not a PhD yet?</strong> Compare your real level honestly: <a href="/can-bachelor-students-bring-spouse/">bachelor’s map</a> (fewest options) or the <a href="/taught-masters-with-family/">taught master’s routes</a>.</li>
+</ul>
+<h2>Honest limits</h2>
+<p>“Best” here means family rights only — it says nothing about funding, supervisors, language or job markets, which usually decide a doctorate. Rules checked {CHECKED} against official immigration sources (Finland’s 2027 change checked 18 December 2026 against Migri); each row links the country guide and the checker verdict with its official source.</p>
+<h2>Questions families ask</h2>
+{''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in _PHD_FAQ)}
+</section>""", _faq_ld(_PHD_FAQ))
+
 PAGES["about/index.html"] = page(
     "About Family Rights Atlas — Sources and Method",
     "Family Rights Atlas tracks one question across 15 destinations: what happens to your family when you study abroad? Official sources, dated on every page.",
@@ -1011,6 +1163,8 @@ GUIDE_SOURCES = {
     "/extra-funds-table/": None, "/countries-that-allow-spouse-on-student-visa/": None,
     "/can-my-spouse-work-on-a-student-visa/": None, "/children-and-schooling/": None,
     "/taught-masters-with-family/": None, "/change-log-2024-2026/": None,
+    "/can-bachelor-students-bring-spouse/": None,
+    "/best-countries-phd-students-with-family/": None,
 }
 
 
@@ -1198,9 +1352,14 @@ def build():
             f.write(fix_ads_html(html))
     urls = [BASE + ("/" if rel == "index.html" else "/" + rel.replace("index.html", "")) for rel in PAGES if rel != "404.html"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    _changed = {"/", "/extra-funds-table/", "/countries-that-allow-spouse-on-student-visa/",
-                "/can-my-spouse-work-on-a-student-visa/"}
-    sm += [f"<url><loc>{u}</loc><lastmod>{'2026-12-11' if u[len(BASE):] in _changed else CHECKED_ISO}</lastmod></url>" for u in sorted(urls)]
+    _changed = {"/extra-funds-table/": "2026-12-11",
+                "/countries-that-allow-spouse-on-student-visa/": "2026-12-18",
+                "/can-my-spouse-work-on-a-student-visa/": "2026-12-11",
+                "/": "2026-12-18", "/finland-family-permit/": "2026-12-18",
+                "/change-log-2024-2026/": "2026-12-18",
+                "/can-bachelor-students-bring-spouse/": "2026-12-18",
+                "/best-countries-phd-students-with-family/": "2026-12-18"}
+    sm += [f"<url><loc>{u}</loc><lastmod>{_changed.get(u[len(BASE):], CHECKED_ISO)}</lastmod></url>" for u in sorted(urls)]
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")
