@@ -3,7 +3,8 @@
    Rules from official immigration sources (GOV.UK, IRCC, Home Affairs,
    BAMF/auswaertiges-amt, US State Dept, Irish ISD, IND, INZ, ISA Japan,
    Migrationsverket, Spanish BOE), checked 5 Dec 2026, re-verified
-   8 Dec 2026 (see REVIEW_8DEC.md and the change log for the corrections).
+   8 Dec 2026; volatile UK/Canada/Australia/Denmark/Finland rules
+   re-verified 20 Dec 2026 against official sources (see REVIEW_8DEC.md and the change log for the corrections).
    come: yes | limited | no.  work: yes | limited | no | na.
    R()'s optional 4th field, watch, is an exception that can flip the
    headline answer for a defined class of student — rendered as its own
@@ -56,24 +57,24 @@
     "united-kingdom": { name: "United Kingdom",
       funds: "Per dependant: £845 per month (London) or £680 per month (outside London), for up to 9 months — held 28 days like your own funds.",
       by: {
-        bachelor: R("no", "na", "Since 1 January 2024, only research-based postgraduate students and government-sponsored students can bring dependants. A bachelor’s student cannot.", "Government sponsorship flips this: a government-sponsored student on a course of 6 months or more CAN bring dependants, at any level."),
-        "taught-short": R("no", "na", "A taught master’s no longer qualifies, however strong the university. Only research-based higher degrees (RQF level 7+, at least 9 months) and government-sponsored courses of 6+ months qualify.", "Government sponsorship flips this: a government-sponsored student on a course of 6 months or more CAN bring dependants, even on a taught course."),
-        "taught-long": R("no", "na", "Length does not rescue a taught course: the UK test is research-based, not duration. Only research degrees and government sponsorship qualify.", "Government sponsorship flips this: a government-sponsored student on a course of 6 months or more CAN bring dependants, even on a taught course."),
+        bachelor: R("no", "na", "Since 1 January 2024, only research-based postgraduate students and government-sponsored students can bring dependants. A bachelor’s student cannot.", "Government sponsorship flips this: a government-sponsored student starting a course that lasts longer than 6 months CAN bring dependants, at any level."),
+        "taught-short": R("no", "na", "A taught master’s no longer qualifies, however strong the university. Only research-based higher degrees (RQF level 7+, at least 9 months) and government-sponsored courses lasting longer than 6 months qualify.", "Government sponsorship flips this: a government-sponsored student starting a course that lasts longer than 6 months CAN bring dependants, even on a taught course."),
+        "taught-long": R("no", "na", "Length does not rescue a taught course: the UK test is research-based, not duration. Only research degrees and government sponsorship qualify.", "Government sponsorship flips this: a government-sponsored student starting a course that lasts longer than 6 months CAN bring dependants, even on a taught course."),
         phd: R("yes", "yes", "PhD and other research-based higher-degree students (RQF 7+, 9+ months) can bring a partner and children. A dependant partner can usually work full-time (some jobs, like professional sportsperson, are excluded).") } },
     canada: { name: "Canada",
-      funds: "Your proof of funds rises with family size — the federal table runs from CAD 23,448 (you alone) to CAD 62,054 (family of 7), from 1 September 2026.",
+      funds: "Outside Quebec, your proof of funds rises with family size — the federal living-cost table runs from CAD 23,448 (you alone) to CAD 62,054 (family of 7) for applications from 1 September 2026, before tuition and travel. Quebec sets its own amounts.",
       by: {
-        bachelor: R("no", "na", "Since 21 January 2025, open work permits for spouses are limited to master’s (16+ months), doctoral and listed professional programmes. A bachelor’s student’s spouse is outside the measure.", "A listed professional degree flips this: spouses of students in listed professional programmes (such as medicine, law, pharmacy, engineering, nursing and education) DO qualify — if that is your programme, the answer is yes."),
-        "taught-short": R("no", "na", "A master’s under 16 months no longer qualifies your spouse for an open work permit since 21 January 2025.", "A listed professional degree flips this: spouses of students in listed professional programmes (such as medicine, law, pharmacy, engineering, nursing and education) DO qualify, whatever the programme length."),
+        bachelor: R("no", "na", "Since 21 January 2025, open work permits for spouses are limited to master’s (16+ months), doctoral and listed professional programmes. A bachelor’s student’s spouse is outside the measure.", "A listed professional degree flips this: spouses of students in listed professional programmes (dentistry, law, medicine, optometry, pharmacy, veterinary medicine, nursing, education and engineering) or an IRCC eligible programme DO qualify — if that is your programme, the answer is yes."),
+        "taught-short": R("no", "na", "A master’s under 16 months no longer qualifies your spouse for an open work permit since 21 January 2025.", "A listed professional degree flips this: spouses of students in listed professional programmes (dentistry, law, medicine, optometry, pharmacy, veterinary medicine, nursing, education and engineering) or an IRCC eligible programme DO qualify, whatever the programme length."),
         "taught-long": R("yes", "yes", "A master’s programme of 16 months or longer qualifies: your spouse can apply for an open work permit (SOWP). Note: dependent children are no longer eligible under the family work-permit measure — children apply on their own status."),
         phd: R("yes", "yes", "Doctoral students qualify for spousal open work permits. Dependent children are no longer covered by the family measure and apply separately.") } },
     australia: { name: "Australia",
       funds: "Where family can be included: partner adds A$10,394 a year, each child A$4,449, plus A$13,502 a year for a school-age child, to the A$29,710 base.",
       by: {
-        bachelor: R("no", "na", "From 2 October 2026, including family on a student visa is restricted to listed exemptions (such as PhD and certain sponsored or scholarship students). A bachelor’s student is generally outside them, and adding family later as subsequent entrants is closed.", "Check the full exemption list before concluding: it also covers eligible nationals of Pacific Island and ASEAN countries, and students whose family is already included on a current visa."),
-        "taught-short": R("no", "na", "From 2 October 2026, family inclusion is limited to exemptions. A taught master’s is generally not one of them — check the exemption list for sponsored and scholarship cases.", "Check the full exemption list before concluding: it also covers eligible nationals of Pacific Island and ASEAN countries, and students whose family is already included on a current visa."),
-        "taught-long": R("no", "na", "Duration does not change the October 2026 position: outside the exemptions, family cannot be added, and subsequent-entrant applications are closed.", "Check the full exemption list before concluding: it also covers eligible nationals of Pacific Island and ASEAN countries, and students whose family is already included on a current visa."),
-        phd: R("yes", "yes", "PhD students sit inside the exemptions and can include family. Partner work rights (Home Affairs condition 8104): a partner has unlimited work rights where the student studies a master’s — coursework, extended or by research — or a doctorate. Partners of other students are capped at 48 hours a fortnight, and the family cap applies at all times, including course breaks — unlike the student’s own cap, which pauses out of session.") } },
+        bachelor: R("no", "na", "From 2 October 2026, including family on a student visa is restricted to listed exemptions (such as PhD and certain sponsored or scholarship students). A bachelor’s student is generally outside them, and adding family later as subsequent entrants is closed.", "Check the full exemption list before concluding: DFAT/Defence-sponsored students, foreign-government scholarship recipients, eligible Pacific and ASEAN students, and — in defined completion/provider-default cases — family already included on a current visa. Exempt family must apply at the same time and from the same location as you."),
+        "taught-short": R("no", "na", "From 2 October 2026, family inclusion is limited to exemptions. A taught master’s is generally not one of them — check the exemption list for sponsored and scholarship cases.", "Check the full exemption list before concluding: DFAT/Defence-sponsored students, foreign-government scholarship recipients, eligible Pacific and ASEAN students, and — in defined completion/provider-default cases — family already included on a current visa. Exempt family must apply at the same time and from the same location as you."),
+        "taught-long": R("no", "na", "Duration does not change the October 2026 position: outside the exemptions, family cannot be added, and subsequent-entrant applications are closed.", "Check the full exemption list before concluding: DFAT/Defence-sponsored students, foreign-government scholarship recipients, eligible Pacific and ASEAN students, and — in defined completion/provider-default cases — family already included on a current visa. Exempt family must apply at the same time and from the same location as you."),
+        phd: R("yes", "yes", "PhD students sit inside the exemptions and can include family. Partner work rights (Home Affairs condition 8104): family members of a master’s or doctorate student can work unlimited hours once the student has started the course. For other exemption routes, read the work condition on the actual grant — do not assume a cap from a summary.") } },
     germany: { name: "Germany",
       funds: "No fixed family figure: you must show the household’s livelihood is secured and housing is adequate — your blocked account covers you; your family’s costs must be covered on top.",
       by: {
@@ -101,7 +102,7 @@
         bachelor: R("limited", "no", "France has no dependant visa attached to a student visa. A spouse usually applies for a long-stay visitor visa in their own right — which carries no right to work."),
         "taught-short": R("limited", "no", "No automatic family route exists for students. Your spouse’s realistic options are a visitor long-stay visa (no work) or a status of their own."),
         "taught-long": R("limited", "no", "No automatic family route exists for students, whatever the course length. A spouse usually comes as a visitor, without work rights."),
-        phd: R("limited", "no", "Doctoral candidates hosted under a research agreement can fall under the Talent Passport family route instead — worth checking, as it does carry family and work rights. On the plain student visa, a spouse is a visitor without work rights.") } },
+        phd: R("limited", "limited", "Doctoral candidates hosted under a research agreement can fall under the Talent Passport family route instead — worth checking, as it does carry family and work rights. On the plain student visa, a spouse is a visitor without work rights.") } },
     netherlands: { name: "Netherlands",
       funds: "The IND’s 2026 study norm for higher education is €1,130.77 a month for the student. A partner application carries its own IND income requirement, published half-yearly in the IND required-amounts table — check the current figure before you apply.",
       by: {
@@ -140,10 +141,10 @@
     finland: { name: "Finland",
       funds: "Migri’s income requirement: €800 a month for you as the student, plus — in the Helsinki metropolitan area — €610 a month for a spouse, €610 for the first child and €480 for the second child. The spouse and child amounts are lower in Migri’s other municipality groups (€550/€520 for a spouse).",
       by: {
-        bachelor: R("yes", "yes", "Your spouse, registered or cohabiting partner and children under 18 can apply for a residence permit on the basis of family ties. A family-ties permit gives an unrestricted right to work in Finland. The household must meet Migri’s income requirement, and your family’s application is decided after yours."),
-        "taught-short": R("yes", "yes", "Your family can apply on the basis of family ties, and a family member’s permit carries an unrestricted right to work. Family members of higher-education degree students can be granted a continuous A permit."),
-        "taught-long": R("yes", "yes", "Your family can apply on the basis of family ties, and a family member’s permit carries an unrestricted right to work. The test is the household income requirement."),
-        phd: R("yes", "yes", "Your family can apply on the basis of family ties, and a family member’s permit carries an unrestricted right to work.") } },
+        bachelor: R("yes", "yes", "Your spouse, registered or cohabiting partner and children under 18 can apply for a residence permit on the basis of family ties. A family-ties permit gives an unrestricted right to work in Finland. The household must meet Migri’s income requirement, and your family’s application is decided after yours.", "From 5 April 2027 (Migri): for family applications submitted on or after that date, you must generally have lived in Finland on a residence permit for at least one year before a family permit can be granted, and maximum processing rises from 3 to 9 months. Applications before 5 April 2027 stay under the earlier rule."),
+        "taught-short": R("yes", "yes", "Your family can apply on the basis of family ties, and a family member’s permit carries an unrestricted right to work. Family members of higher-education degree students can be granted a continuous A permit.", "From 5 April 2027 (Migri): for family applications submitted on or after that date, you must generally have lived in Finland on a residence permit for at least one year before a family permit can be granted, and maximum processing rises from 3 to 9 months. Applications before 5 April 2027 stay under the earlier rule."),
+        "taught-long": R("yes", "yes", "Your family can apply on the basis of family ties, and a family member’s permit carries an unrestricted right to work. The test is the household income requirement.", "From 5 April 2027 (Migri): for family applications submitted on or after that date, you must generally have lived in Finland on a residence permit for at least one year before a family permit can be granted, and maximum processing rises from 3 to 9 months. Applications before 5 April 2027 stay under the earlier rule."),
+        phd: R("yes", "yes", "Your family can apply on the basis of family ties, and a family member’s permit carries an unrestricted right to work.", "From 5 April 2027 (Migri): for family applications submitted on or after that date, you must generally have lived in Finland on a residence permit for at least one year before a family permit can be granted, and maximum processing rises from 3 to 9 months. Applications before 5 April 2027 stay under the earlier rule.") } },
     norway: { name: "Norway",
       funds: "UDI’s checklist for family immigration with a student sets the sponsor’s income at at least NOK 368,683 a year before tax, documented for example by a loan/grant statement or a bank statement from a Norwegian account.",
       by: {
@@ -154,9 +155,9 @@
     denmark: { name: "Denmark",
       funds: "Where family can still come (PhD families): SIRI requires the sponsor to show DKK 7,426 a month (2026 level) per accompanying family member, for up to 12 months. If the PhD student is employed and paid by a university or company, SIRI does not require this funds documentation.",
       by: {
-        bachelor: R("no", "na", "From 1 October 2026, accompanying family members can no longer be granted a residence permit for students in state-approved bachelor’s programmes who apply on or after that date (SIRI). Transitional cases: if you applied before 1 October 2026, a spouse also had to apply before that date; a child under 18 can still apply afterwards."),
-        "taught-short": R("no", "na", "From 1 October 2026, accompanying family members can no longer be granted a residence permit for students in state-approved master’s programmes who apply on or after that date (SIRI). If you applied before 1 October 2026, your spouse also had to apply before that date; a child under 18 can still apply afterwards."),
-        "taught-long": R("no", "na", "From 1 October 2026, accompanying family members can no longer be granted a residence permit for students in state-approved master’s programmes who apply on or after that date (SIRI), whatever the programme’s length."),
+        bachelor: R("no", "na", "From 1 October 2026, accompanying family members can no longer be granted a residence permit for students in state-approved bachelor’s programmes who apply on or after that date (SIRI). Transitional cases: if you applied before 1 October 2026, a spouse also had to apply before that date; a child under 18 can still apply afterwards.", "Turkish citizens covered by the EU–Turkey Association Agreement may still be granted accompanying-family permits — SIRI decides that class separately."),
+        "taught-short": R("no", "na", "From 1 October 2026, accompanying family members can no longer be granted a residence permit for students in state-approved master’s programmes who apply on or after that date (SIRI). If you applied before 1 October 2026, your spouse also had to apply before that date; a child under 18 can still apply afterwards.", "Turkish citizens covered by the EU–Turkey Association Agreement may still be granted accompanying-family permits — SIRI decides that class separately."),
+        "taught-long": R("no", "na", "From 1 October 2026, accompanying family members can no longer be granted a residence permit for students in state-approved master’s programmes who apply on or after that date (SIRI), whatever the programme’s length.", "Turkish citizens covered by the EU–Turkey Association Agreement may still be granted accompanying-family permits — SIRI decides that class separately."),
         phd: R("yes", "yes", "PhD students are not affected by the 1 October 2026 changes: your spouse, cohabiting or registered partner and children under 18 can still be granted a residence permit as accompanying family members, and SIRI states that permit gives the family member the right to work in Denmark, with no separate work permit needed.") } }
   };
 
@@ -164,7 +165,7 @@
     var d = DESTS[destId];
     if (!d || !d.by[levelId]) return null;
     var r = d.by[levelId];
-    return { dest: d.name, come: r.come, work: r.work, note: r.note, funds: d.funds,
+    return { destId: destId, dest: d.name, come: r.come, work: r.work, note: r.note, funds: d.funds,
              watch: r.watch || null, source: SOURCES[destId] || null, guide: GUIDES[destId] || null };
   }
 
@@ -228,6 +229,8 @@
      wording, no new interpretation. If either verdict is missing, there is
      no couple result at all. */
   var CHECKED_DATE = "8 December 2026";
+  var REVERIFIED = { "united-kingdom":1, "canada":1, "australia":1, "denmark":1, "finland":1 };
+  var REVERIFIED_DATE = "20 December 2026";
   var NOT_LEGAL_ADVICE = "Checked " + CHECKED_DATE + " against official immigration sources. " +
     "Information, not legal advice — family cases turn on individual facts, and immigration offices decide.";
 
@@ -337,7 +340,7 @@
   var api = { LEVELS: LEVELS, DESTS: DESTS, SOURCES: SOURCES, GUIDES: GUIDES, check: check, SAVE_KEY: SAVE_KEY,
               loadSaved: loadSaved, addSaved: addSaved, removeSaved: removeSaved,
               comparisonRows: comparisonRows, coupleCheck: coupleCheck,
-              dossierData: dossierData, fundsCalc: fundsCalc, CHECKED_DATE: CHECKED_DATE,
+              dossierData: dossierData, fundsCalc: fundsCalc, CHECKED_DATE: CHECKED_DATE, REVERIFIED: REVERIFIED, REVERIFIED_DATE: REVERIFIED_DATE,
               NOT_LEGAL_ADVICE: NOT_LEGAL_ADVICE };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
@@ -364,7 +367,7 @@
       "<h3>" + r.dest + "</h3><p>" + r.note + "</p>" + verdictExtras(r) +
       "<p><strong>Work:</strong> " + WORK[r.work] + "</p>" +
       "<p><strong>" + fundsLabel + ":</strong> " + r.funds + "</p>" +
-      '<p class="small">Checked ' + CHECKED_DATE + ' against official immigration sources. Information, not legal advice — family cases turn on individual facts, and immigration offices decide.</p></div>';
+      '<p class="small">Checked ' + CHECKED_DATE + ' against official immigration sources' + (REVERIFIED[dest] ? '; this destination’s volatile rules re-verified ' + REVERIFIED_DATE : '') + '. Information, not legal advice — family cases turn on individual facts, and immigration offices decide.</p></div>';
     var key = dest + "|" + level;
     var isSaved = loadSaved(window.localStorage).indexOf(key) !== -1;
     var btn = document.createElement("button");

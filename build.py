@@ -278,7 +278,7 @@ PAGES = {}
 
 FAQ_LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":['
  '{"@type":"Question","name":"Which countries let a student spouse work in 2026?","acceptedAnswer":{"@type":"Answer","text":"Germany, Finland, Sweden and Norway (on a family immigration permit) allow a student spouse to work at every degree level in this checker. New Zealand allows it at master’s (level 9) and PhD level and for Green List qualifications; Japan allows limited work (up to 28 hours a week, with permission). Denmark allows it only for PhD students’ families since 1 October 2026. The USA (F-2), Spain (student family stay) and the Netherlands (partner of a student) do not allow the spouse to work."}},'
- '{"@type":"Question","name":"Can a taught master student bring dependants to the UK?","acceptedAnswer":{"@type":"Answer","text":"No. Since 1 January 2024, UK student dependants are limited to research-based postgraduate students (RQF level 7+, at least 9 months) and government-sponsored students on courses of 6 months or more."}},'
+ '{"@type":"Question","name":"Can a taught master student bring dependants to the UK?","acceptedAnswer":{"@type":"Answer","text":"No. Since 1 January 2024, UK student dependants are limited to research-based postgraduate students (RQF level 7+, at least 9 months) and government-sponsored students starting courses that last longer than 6 months."}},'
  '{"@type":"Question","name":"Can my spouse work in Spain on a student family stay?","acceptedAnswer":{"@type":"Answer","text":"No. Under Royal Decree 1155/2024, in force since 20 May 2025, family members of higher-education students can be granted a stay to accompany the student, but that stay does not authorise them to work."}},'
  '{"@type":"Question","name":"What changed in Denmark on 1 October 2026?","acceptedAnswer":{"@type":"Answer","text":"For students in state-approved bachelor and master programmes who apply on or after 1 October 2026, accompanying family members can no longer be granted a residence permit. PhD students are not affected, per SIRI."}},'
  '{"@type":"Question","name":"How much extra money must a student family show in Finland?","acceptedAnswer":{"@type":"Answer","text":"Migri requires 800 euros a month for the student, plus, in the Helsinki metropolitan area, 610 euros a month for a spouse, 610 for the first child and 480 for the second child; amounts are lower in other municipality groups."}},'
@@ -324,7 +324,7 @@ PAGES["index.html"] = page(
       <p>Family reunification is open to students at every level: your spouse applies for a family-reunification residence permit, and that permit allows unrestricted work in Germany.</p>
       <p><strong>Work:</strong> Your spouse can work.</p>
       <p><strong>Extra funds:</strong> No fixed family figure: you must show the household’s livelihood is secured and housing is adequate — your blocked account covers you; your family’s costs must be covered on top.</p>
-      <p class="small">A real verdict from the checker below — checked {CHECKED} against official immigration sources.</p>
+      <p class="small">A real verdict from the checker below — checked {CHECKED} against official immigration sources; UK, Canada, Australia, Denmark and Finland re-verified 20 December 2026.</p>
       <p><a class="panel-link" href="#checker">Run the family checker ↓</a></p>
     </div>
   </div>
@@ -386,7 +386,7 @@ PAGES["uk-dependants-2024/index.html"] = page(
 <ul>
 <li><strong>PhD and doctorate students</strong> — yes.</li>
 <li><strong>Research-based higher degrees</strong> — a master’s by research or similar at RQF level 7 or above, lasting at least 9 months — yes.</li>
-<li><strong>Government-sponsored students</strong> on courses of 6 months or more — yes.</li>
+<li><strong>Government-sponsored students</strong> starting a course that lasts longer than 6 months — yes.</li>
 <li><strong>Taught master’s, bachelor’s, diplomas</strong> — no, whatever the university’s ranking.</li>
 </ul>
 <h2>The money</h2>
@@ -572,7 +572,7 @@ PAGES["change-log-2024-2026/index.html"] = page(
 <table class="data">
 <tr><th>Date</th><th>Change</th></tr>
 <tr><td>1 Jan 2024</td><td><strong>UK:</strong> dependants limited to research-based postgraduate and government-sponsored students, for courses starting on or after this date.</td></tr>
-<tr><td>21 Jan 2025</td><td><strong>Canada:</strong> spousal open work permits limited to master’s (16+ months), doctoral and listed professional programmes; dependent children leave the family measure.</td></tr>
+<tr><td>21 Jan 2025</td><td><strong>Canada:</strong> spousal open work permits limited to master’s (16+ months), doctoral, listed professional programmes and IRCC eligible programmes; dependent children leave the family measure.</td></tr>
 <tr><td>20 May 2025</td><td><strong>Spain:</strong> new immigration regulation (Royal Decree 1155/2024) takes effect: higher-education students’ family members can be granted a stay to accompany them — and that stay does <strong>not</strong> authorise the family members to work. (This corrects our launch entry, which repeated early summaries claiming work authorisation had opened; the official text and the Ministry of Inclusion sheet say otherwise.) Family funds: 75% of IPREM for the first family member, 50% for each additional one.</td></tr>
 <tr><td>1 Oct 2026</td><td><strong>Denmark:</strong> for students in state-approved bachelor’s and master’s programmes applying on or after this date, accompanying family members can no longer be granted a residence permit; the post-study job-seeking period falls from 3 years to 1 year. PhD students are not affected (SIRI, published 30 September 2026).</td></tr>
 <tr><td>2 Oct 2026</td><td><strong>Australia:</strong> family inclusion restricted to exemptions; subsequent-entrant family applications closed.</td></tr>
@@ -1035,7 +1035,7 @@ PAGES["can-bachelor-students-bring-spouse/index.html"] = page(
 <p><button type="button" class="btn btn-small" id="bach-copy">Copy this shortlist</button> <span id="bach-copied" class="small" aria-live="polite"></span></p>
 <h2>The exceptions that flip a red cell</h2>
 <ul class="notes">
-<li><strong>United Kingdom:</strong> a government-sponsored student on a course of 6 months or more can bring dependants at any level.</li>
+<li><strong>United Kingdom:</strong> a government-sponsored student starting a course that lasts longer than 6 months can bring dependants at any level.</li>
 <li><strong>Canada:</strong> a listed professional degree (such as medicine, law, pharmacy, engineering, nursing or education) qualifies for the spousal open work permit even at bachelor’s level.</li>
 <li><strong>New Zealand:</strong> a Green List bachelor’s qualification lets your partner apply for the Partner of a Student Work Visa with open work rights.</li>
 <li><strong>Australia:</strong> listed exemptions include certain sponsored/scholarship students and eligible Pacific Island and ASEAN nationals — check the full list before concluding.</li>
@@ -1260,6 +1260,12 @@ def fix_ads_html(html):
         if "<!-- EXPORT -->" in html:  # SoundMint home: before export card, after studio/result
             html = html.replace("<!-- EXPORT -->", NATIVE + "\n  <!-- EXPORT -->", 1)
             placed = True
+        if not placed and 'id="fr-result"' in html:
+            i = html.find('id="fr-result"')
+            j = html.find("</section>", i)
+            if j >= 0:
+                html = html[:j+len("</section>")] + "\n" + NATIVE + "\n" + html[j+len("</section>"):]
+                placed = True
         if not placed:
             for anchor in HOME_ANCHORS:
                 i = html.find(anchor)
@@ -1358,7 +1364,11 @@ def build():
                 "/": "2026-12-18", "/finland-family-permit/": "2026-12-18",
                 "/change-log-2024-2026/": "2026-12-18",
                 "/can-bachelor-students-bring-spouse/": "2026-12-18",
-                "/best-countries-phd-students-with-family/": "2026-12-18"}
+                "/best-countries-phd-students-with-family/": "2026-12-18",
+                "/uk-dependants-2024/": "2026-12-20", "/canada-sowp-2025/": "2026-12-20",
+                "/australia-october-2026/": "2026-12-20", "/denmark-october-2026/": "2026-12-20",
+                "/finland-family-permit/": "2026-12-20", "/france-student-family/": "2026-12-20",
+                "/change-log-2024-2026/": "2026-12-20", "/": "2026-12-20"}
     sm += [f"<url><loc>{u}</loc><lastmod>{_changed.get(u[len(BASE):], CHECKED_ISO)}</lastmod></url>" for u in sorted(urls)]
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:

@@ -177,7 +177,7 @@ ok("exceptions (watch) surface exactly where a class flips a 'no'", () => {
   assert.ok(api.check("canada", "bachelor").watch.includes("professional degree"));
   assert.ok(api.check("canada", "taught-short").watch.includes("professional degree"));
   assert.ok(api.check("new-zealand", "bachelor").watch.includes("Green List"));
-  assert.ok(api.check("australia", "bachelor").watch.includes("Pacific Island"));
+  assert.ok(api.check("australia", "bachelor").watch.includes("Pacific and ASEAN"));
   // and a plain yes carries no watch line
   assert.strictEqual(api.check("germany", "phd").watch, null);
 });
@@ -187,9 +187,25 @@ ok("corrected facts (8 Dec 2026 re-verification)", () => {
   assert.ok(ie.funds.includes("€10,000"), "Ireland figure is EUR 10,000 (ISD)");
   assert.ok(!ie.funds.includes("€12,000"), "old EUR 12,000 figure is gone");
   const au = api.check("australia", "phd");
-  assert.ok(au.note.includes("coursework"), "Australia: coursework master's partners unlimited");
-  assert.ok(au.note.includes("course breaks"), "Australia: family cap applies in breaks");
+  assert.ok(au.note.includes("unlimited hours"), "Australia: doctorate family unlimited once course started");
+  assert.ok(!au.note.includes("48 hours"), "Australia: unverified cap not stated as fact");
   assert.strictEqual(api.CHECKED_DATE, "8 December 2026");
+});
+
+ok("accuracy wave 20 Dec 2026: volatile rules re-verified, unknowns not stated", () => {
+  for (const lvl of ["bachelor", "taught-short", "taught-long"])
+    assert.ok(api.check("united-kingdom", lvl).watch.includes("longer than 6 months"), "UK gov-sponsored >6mo " + lvl);
+  assert.ok(api.check("canada", "bachelor").watch.includes("eligible programme"));
+  assert.ok(api.check("canada", "bachelor").funds.includes("Outside Quebec"));
+  assert.ok(api.check("canada", "bachelor").funds.includes("Quebec sets its own"));
+  for (const lvl of ["bachelor", "taught-short", "taught-long", "phd"])
+    assert.ok(api.check("finland", lvl).watch.includes("5 April 2027"), "Finland 2027 wait " + lvl);
+  for (const lvl of ["bachelor", "taught-short", "taught-long"])
+    assert.ok(api.check("denmark", lvl).watch.includes("Turkish"), "Denmark Turkish exception " + lvl);
+  assert.strictEqual(api.check("france", "phd").work, "limited");
+  assert.strictEqual(api.REVERIFIED_DATE, "20 December 2026");
+  assert.deepStrictEqual(Object.keys(api.REVERIFIED).sort(),
+    ["australia", "canada", "denmark", "finland", "united-kingdom"]);
 });
 
 /* --- printable comparison dossier (Wave C) --- */
